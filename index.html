@@ -1,0 +1,1895 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>YUKI TIMER</title>
+<link rel="icon" type="image/x-icon" href="yukiavatar.ico" />
+  <link rel="icon" type="image/png" href="yukiavatar.png" />
+  <link rel="apple-touch-icon" href="yukiavatar.png" />
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <style>
+    :root {
+      --bg-page: #f0f6fc;
+      --bg-card: #ffffff;
+      --bg-header-dark: #1e3a5f;
+      --bg-header-sub: #2d4f7c;
+      --bg-accent: #2563eb;
+      --bg-accent-soft: #eff6ff;
+      --border-color: #60a5fa;
+      --border-light: #cbd5e1;
+      --text-main: #1e293b;
+      --text-muted: #64748b;
+      --text-accent: #1d4ed8;
+      --danger: #e11d48;
+      --danger-bg: #ffe4e6;
+      --danger-border: #fb7185;
+      --radius: 10px;
+      --font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Segoe UI", "Malgun Gothic", sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { overflow-y: scroll; }
+
+    input[type="number"]::-webkit-outer-spin-button,
+    input[type="number"]::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+    input[type="number"] { -moz-appearance: textfield; appearance: textfield; }
+    input:focus::placeholder { color: transparent !important; }
+
+    body {
+      font-family: var(--font-family);
+      -webkit-font-smoothing: antialiased;
+      background-color: #f4f7fb;
+      color: var(--text-main);
+      padding: 20px;
+      line-height: 1.5;
+      letter-spacing: -0.01em;
+    }
+
+    .container {
+      max-width: 1220px;
+      margin: 0 auto;
+      background: var(--bg-card);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+    }
+
+    /* 상단 타이틀 바 */
+    .title-bar {
+      background: var(--bg-header-dark);
+      color: #ffffff;
+      padding: 18px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      position: relative;
+      overflow: hidden;
+    }
+    .title-avatar {
+      position: absolute;
+      right: 13px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 190px;
+      height: auto;
+      background: transparent;
+      pointer-events: none;
+      z-index: 0;
+      -webkit-mask-image: linear-gradient(to right, rgba(0,0,0,0) 0%, rgba(0,0,0,1) 25%, rgba(0,0,0,1) 85%, rgba(0,0,0,0) 100%);
+      mask-image: linear-gradient(to right, rgba(0,0,0,0) 0%, rgba(0,0,0,1) 25%, rgba(0,0,0,1) 85%, rgba(0,0,0,0) 100%);
+    }
+    .title-logo {
+      height: 36px;
+      width: auto;
+      display: block;
+      position: relative;
+      z-index: 1;
+      margin-right: auto;
+      object-fit: contain;
+      object-position: left center;
+      transform: translateX(-50px) scale(2.0);
+      transform-origin: left center;
+      -webkit-mask-image: linear-gradient(to right, rgba(0,0,0,0) 0%, rgba(0,0,0,1) 18%, rgba(0,0,0,1) 82%, rgba(0,0,0,0) 100%);
+      mask-image: linear-gradient(to right, rgba(0,0,0,0) 0%, rgba(0,0,0,1) 18%, rgba(0,0,0,1) 82%, rgba(0,0,0,0) 100%);
+    }
+
+    /* 탭 내비게이션 바 */
+    .tab-bar {
+      background: var(--bg-header-sub);
+      padding: 0 24px;
+      display: flex;
+      gap: 4px;
+      flex-wrap: wrap;
+    }
+    .tab-btn {
+      background: transparent;
+      color: #cbd5e1;
+      border: none;
+      border-bottom: 3px solid transparent;
+      padding: 12px 18px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+      border-radius: 0;
+      transition: all 0.15s ease;
+    }
+    .tab-btn:hover { color: #ffffff; background: rgba(255, 255, 255, 0.06); }
+    .tab-btn.active { color: #ffffff; border-bottom-color: var(--border-color); background: rgba(255, 255, 255, 0.1); }
+
+    #langSwitch button.is-active,
+    #themeSwitch button.is-active {
+      background: #ffffff !important;
+      color: #1e3a8a !important;
+      border: 1.5px solid #93c5fd !important;
+      font-weight: 800 !important;
+    }
+
+    .tab-panel { display: none; min-height: 620px; box-sizing: border-box; }
+    .tab-panel.active { display: block; }
+
+    /* 상단 대시보드 */
+    .dashboard {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 16px;
+      padding: 20px 24px;
+    }
+    .info-box {
+      border: 1px solid rgba(148, 163, 184, 0.28);
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
+      overflow: visible;
+      background: var(--bg-accent-soft);
+      display: flex;
+      flex-direction: column;
+      transition: box-shadow 0.2s ease;
+    }
+    .info-box:hover { box-shadow: 0 6px 18px rgba(15, 23, 42, 0.07); }
+    .info-box-header {
+      background: var(--bg-accent);
+      color: #ffffff;
+      text-align: center;
+      font-weight: 700;
+      padding: 9px 14px;
+      font-size: 0.86rem;
+      border-radius: 11px 11px 0 0;
+    }
+    .info-box-header.alert-header { background: #991b1b; }
+    .info-box-body {
+      padding: 14px 16px;
+      text-align: center;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
+    }
+    .kst-clock { font-size: 1.4rem; font-weight: 700; color: var(--text-accent); font-variant-numeric: tabular-nums; }
+
+    /* 현재 시간 카드 */
+    .now-box-wrap {
+      display: flex; flex-direction: column; align-items: center; width: 242px;
+      background: #ffffff; border: 1.5px solid rgba(59, 130, 246, 0.38); border-radius: 10px;
+      overflow: hidden; box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+    }
+    .now-date-pill, .now-time-pill {
+      display: flex; align-items: center; justify-content: center; width: 100%;
+      font-variant-numeric: tabular-nums; white-space: nowrap;
+    }
+    .now-date-pill { padding: 5px 10px 4px; font-size: 0.78em; font-weight: 600; color: var(--text-muted); border-bottom: 1px solid #e2e8f0; letter-spacing: 0.04em; }
+    .now-time-pill { padding: 6px 10px 7px; font-size: 1.35em; font-weight: 800; color: var(--text-accent); letter-spacing: 0.04em; }
+
+    /* 시간대 커스텀 드롭다운 */
+    .tz-custom-wrap { position: relative; width: 176px; }
+    .tz-custom-btn {
+      width: 100%; display: flex; align-items: center; justify-content: space-between;
+      padding: 5px 10px; border: 1.5px solid var(--border-color); border-radius: 6px;
+      background: #ffffff; color: var(--text-main); font-family: inherit; font-size: 0.86rem; font-weight: 700; cursor: pointer; white-space: nowrap;
+    }
+    .tz-arrow { font-size: 0.75rem; opacity: 0.7; margin-left: 6px; }
+    .tz-custom-menu {
+      display: none; position: absolute; top: calc(100% + 5px); right: 0; min-width: 230px; max-height: 260px; overflow-y: auto;
+      background: #ffffff; border: 1.5px solid var(--border-color); border-radius: 8px;
+      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.14); z-index: 9999; padding: 4px;
+    }
+    .tz-custom-wrap.open .tz-custom-menu { display: block; }
+    .tz-custom-item { padding: 7px 10px; border-radius: 5px; font-size: 0.85rem; font-weight: 600; color: var(--text-main); cursor: pointer; white-space: nowrap; text-align: left; }
+    .tz-custom-item:hover { background: rgba(59, 130, 246, 0.1); }
+    .tz-custom-item.active { background: rgba(59, 130, 246, 0.16); color: var(--text-accent); font-weight: 700; }
+
+    /* 숫자 스테퍼 & 컨트롤 */
+    .inline-controls { display: flex; justify-content: center; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .num-stepper { display: inline-flex; align-items: center; gap: 3px; }
+    .step-btn {
+      width: 26px; height: 28px; padding: 0; display: inline-flex; align-items: center; justify-content: center;
+      font-size: 0.95rem; font-weight: 700; background: #e2e8f0; color: var(--text-main);
+      border: 1px solid var(--border-light); border-radius: 5px; cursor: pointer; user-select: none;
+    }
+    .step-btn:hover { background: #cbd5e1; }
+    .step-btn.alert-step { background: #fee2e2; color: #991b1b; border-color: #fca5a5; }
+    .inline-controls input {
+      width: 52px; height: 30px; padding: 4px 6px; font-size: 0.98rem; font-weight: 700; text-align: center;
+      border: 2px solid var(--border-color); border-radius: 6px; background: #ffffff; color: var(--text-main);
+    }
+    .inline-controls input.alert-input { border-color: var(--danger-border); }
+    .target-remain { margin-top: 6px; font-size: 0.9rem; color: var(--text-main); font-weight: 600; font-variant-numeric: tabular-nums; }
+    .target-cd-wrap { display: flex; flex-direction: column; align-items: center; gap: 5px; }
+    .target-cd-label { font-size: 0.82em; font-weight: 600; opacity: 0.8; white-space: nowrap; }
+    .target-cd-arrow { display: none; }
+    .target-cd-value {
+      display: inline-flex; align-items: center; justify-content: center; width: 165px; padding: 5px 12px;
+      border-radius: 7px; border: 1.5px solid rgba(59, 130, 246, 0.5); background: rgba(59, 130, 246, 0.1);
+      font-size: 0.98em; font-weight: 800; font-variant-numeric: tabular-nums; white-space: nowrap;
+    }
+    .alert-desc { margin-top: 6px; font-size: 0.8rem; color: var(--text-muted); }
+
+    /* 툴바 & 버튼 */
+    .toolbar { display: flex; justify-content: space-between; align-items: center; padding: 0 24px 12px; flex-wrap: wrap; gap: 10px; }
+    .btn-group { display: flex; gap: 8px; flex-wrap: wrap; }
+    button { font-family: inherit; font-size: 0.88rem; font-weight: 600; padding: 7px 14px; border-radius: 6px; border: none; cursor: pointer; transition: all 0.15s ease; }
+    button:hover { opacity: 0.92; }
+    button:active { transform: scale(0.97); }
+    .btn-primary { background: var(--bg-accent); color: #ffffff; }
+    .btn-outline { background: #ffffff; color: var(--text-main); border: 1px solid var(--border-light); }
+    .btn-danger { background: #fee2e2; color: var(--danger); border: 1px solid var(--danger-border); padding: 5px 10px; font-size: 0.8rem; }
+.action-col .btn-outline { border-color: var(--bg-header-dark); color: var(--bg-header-dark); }
+    body.dark-mode .action-col .btn-outline { border-color: #60a5fa !important; color: #93c5fd !important; }
+    #clearDoneBtn { min-width: 138px; text-align: center; white-space: nowrap; }
+    #soundToggleBtn { min-width: 112px; text-align: center; white-space: nowrap; }
+
+    /* 테이블 */
+    .table-wrap { padding: 0 24px 24px; overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; min-width: 980px; table-layout: fixed; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04); }
+    table th:nth-child(1), table td:nth-child(1) { width: 44px; }
+    table th:nth-child(2), table td:nth-child(2) { width: 114px; }
+    table th:nth-child(3), table td:nth-child(3) { width: 160px; }
+    table th:nth-child(4), table td:nth-child(4) { width: 115px; }
+    table th:nth-child(5), table td:nth-child(5) { width: 115px; }
+    table th:nth-child(6), table td:nth-child(6) { width: 115px; }
+    table th:nth-child(7), table td:nth-child(7) { width: 168px; }
+    table th:nth-child(8), table td:nth-child(8) { width: 120px; }
+    table th:nth-child(9), table td:nth-child(9) { width: 90px; }
+    table td:nth-child(3), table td:nth-child(7), table td:nth-child(8) { white-space: nowrap; font-variant-numeric: tabular-nums; }
+    th { background: var(--bg-header-dark); color: #ffffff; padding: 10px 8px; font-size: 0.85rem; font-weight: 700; border: 1px solid var(--bg-header-sub); white-space: nowrap; }
+    td { border: 1px solid var(--border-light); padding: 6px; text-align: center; vertical-align: middle; background: #ffffff; }
+    tbody tr:nth-child(even) td { background: #f8fafc; }
+    tr.row-running td { background-color: #bfdbfe !important; border-color: #93c5fd !important; }
+    tr.row-warning td { background-color: var(--danger-bg) !important; border-color: var(--danger-border); }
+    tr.row-warning .cell-remain, tr.row-warning .cell-result-time { color: var(--danger); font-weight: 800; }
+    tr.row-done td { background-color: #e2e8f0 !important; color: #64748b !important; }
+    td input[type="text"], td input[type="number"] { padding: 5px 6px; font-family: inherit; font-size: 0.9rem; border: 1.5px solid var(--border-color); border-radius: 5px; background: #ffffff; color: var(--text-main); }
+    td input[type="text"] { width: 100%; }
+    td input[type="number"] { text-align: center; width: 48px; }
+    input[type="text"]:focus, input[type="number"]:focus { outline: none; border-color: #3b82f6 !important; box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15); }
+    .cell-base-time { font-size: 0.82rem; color: var(--text-muted); }
+    .cell-result-time { font-size: 0.88rem; font-weight: 700; color: var(--text-accent); }
+    .cell-remain { font-size: 0.9rem; font-weight: 700; }
+    .no-col { font-weight: 700; color: var(--text-muted); }
+
+    /* 사용 방법 & 푸터 */
+    .guide-wrap { padding: 24px; display: grid; gap: 18px; }
+    .guide-card { border: 1px solid var(--border-light); border-radius: var(--radius); padding: 20px 22px; background: #f8fafc; }
+    .guide-card.warning-card { background: #fef2f2; border-color: #fecaca; }
+    .footer-note { padding: 12px 24px 18px; font-size: 0.8rem; color: var(--text-muted); border-top: 1px solid #e2e8f0; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+
+    /* ===== 비퀘 로테이션 탭 전용 스타일 (.kd-*) ===== */
+    .kd-wrap { padding: 20px 24px 28px; }
+    .kd-subnote {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+      padding-left: 2px;
+    }
+    .kd-my-bar {
+      background: #f8fafc;
+      border: 1px solid var(--border-light);
+      border-radius: 10px;
+      padding: 10px 14px;
+      margin-bottom: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--bg-header-dark);
+    }
+    .kd-my-bar input {
+      width: 105px;
+      padding: 6px 9px;
+      border: 1.5px solid var(--border-light);
+      border-radius: 7px;
+      font-size: 0.85rem;
+      background: #ffffff;
+      color: var(--text-main);
+    }
+    .kd-my-badge {
+      background: #fef3c7;
+      color: #92400e;
+      border: 1px solid #fcd34d;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+    .kd-group-card {
+      background: #ffffff;
+      border: 1px solid var(--border-light);
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-bottom: 12px;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .kd-group-card.is-today {
+      border: 2px solid #1e3a8a;
+      background: #f8fbff;
+      box-shadow: 0 4px 12px rgba(30, 58, 138, 0.1);
+    }
+    .kd-group-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .kd-group-title {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 800;
+      font-size: 0.96rem;
+      color: var(--bg-header-dark);
+    }
+    .kd-badge { font-size: 0.73rem; padding: 2px 9px; border-radius: 999px; font-weight: 700; }
+    .kd-badge-today { background: #1e3a8a; color: #fff; }
+    .kd-badge-tomorrow { background: #dbeafe; color: #1d4ed8; }
+    .kd-badge-after { background: #e2e8f0; color: #475569; }
+
+    .kd-switch-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      cursor: pointer;
+      user-select: none;
+    }
+    .kd-group-card.is-today .kd-switch-wrap { color: #1e3a8a; }
+    .kd-switch { position: relative; display: inline-block; width: 40px; height: 22px; }
+    .kd-switch input { opacity: 0; width: 0; height: 0; }
+    .kd-slider { position: absolute; inset: 0; background: #94a3b8; border-radius: 999px; transition: 0.2s; }
+    .kd-slider::before {
+      content: ""; position: absolute; width: 16px; height: 16px; left: 3px; top: 3px;
+      background: #fff; border-radius: 50%; transition: 0.2s; box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+    }
+    .kd-switch input:checked + .kd-slider { background: #1e3a8a; }
+    .kd-switch input:checked + .kd-slider::before { transform: translateX(18px); }
+
+    .kd-chip-wrap { display: flex; flex-wrap: wrap; gap: 7px; min-height: 28px; }
+    .kd-chip {
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 4px 6px 4px 10px; border-radius: 8px;
+      background: #f1f5f9; border: 1px solid #cbd5e1;
+      font-size: 0.88rem; font-weight: 700; color: #0f172a;
+      cursor: pointer; user-select: none; transition: all 0.15s;
+    }
+    .kd-chip:hover { filter: brightness(0.95); }
+    .kd-chip.has-tag { background: #e0e7ff; border-color: #a5b4fc; color: #1e3a8a; }
+    .kd-chip.is-my { background: #fef9c3; border-color: #f59e0b; color: #78350f; }
+    .kd-chip.is-my .kd-tag-dot {
+      color: #92400e;
+      background: rgba(255, 255, 255, 0.92);
+    }
+    .kd-chip.active { outline: 2px solid #1e3a8a; outline-offset: 1px; }
+    .kd-tag-dot { font-size: 0.74rem; font-weight: 600; color: #4338ca; background: rgba(255,255,255,0.88); padding: 1px 5px; border-radius: 4px; }
+    .kd-chip-del {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 17px; height: 17px; border: none; background: transparent; color: #64748b;
+      font-size: 0.95rem; line-height: 1; border-radius: 4px; cursor: pointer; padding: 0;
+    }
+    .kd-chip-del:hover { background: rgba(239, 68, 68, 0.18); color: #ef4444; }
+    .kd-empty { font-size: 0.82rem; color: var(--text-muted); }
+
+    .kd-quick-add {
+      margin-top: 12px; padding-top: 10px; border-top: 1px dashed #cbd5e1;
+      display: flex; gap: 6px; align-items: center;
+    }
+    .kd-quick-add input {
+      width: 120px; padding: 6px 9px; border: 1.5px solid var(--border-light);
+      border-radius: 7px; font-size: 0.84rem; background: #ffffff; color: var(--text-main);
+    }
+    .kd-btn-sm { padding: 5px 10px; font-size: 0.78rem; border-radius: 7px; }
+
+    /* 플로팅 동맹 메모 팝오버 */
+    .kd-popover {
+      position: fixed; z-index: 9999; width: 260px;
+      background: #ffffff; border: 1.5px solid #1e3a8a; border-radius: 10px;
+      padding: 11px 12px; box-shadow: 0 12px 28px rgba(15, 23, 42, 0.25);
+      display: none;
+    }
+    .kd-popover.open { display: block; }
+    .kd-pop-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
+    .kd-pop-title { font-weight: 800; font-size: 0.9rem; color: #1e3a8a; }
+    .kd-pop-close { border: none; background: transparent; color: #64748b; font-size: 1.15rem; line-height: 1; cursor: pointer; padding: 0 4px; }
+    .kd-ally-list { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 9px; min-height: 22px; align-items: center; }
+    .kd-ally-none { font-size: 0.8rem; color: #64748b; font-style: italic; }
+    .kd-ally-badge {
+      display: inline-flex; align-items: center; gap: 4px;
+      background: #dbeafe; color: #1e3a8a; border: 1px solid #93c5fd;
+      padding: 2px 6px 2px 8px; border-radius: 6px; font-size: 0.78rem; font-weight: 700;
+    }
+    .kd-ally-del { border: none; background: transparent; color: #1e3a8a; cursor: pointer; font-size: 0.9rem; line-height: 1; padding: 0 2px; border-radius: 3px; }
+    .kd-ally-del:hover { background: rgba(239, 68, 68, 0.18); color: #ef4444; }
+    .kd-ally-form { display: flex; gap: 6px; align-items: center; }
+    .kd-ally-form input {
+      flex: 1; min-width: 0; padding: 6px 8px; border: 1.5px solid #cbd5e1;
+      border-radius: 7px; font-size: 0.82rem; background: #ffffff; color: #0f172a;
+    }
+    .kd-ally-error { font-size: 0.74rem; color: #ef4444; margin-top: 4px; min-height: 14px; }
+
+    /* ===== 다크 모드 통합 ===== */
+    body.dark-mode { background-color: #0f172a !important; color: #e2e8f0 !important; }
+    body.dark-mode .container { background-color: #1e293b !important; color: #e2e8f0 !important; }
+    body.dark-mode .info-box { background-color: #1e293b !important; border-color: #334155 !important; }
+    body.dark-mode .info-box-body, body.dark-mode .info-box-body li, body.dark-mode .info-box-body p, body.dark-mode .info-box-body span { color: #e2e8f0 !important; }
+    body.dark-mode .info-box-header { color: #ffffff !important; }
+    body.dark-mode .now-box-wrap { background: #0f172a; border-color: rgba(96, 165, 250, 0.45); box-shadow: none; }
+    body.dark-mode .now-date-pill { color: #94a3b8; border-bottom-color: #334155; }
+    body.dark-mode .now-time-pill, body.dark-mode .kst-clock { color: #60a5fa !important; }
+    body.dark-mode table, body.dark-mode tbody, body.dark-mode tbody tr, body.dark-mode tbody td { background-color: #1e293b !important; border-color: #334155 !important; color: #e2e8f0 !important; }
+    body.dark-mode tr.row-running td { background-color: #1e3a8a !important; border-color: #3b82f6 !important; color: #f8fafc !important; }
+    body.dark-mode tr.row-running .cell-result-time, body.dark-mode tr.row-running .cell-remain { color: #93c5fd !important; }
+    body.dark-mode tr.row-warning td { background-color: rgba(220, 38, 38, 0.28) !important; color: #fecaca !important; }
+    body.dark-mode tr.row-done td { background-color: #334155 !important; color: #94a3b8 !important; }
+    body.dark-mode input[type="text"], body.dark-mode input[type="number"], body.dark-mode select { background-color: #0f172a !important; color: #f1f5f9 !important; border-color: #475569 !important; }
+    body.dark-mode .step-btn, body.dark-mode .btn-outline { background-color: #334155 !important; color: #e2e8f0 !important; border-color: #475569 !important; }
+    body.dark-mode .tz-custom-btn, body.dark-mode .tz-custom-menu { background: #1e293b; border-color: #475569; color: #f1f5f9; }
+    body.dark-mode .tz-custom-item { color: #e2e8f0; }
+    body.dark-mode .guide-card { background: #1e293b; border-color: #334155; }
+    body.dark-mode .guide-card.warning-card { background: #1e293b; border-color: #7f1d1d; }
+    body.dark-mode .footer-note { border-top-color: #334155; color: #94a3b8; }
+
+    /* 다크 모드 - 왕국 정보 탭 */
+    body.dark-mode .kd-subnote { color: #94a3b8; }
+    body.dark-mode .kd-my-bar { background: #0f172a; border-color: #334155; color: #f1f5f9; }
+    body.dark-mode .kd-group-card { background: #0f172a; border-color: #334155; }
+    body.dark-mode .kd-group-card.is-today { background: #172554; border-color: #60a5fa; }
+    body.dark-mode .kd-group-title, body.dark-mode .kd-group-card.is-today .kd-switch-wrap { color: #f1f5f9; }
+    body.dark-mode .kd-badge-after { background: #334155; color: #cbd5e1; }
+    body.dark-mode .kd-switch input:checked + .kd-slider { background: #3b82f6; }
+    body.dark-mode .kd-chip { background: #1e293b; border-color: #475569; color: #f8fafc; }
+    body.dark-mode .kd-chip.has-tag { background: #1e3a8a; border-color: #60a5fa; color: #eff6ff; }
+    body.dark-mode .kd-chip.has-tag .kd-tag-dot { background: rgba(255,255,255,0.18); color: #dbeafe; }
+    body.dark-mode .kd-chip.is-my { background: #78350f; border-color: #f59e0b; color: #fef3c7; }
+    body.dark-mode .kd-chip.is-my .kd-tag-dot { color: #fef3c7; background: rgba(255, 255, 255, 0.16); }
+    body.dark-mode .kd-chip.active { outline-color: #60a5fa; }
+    body.dark-mode .kd-quick-add { border-top-color: #334155; }
+    body.dark-mode .kd-popover { background: #1e293b; border-color: #60a5fa; }
+    body.dark-mode .kd-pop-title { color: #f1f5f9; }
+
+/* ===== 미니 모드 (버튼 토글) ===== */
+body.mini-mode {
+  padding: 12px;
+}
+body.mini-mode .container {
+  max-width: 420px;
+}
+body.mini-mode .title-bar,
+body.mini-mode .tab-bar,
+body.mini-mode .dashboard,
+body.mini-mode .toolbar,
+body.mini-mode .footer-note {
+  display: none !important;
+}
+body.mini-mode .tab-panel {
+  min-height: auto;
+}
+body.mini-mode .table-wrap {
+  padding: 0;
+}
+body.mini-mode table {
+  min-width: 0 !important;
+  border-radius: 0;
+}
+
+/* No.(1), 기준시각(3), 추가시/분/초(4,5,6), 완료예정(7), 관리(9) 숨김 */
+body.mini-mode th:nth-child(1), body.mini-mode td:nth-child(1),
+body.mini-mode th:nth-child(3), body.mini-mode td:nth-child(3),
+body.mini-mode th:nth-child(4), body.mini-mode td:nth-child(4),
+body.mini-mode th:nth-child(5), body.mini-mode td:nth-child(5),
+body.mini-mode th:nth-child(6), body.mini-mode td:nth-child(6),
+body.mini-mode th:nth-child(7), body.mini-mode td:nth-child(7),
+body.mini-mode th:nth-child(9), body.mini-mode td:nth-child(9) {
+  display: none !important;
+}
+
+body.mini-mode th:nth-child(2), body.mini-mode td:nth-child(2) { width: 48% !important; }
+body.mini-mode th:nth-child(8), body.mini-mode td:nth-child(8) { width: 52% !important; font-size: 0.98rem; }
+body.mini-mode td input[type="text"] {
+  border: none;
+  background: transparent;
+  font-weight: 600;
+  padding: 4px;
+}
+
+/* 미니 모드일 때만 상단에 보이는 복귀 바 */
+#miniHeaderBar {
+  display: none;
+  background: var(--bg-header-dark);
+  color: #ffffff;
+  padding: 8px 12px;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+body.mini-mode #miniHeaderBar {
+  display: flex;
+}
+ 
+ </style>
+</head>
+<body>
+  <div class="container">
+<div id="miniHeaderBar">
+      <span>⏱ YUKI TIMER</span>
+      <button type="button" id="exitMiniBtn" class="btn-outline kd-btn-sm" style="background: rgba(255,255,255,0.15); color: #fff; border-color: rgba(255,255,255,0.35);">원래대로</button>
+    </div>
+    <div class="title-bar">
+      <img src="logo.webp" alt="YUKI TIMER" class="title-logo" />
+      <img src="yukiavatar.webp" alt="Keitzyuki" class="title-avatar" />
+    </div>
+
+    <div class="tab-bar">
+      <button class="tab-btn active" data-tab="timer-tab">⏱ 타이머</button>
+      <button class="tab-btn" data-tab="rotation">👍 비퀘 로테이션</button>
+      <button class="tab-btn" data-tab="guide-tab">📖 가이드</button>
+      <div id="langSwitch" style="margin-left: auto; margin-right: 12px; align-self: center; display: inline-flex; align-items: center; gap: 2px; padding: 3px; border: 1px solid rgba(255, 255, 255, 0.35); border-radius: 8px; background: rgba(255, 255, 255, 0.1);">
+        <span style="padding: 0 4px 0 5px; font-size: 0.85rem;">🌐</span>
+        <button type="button" id="langBtnKo" data-lang="ko" style="padding: 3px 9px; border: 1px solid transparent; border-radius: 5px; background: transparent; color: rgba(255, 255, 255, 0.75); font-size: 0.8rem; font-weight: 600; cursor: pointer;">KR</button>
+        <button type="button" id="langBtnEn" data-lang="en" style="padding: 3px 9px; border: 1px solid transparent; border-radius: 5px; background: transparent; color: rgba(255, 255, 255, 0.75); font-size: 0.8rem; font-weight: 600; cursor: pointer;">EN</button>
+      </div>
+<button type="button" id="miniModeBtn" title="미니 모드" style="margin-right: 12px; align-self: center; display: inline-flex; align-items: center; justify-content: center; height: 32px; padding: 0 13px; border: 1px solid rgba(255, 255, 255, 0.35); border-radius: 8px; background: rgba(255, 255, 255, 0.1); color: #ffffff; font-size: 0.8rem; font-weight: 700; cursor: pointer; white-space: nowrap; box-sizing: border-box;">🗗 미니 모드</button>
+      <div id="themeSwitch" style="margin-right: 12px; align-self: center; display: inline-flex; align-items: center; gap: 2px; padding: 3px; border: 1px solid rgba(255, 255, 255, 0.35); border-radius: 8px; background: rgba(255, 255, 255, 0.1);">
+        <button type="button" id="themeBtnLight" title="라이트 모드" style="padding: 3px 8px; border: 1px solid transparent; border-radius: 5px; background: transparent; color: rgba(255, 255, 255, 0.75); font-size: 0.85rem; cursor: pointer; line-height: 1.2;">☀️</button>
+        <button type="button" id="themeBtnDark" title="다크 모드" style="padding: 3px 8px; border: 1px solid transparent; border-radius: 5px; background: transparent; color: rgba(255, 255, 255, 0.75); font-size: 0.85rem; cursor: pointer; line-height: 1.2;">🌙</button>
+      </div>
+    </div>
+
+    <!-- 탭 1: 타이머 메인 -->
+    <div id="timer-tab" class="tab-panel active">
+      <div class="dashboard">
+        <div class="info-box">
+          <div class="info-box-header" id="clockHeader">현재 시간</div>
+          <div class="info-box-body">
+            <div style="display: flex; align-items: center; justify-content: center; gap: 6px;">
+              <span style="padding: 5px 10px; border: 1.5px solid var(--border-color); border-radius: 6px; background: var(--bg-header-dark); color: #ffffff; font-size: 0.84rem; font-weight: 700; white-space: nowrap;">시간대</span>
+              <div class="tz-custom-wrap" id="tzCustomWrap">
+                <button type="button" class="tz-custom-btn" id="tzCustomBtn">
+                  <span id="tzCustomText">KST (+9)</span>
+                  <span class="tz-arrow">▾</span>
+                </button>
+                <div class="tz-custom-menu" id="tzCustomMenu">
+                  <div class="tz-custom-item" data-val="Asia/Seoul|KST" data-short="KST (+9)">한국 (KST, UTC+9)</div>
+                  <div class="tz-custom-item" data-val="Etc/GMT+2|UTC-2" data-short="UTC-2">서버 시간 (UTC-2)</div>
+                  <div class="tz-custom-item" data-val="UTC|UTC" data-short="UTC (+0)">세계 표준시 (UTC)</div>
+                  <div class="tz-custom-item" data-val="Asia/Tokyo|JST" data-short="JST (+9)">일본 (JST, UTC+9)</div>
+                  <div class="tz-custom-item" data-val="America/New_York|EST/EDT" data-short="ET (US)">미국 동부 (EST/EDT)</div>
+                  <div class="tz-custom-item" data-val="America/Los_Angeles|PST/PDT" data-short="PT (US)">미국 서부 (PST/PDT)</div>
+                  <div class="tz-custom-item" data-val="Europe/London|GMT/BST" data-short="UK (GMT)">영국 (GMT/BST)</div>
+                  <div class="tz-custom-item" data-val="Europe/Berlin|CET/CEST" data-short="CET (EU)">유럽 중부 (CET/CEST)</div>
+                  <div class="tz-custom-item" data-val="Asia/Shanghai|CST" data-short="CST (+8)">중국 (CST, UTC+8)</div>
+                  <div class="tz-custom-item" data-val="Australia/Sydney|AEST/AEDT" data-short="AET (AU)">호주 시드니 (AEST/AEDT)</div>
+                </div>
+              </div>
+              <select id="timezoneSelect" style="display: none;">
+                <option value="Asia/Seoul|KST">한국 (KST, UTC+9)</option>
+                <option value="Etc/GMT+2|UTC-2">서버 시간 (UTC-2)</option>
+                <option value="UTC|UTC">세계 표준시 (UTC)</option>
+                <option value="Asia/Tokyo|JST">일본 (JST, UTC+9)</option>
+                <option value="America/New_York|EST/EDT">미국 동부 (EST/EDT)</option>
+                <option value="America/Los_Angeles|PST/PDT">미국 서부 (PST/PDT)</option>
+                <option value="Europe/London|GMT/BST">영국 (GMT/BST)</option>
+                <option value="Europe/Berlin|CET/CEST">유럽 중부 (CET/CEST)</option>
+                <option value="Asia/Shanghai|CST">중국 (CST, UTC+8)</option>
+                <option value="Australia/Sydney|AEST/AEDT">호주 시드니 (AEST/AEDT)</option>
+              </select>
+            </div>
+            <div id="kstClock" class="kst-clock">0000-00-00 00:00:00</div>
+          </div>
+        </div>
+
+        <div class="info-box">
+          <div class="info-box-header">🎯 목표 시각 설정</div>
+          <div class="info-box-body">
+            <div class="inline-controls">
+              <div class="num-stepper">
+                <button type="button" class="step-btn" data-step-target="targetHour" data-delta="-1">−</button>
+                <input type="number" id="targetHour" min="0" max="23" value="2" />
+                <button type="button" class="step-btn" data-step-target="targetHour" data-delta="1">+</button>
+              </div>
+              <span>시</span>
+              <div class="num-stepper">
+                <button type="button" class="step-btn" data-step-target="targetMin" data-delta="-1">−</button>
+                <input type="number" id="targetMin" min="0" max="59" value="0" />
+                <button type="button" class="step-btn" data-step-target="targetMin" data-delta="1">+</button>
+              </div>
+              <span>분</span>
+            </div>
+            <div id="targetRemain" class="target-remain">남은 시간 계산 중...</div>
+          </div>
+        </div>
+
+        <div class="info-box">
+          <div class="info-box-header alert-header">🚨 임박 알림 (빨간줄) 기준</div>
+          <div class="info-box-body">
+            <div class="inline-controls">
+              <div class="num-stepper">
+                <button type="button" class="step-btn alert-step" data-step-target="warnMin" data-delta="-1">−</button>
+                <input type="number" class="alert-input" id="warnMin" min="0" max="59" value="1" />
+                <button type="button" class="step-btn alert-step" data-step-target="warnMin" data-delta="1">+</button>
+              </div>
+              <span>분</span>
+              <div class="num-stepper">
+                <button type="button" class="step-btn alert-step" data-step-target="warnSec" data-delta="-1">−</button>
+                <input type="number" class="alert-input" id="warnSec" min="0" max="59" value="0" />
+                <button type="button" class="step-btn alert-step" data-step-target="warnSec" data-delta="1">+</button>
+              </div>
+              <span>초 전</span>
+            </div>
+            <div class="alert-desc">설정한 시간 이하로 남으면 빨갛게 표시됩니다.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="toolbar">
+        <div class="btn-group">
+          <button class="btn-primary" id="addRowBtn">+ 항목 행 추가</button>
+          <button class="btn-outline" id="clearAllBtn">전체 초기화</button>
+          <button type="button" class="btn-outline" id="sortRemainBtn">⏳ 남은 시간순 정렬</button>
+          <button type="button" class="btn-outline" id="clearDoneBtn">🧹 완료 항목 정리</button>
+          <button type="button" id="soundToggleBtn" class="btn-outline" style="margin-left: 6px;">🔔 알림음 ON</button>
+          <button type="button" id="testSoundBtn" class="btn-outline" style="margin-left: 4px; padding: 6px 10px; font-size: 0.82rem;">소리 테스트</button>
+          <span style="display: inline-flex; align-items: center; gap: 6px; margin-left: 8px; font-size: 0.85rem; font-weight: 600;">
+            <span>🔊</span>
+            <input type="range" id="volumeSlider" min="0" max="100" value="80" style="width: 85px; cursor: pointer; accent-color: #2563eb;" />
+            <span id="volumeLabel" style="min-width: 34px;">80%</span>
+          </span>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th class="no-col">No.</th>
+              <th class="memo-col">항목 / 메모</th>
+              <th id="thBaseTime">기준 시각 (KST)</th>
+              <th>추가 시</th>
+              <th>추가 분</th>
+              <th>추가 초</th>
+              <th id="thResultTime">완료 예정 시각</th>
+              <th>남은 시간</th>
+              <th class="action-col">관리</th>
+            </tr>
+          </thead>
+          <tbody id="timerBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- 탭 2: 비퀘 로테이션 -->
+    <div id="rotation" class="tab-panel">
+      <div class="kd-wrap">
+        <div class="kd-subnote" id="kdSubtitle">갱신 기준: 서버 시간 00:00 (UTC-2) · 왕국 클릭 시 메모 표시 · 되돌리기: Ctrl+Z</div>
+
+        <div class="kd-my-bar">
+          <label for="kdMyServerInput" id="kdMyLabel">내 서버 :</label>
+          <input type="text" id="kdMyServerInput" class="kd-server-num-input" inputmode="numeric" maxlength="4" placeholder="서버 입력" />
+          <button type="button" class="btn-primary kd-btn-sm" id="kdMyServerApplyBtn">적용</button>
+          <button type="button" class="btn-outline kd-btn-sm" id="kdMyServerClearBtn" style="display:none;">해제</button>
+          <span class="kd-my-badge" id="kdMyServerStatus" style="display:none;"></span>
+          <span style="margin-left: auto; display: inline-flex; gap: 6px; align-items: center;">
+            <button type="button" class="btn-outline kd-btn-sm" id="kdExportBtn">💾 백업 저장</button>
+            <button type="button" class="btn-outline kd-btn-sm" id="kdImportBtn">📂 복구</button>
+            <input type="file" id="kdImportFile" accept=".json,application/json" style="display:none;" />
+          </span>
+        </div>
+
+        <div id="kdGroupsWrap"></div>
+      </div>
+    </div>
+
+    <!-- 탭 3: 가이드 -->
+    <div id="guide-tab" class="tab-panel">
+      <!-- 한국어 가이드 -->
+      <div class="guide-wrap" id="guideKo">
+        <div class="info-box" style="margin-bottom: 16px;">
+          <div class="info-box-header" style="color: #ffffff; background-color: #dc2626;">⚠ 시간 동기화 및 주의사항</div>
+          <div class="info-box-body" style="text-align: left; align-items: flex-start; line-height: 1.7;">
+            <ul style="margin: 0; padding-left: 20px;">
+              <li><strong>시간 기준:</strong> PC 설정 시계를 읽어와 선택한 시간대(KST, UTC-2 등)로 변환합니다.</li>
+              <li><strong>시계 오차 방지:</strong> 기기 설정에서 <strong>'시간 자동 설정'</strong>을 켜두세요. (시계 우클릭 → 날짜 및 시간 → 지금 동기화)</li>
+              <li><strong>절전 주의:</strong> 브라우저의 <strong>절전 탭</strong>이나 <strong>PC 절전 모드</strong> 시 알림이 지연될 수 있습니다. (해제 시 즉시 갱신)</li>
+              <li><strong>데이터 저장 및 백업:</strong> 모든 설정과 왕국 정보는 현재 브라우저에만 저장됩니다. (시크릿 창·타 기기·쿠키 삭제 시 초기화)<br />중요한 왕국 정보는 <strong>💾 백업 저장</strong>으로 파일을 따로 보관해 두세요.</li>
+              <li><strong>그룹 자동 전환:</strong> 로테이션의 <strong>오픈 그룹으로 설정</strong>은 서버 시간 <strong>00:00 (UTC-2)</strong> 기준으로 매일 자동 전환됩니다.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="info-box">
+          <div class="info-box-header" style="color: #ffffff;">📖 기본 사용 방법</div>
+          <div class="info-box-body" style="text-align: left; align-items: flex-start; line-height: 1.7;">
+            <ol style="margin: 0; padding-left: 20px;">
+              <li><strong>시간대:</strong> 좌측 상단에서 원하는 국가/서버 시간대 선택</li>
+              <li><strong>목표 시각:</strong> 상단 중앙 시/분 입력 → 다음 해당 시각까지 카운트다운</li>
+              <li><strong>임박 알림:</strong> 상단 우측 기준(예: 1분 전) 이하일 때 행 붉게 강조</li>
+              <li><strong>타이머 입력:</strong> 표에 <strong>추가 시/분/초</strong> 입력 시 완료 예정·남은 시간 자동 계산</li>
+              <li><strong>알림음:</strong> 표 상단 버튼으로 ON/OFF 및 슬라이더로 음량 조절</li>
+              <li><strong>비퀘 로테이션:</strong> 내 서버 설정(<code>👑</code>), 칩 클릭 시 동맹 메모, <strong>💾 백업 저장</strong> / <strong>📂 복구</strong> (실수 시 <strong>Ctrl+Z</strong>)</li>
+              <li><strong>미니 모드:</strong> 우측 상단 <strong>🗗 미니 모드</strong> 클릭 시 항상 위에 떠 있는 작은 타이머 창 실행 (빠른 추가·초기화·삭제 지원)</li>
+              <li><strong>관리/테마:</strong> [↻](초기화) / [−](행 삭제) / 우측 상단 <strong>KR·EN, 다크·라이트 모드</strong></li>
+            </ol>
+          </div>
+        </div>
+      </div>
+
+      <!-- 영문 가이드 -->
+      <div class="guide-wrap" id="guideEn" style="display: none;">
+        <div class="info-box" style="margin-bottom: 16px;">
+          <div class="info-box-header" style="color: #ffffff; background-color: #dc2626;">⚠ Time Sync &amp; Notes</div>
+          <div class="info-box-body" style="text-align: left; align-items: flex-start; line-height: 1.7;">
+            <ul style="margin: 0; padding-left: 20px;">
+              <li><strong>Time Basis:</strong> Reads your PC clock and converts it to the selected time zone (KST, UTC-2, etc.).</li>
+              <li><strong>Prevent Clock Drift:</strong> Keep <strong>'Set time automatically'</strong> enabled in your system settings. (Right-click clock → Adjust date and time → Sync now)</li>
+              <li><strong>Sleep Mode:</strong> Alerts may be delayed when your browser tab sleeps or your PC enters sleep mode. (Updates immediately once awake)</li>
+              <li><strong>Data &amp; Backup:</strong> All settings and kingdom data are stored locally in this browser only. (Clearing cookies/site data, incognito mode, or switching devices will reset it.)<br />Use <strong>💾 Backup</strong> to save your kingdom data safely.</li>
+              <li><strong>Auto Rotation:</strong> <strong>Set as Open</strong> in Covert Ops Rotation advances automatically every day at Server Time <strong>00:00 (UTC-2)</strong>.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="info-box">
+          <div class="info-box-header" style="color: #ffffff;">📖 Quick Guide</div>
+          <div class="info-box-body" style="text-align: left; align-items: flex-start; line-height: 1.7;">
+            <ol style="margin: 0; padding-left: 20px;">
+              <li><strong>Time Zone:</strong> Select your preferred region or server time at the top left.</li>
+              <li><strong>Target Time:</strong> Enter hour/minute at the top center to count down to the next occurrence.</li>
+              <li><strong>Urgent Alert:</strong> Rows turn red when remaining time falls below the threshold on the top right.</li>
+              <li><strong>Timer Input:</strong> Enter <strong>Add H / M / S</strong> in the table to calculate ETA and remaining time automatically.</li>
+              <li><strong>Sound:</strong> Toggle alerts ON/OFF and adjust volume with the slider above the table.</li>
+              <li><strong>Covert Ops Rotation:</strong> Set <strong>My Kingdom</strong> (<code>👑</code>), click chips to manage allies, and use <strong>💾 Backup</strong> / <strong>📂 Restore</strong> (Undo: <strong>Ctrl+Z</strong>).</li>
+              <li><strong>Mini Mode:</strong> Click <strong>🗗 Mini Mode</strong> at the top right for an always-on-top compact timer window (quick add, reset, and delete supported).</li>
+              <li><strong>Controls &amp; Theme:</strong> [↻] (Reset) / [−] (Delete) / Top-right <strong>KR·EN &amp; Dark/Light Mode</strong>.</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-note">
+      <span>Tip : 탭을 전환해도 타이머는 백그라운드에서 멈추지 않고 계속 갱신됩니다.</span>
+      <span>by. KeitzYuki</span>
+    </div>
+  </div>
+
+  <!-- 플로팅 동맹 메모 팝오버 -->
+  <div class="kd-popover" id="kdPopover">
+    <div class="kd-pop-head">
+      <span class="kd-pop-title" id="kdPopTitle">#0</span>
+      <button type="button" class="kd-pop-close" id="kdPopCloseBtn" title="닫기">&times;</button>
+    </div>
+    <div class="kd-ally-list" id="kdPopAllyList"></div>
+    <form class="kd-ally-form" id="kdPopAllyForm">
+      <input type="text" id="kdAllyInput" maxlength="4" placeholder="영문/숫자 3~4자리" autocomplete="off" />
+      <button type="submit" class="btn-primary kd-btn-sm" id="kdPopAddBtn">추가</button>
+    </form>
+    <div class="kd-ally-error" id="kdPopAllyError"></div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = "keitzyuki_timer_v2";
+    const BASE_TITLE = "YUKI TIMER";
+    const LANG_KEY = "yukiTimerLang";
+
+    // 탭 전환
+    const tabBtns = document.querySelectorAll(".tab-btn");
+    const tabPanels = document.querySelectorAll(".tab-panel");
+    tabBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        tabBtns.forEach((b) => b.classList.remove("active"));
+        tabPanels.forEach((p) => p.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById(btn.dataset.tab).classList.add("active");
+        if (window.kdRenderPopover) window.kdRenderPopover();
+      });
+    });
+
+    // Web Audio API
+    let audioCtx = null;
+    function ensureAudioCtx() {
+      if (!audioCtx) {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (AC) audioCtx = new AC();
+      }
+      if (audioCtx && audioCtx.state === "suspended") audioCtx.resume();
+    }
+    function playTone(freq, durationSec, startOffsetSec = 0, type = "sine", volume = 0.18) {
+      if (!audioCtx) return;
+      const now = audioCtx.currentTime + startOffsetSec;
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = type;
+      osc.frequency.setValueAtTime(freq, now);
+      const finalVol = Math.max(0.001, volume * ((Number(state.volume ?? 80)) / 100));
+      gain.gain.setValueAtTime(finalVol, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + durationSec);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start(now);
+      osc.stop(now + durationSec);
+    }
+    function playWarningSound() {
+      if (!state.soundEnabled) return;
+      ensureAudioCtx();
+      playTone(660, 0.12, 0, "sine", 0.15);
+      playTone(660, 0.12, 0.16, "sine", 0.15);
+    }
+    function playDoneSound() {
+      if (!state.soundEnabled) return;
+      ensureAudioCtx();
+      playTone(587.33, 0.16, 0, "triangle", 0.22);
+      playTone(783.99, 0.16, 0.18, "triangle", 0.22);
+      playTone(1046.50, 0.35, 0.36, "triangle", 0.24);
+    }
+
+    const notifiedWarn = new Set();
+    const notifiedDone = new Set();
+    let blinkFlag = false;
+    function updateTabTitle(doneCount, warnCount) {
+      document.title = BASE_TITLE;
+    }
+
+    function getSelectedTz() {
+      const [tz, label] = (state.timezone || "Asia/Seoul|KST").split("|");
+      return { tz, label };
+    }
+    function getNowKST() {
+      const { tz } = getSelectedTz();
+      return new Date(new Date().toLocaleString("en-US", { timeZone: tz }));
+    }
+    function formatDateTimeInTz(ts) {
+      if (!ts) return "-";
+      const { tz } = getSelectedTz();
+      return formatDateTime(new Date(new Date(ts).toLocaleString("en-US", { timeZone: tz })));
+    }
+    function updateTzLabels() {
+      const { label } = getSelectedTz();
+      const isEn = (localStorage.getItem(LANG_KEY) || "ko") === "en";
+      const ch = document.getElementById("clockHeader");
+      const tb = document.getElementById("thBaseTime");
+      if (ch) ch.textContent = isEn ? "Current Time" : "현재 시간";
+      if (tb) tb.textContent = isEn ? `Base Time (${label})` : `기준 시각 (${label})`;
+    }
+    function pad(n) { return String(n).padStart(2, "0"); }
+    function formatDateTime(d) {
+      if (!d || isNaN(d.getTime())) return "-";
+      return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}`;
+    }
+    function formatDateTimeBoxes(d) {
+      if (!d || isNaN(d.getTime())) return "-";
+      return `<span class="now-box-wrap"><span class="now-date-pill">${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}</span><span class="now-time-pill">${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}</span></span>`;
+    }
+    function formatDuration(diffMs) {
+      const isEn = (localStorage.getItem(LANG_KEY) || "ko") === "en";
+      if (diffMs <= 0) return isEn ? "Done / Expired" : "완료 / 시간 경과";
+      const totalSec = Math.floor(diffMs / 1000);
+      const h = pad(Math.floor(totalSec / 3600));
+      const m = pad(Math.floor((totalSec % 3600) / 60));
+      const s = pad(totalSec % 60);
+      return isEn ? `${h}h ${m}m ${s}s` : `${h}시간 ${m}분 ${s}초`;
+    }
+    function createEmptyRow() { return { memo: "", baseTimestamp: null, addH: "", addM: "", addS: "" }; }
+    function escapeHtml(str) {
+      return String(str || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    }
+
+    let state = {
+      timezone: "Asia/Seoul|KST", soundEnabled: true, volume: 80, darkMode: false,
+      targetHour: 2, targetMin: 0, warnMin: 1, warnSec: 0,
+      rows: Array.from({ length: 7 }, () => createEmptyRow())
+    };
+    function clampNumber(val, min, max) {
+      const n = parseInt(val, 10);
+      return isNaN(n) ? min : Math.min(max, Math.max(min, n));
+    }
+    function stepWrap(current, delta, min, max) {
+      const n = parseInt(current, 10) || 0;
+      const range = max - min + 1;
+      return ((((n - min) + delta) % range) + range) % range + min;
+    }
+    function saveState() { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }
+    function loadState() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          if (parsed && Array.isArray(parsed.rows)) state = { ...state, ...parsed };
+        }
+      } catch (e) {}
+    }
+
+    const timerBody = document.getElementById("timerBody");
+    const targetHourInput = document.getElementById("targetHour");
+    const targetMinInput = document.getElementById("targetMin");
+    const warnMinInput = document.getElementById("warnMin");
+    const warnSecInput = document.getElementById("warnSec");
+    const kstClockEl = document.getElementById("kstClock");
+    const targetRemainEl = document.getElementById("targetRemain");
+    const soundToggleBtn = document.getElementById("soundToggleBtn");
+    const testSoundBtn = document.getElementById("testSoundBtn");
+    const volumeSlider = document.getElementById("volumeSlider");
+    const volumeLabel = document.getElementById("volumeLabel");
+
+    function updateVolumeUI() {
+      const v = state.volume ?? 80;
+      if (volumeSlider) volumeSlider.value = v;
+      if (volumeLabel) volumeLabel.textContent = `${v}%`;
+    }
+    function updateSoundButton() {
+      if (!soundToggleBtn) return;
+      const isEn = (localStorage.getItem(LANG_KEY) || "ko") === "en";
+      soundToggleBtn.textContent = state.soundEnabled
+        ? (isEn ? "🔔 Sound ON" : "🔔 알림음 ON")
+        : (isEn ? "🔕 Sound OFF" : "🔕 알림음 OFF");
+      soundToggleBtn.style.opacity = state.soundEnabled ? "1" : "0.65";
+    }
+    function createRowStepperHtml(idx, field, value, maxVal) {
+      return `<div class="num-stepper">
+        <button type="button" class="step-btn" data-action="step" data-idx="${idx}" data-field="${field}" data-delta="-1">−</button>
+        <input type="number" min="0" max="${maxVal}" data-field="${field}" data-idx="${idx}" value="${value}" placeholder="0" />
+        <button type="button" class="step-btn" data-action="step" data-idx="${idx}" data-field="${field}" data-delta="1">+</button>
+      </div>`;
+    }
+    function renderTable() {
+      const isEn = (localStorage.getItem(LANG_KEY) || "ko") === "en";
+      timerBody.innerHTML = "";
+      state.rows.forEach((row, idx) => {
+        const tr = document.createElement("tr");
+        tr.id = `row-${idx}`;
+        tr.innerHTML = `
+          <td class="no-col">${idx + 1}</td>
+          <td class="memo-col"><input type="text" maxlength="16" data-field="memo" data-idx="${idx}" value="${escapeHtml(row.memo)}" placeholder="${isEn ? "Enter memo" : "메모 입력"}" /></td>
+          <td class="cell-base-time" id="base-${idx}">-</td>
+          <td>${createRowStepperHtml(idx, "addH", row.addH, 59)}</td>
+          <td>${createRowStepperHtml(idx, "addM", row.addM, 59)}</td>
+          <td>${createRowStepperHtml(idx, "addS", row.addS, 59)}</td>
+          <td class="cell-result-time" id="result-${idx}">-</td>
+          <td class="cell-remain" id="remain-${idx}">-</td>
+          <td class="action-col">
+            <button type="button" class="btn-outline" data-action="reset" data-idx="${idx}" title="${isEn ? "Reset row" : "행 초기화"}" style="padding:4px 9px; font-size:0.95rem; line-height:1;">↻</button>
+            <button type="button" class="btn-danger" data-action="delete" data-idx="${idx}" title="${isEn ? "Delete row" : "행 삭제"}" style="padding:4px 10px; font-size:1rem; font-weight:700; line-height:1;">−</button>
+          </td>`;
+        timerBody.appendChild(tr);
+      });
+      updateLiveTimes();
+    }
+    function resetRowAlertFlags(row) {
+      if (!row || !row.baseTimestamp) return;
+      const prefix = `${row.baseTimestamp}_`;
+      for (const k of [...notifiedWarn]) if (k.startsWith(prefix)) notifiedWarn.delete(k);
+      for (const k of [...notifiedDone]) if (k.startsWith(prefix)) notifiedDone.delete(k);
+    }
+    function updateLiveTimes() {
+      const isEn = (localStorage.getItem(LANG_KEY) || "ko") === "en";
+      const nowKST = getNowKST();
+      if (kstClockEl) kstClockEl.innerHTML = formatDateTimeBoxes(nowKST);
+
+      const th = Math.min(23, Math.max(0, Number(state.targetHour) || 0));
+      const tm = Math.min(59, Math.max(0, Number(state.targetMin) || 0));
+      const targetDate = new Date(nowKST.getTime());
+      targetDate.setHours(th, tm, 0, 0);
+      if (targetDate.getTime() <= nowKST.getTime()) targetDate.setDate(targetDate.getDate() + 1);
+      const diffMs = targetDate.getTime() - nowKST.getTime();
+      if (targetRemainEl) {
+        const labelText = isEn ? `Time until next ${pad(th)}:${pad(tm)}` : `다음 ${pad(th)}:${pad(tm)}까지 남은 시간`;
+        targetRemainEl.innerHTML = `<span class="target-cd-wrap"><span class="target-cd-label">${labelText}</span><span class="target-cd-arrow">➜</span><span class="target-cd-value">${formatDuration(diffMs)}</span></span>`;
+      }
+
+      let doneCount = 0, warnCount = 0;
+      const warnMs = ((Number(state.warnMin) || 0) * 60 + (Number(state.warnSec) || 0)) * 1000;
+      state.rows.forEach((row, idx) => {
+        const tr = document.getElementById(`row-${idx}`);
+        const baseEl = document.getElementById(`base-${idx}`);
+        const resultEl = document.getElementById(`result-${idx}`);
+        const remainEl = document.getElementById(`remain-${idx}`);
+        if (!tr || !baseEl || !resultEl || !remainEl) return;
+        const totalAddMs = ((Number(row.addH) || 0) * 3600 + (Number(row.addM) || 0) * 60 + (Number(row.addS) || 0)) * 1000;
+        if (!row.baseTimestamp || totalAddMs <= 0) {
+          tr.className = ""; baseEl.textContent = "-"; resultEl.textContent = "-"; remainEl.textContent = "-"; return;
+        }
+        const resultTs = row.baseTimestamp + totalAddMs;
+        const remMs = resultTs - Date.now();
+        baseEl.textContent = formatDateTimeInTz(row.baseTimestamp);
+        resultEl.textContent = formatDateTimeInTz(resultTs);
+        remainEl.textContent = formatDuration(remMs);
+        const flagKey = `${row.baseTimestamp}_${idx}`;
+        if (remMs <= 0) {
+          tr.className = "row-done"; doneCount++;
+          if (!notifiedDone.has(flagKey)) { notifiedDone.add(flagKey); playDoneSound(); }
+        } else if (warnMs > 0 && remMs <= warnMs) {
+          tr.className = "row-warning"; warnCount++;
+          if (!notifiedWarn.has(flagKey)) { notifiedWarn.add(flagKey); playWarningSound(); }
+        } else {
+          tr.className = "row-running";
+        }
+      });
+      updateTabTitle(doneCount, warnCount);
+    }
+
+    loadState();
+    targetHourInput.value = state.targetHour;
+    targetMinInput.value = state.targetMin;
+    warnMinInput.value = state.warnMin;
+    warnSecInput.value = state.warnSec;
+    updateTzLabels();
+    updateVolumeUI();
+    updateSoundButton();
+    if (state.darkMode) document.body.classList.add("dark-mode");
+    renderTable();
+    setInterval(updateLiveTimes, 1000);
+
+    // 대시보드 이벤트
+    const timezoneSelect = document.getElementById("timezoneSelect");
+    timezoneSelect.value = state.timezone || "Asia/Seoul|KST";
+    timezoneSelect.addEventListener("change", () => { state.timezone = timezoneSelect.value; saveState(); updateTzLabels(); updateLiveTimes(); });
+
+    function bindHeaderNum(el, key, min, max) {
+      el.addEventListener("input", () => { state[key] = clampNumber(el.value, min, max); saveState(); updateLiveTimes(); });
+      el.addEventListener("blur", () => { el.value = state[key]; });
+    }
+    bindHeaderNum(targetHourInput, "targetHour", 0, 23);
+    bindHeaderNum(targetMinInput, "targetMin", 0, 59);
+    bindHeaderNum(warnMinInput, "warnMin", 0, 59);
+    bindHeaderNum(warnSecInput, "warnSec", 0, 59);
+
+    document.querySelectorAll("[data-step-target]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const id = btn.dataset.stepTarget, delta = parseInt(btn.dataset.delta, 10), input = document.getElementById(id);
+        if (id === "targetHour") state.targetHour = stepWrap(state.targetHour, delta, 0, 23);
+        else if (id === "targetMin") state.targetMin = stepWrap(state.targetMin, delta, 0, 59);
+        else if (id === "warnMin") state.warnMin = stepWrap(state.warnMin, delta, 0, 59);
+        else if (id === "warnSec") state.warnSec = stepWrap(state.warnSec, delta, 0, 59);
+        input.value = state[id];
+        saveState(); updateLiveTimes();
+      });
+    });
+
+    document.getElementById("addRowBtn").addEventListener("click", () => { state.rows.push(createEmptyRow()); saveState(); renderTable(); });
+    document.getElementById("sortRemainBtn").addEventListener("click", () => {
+      const now = Date.now();
+      const info = (r) => {
+        const ms = ((Number(r.addH) || 0) * 3600 + (Number(r.addM) || 0) * 60 + (Number(r.addS) || 0)) * 1000;
+        if (!r.baseTimestamp || ms <= 0) return { g: 2, rem: Infinity };
+        const rem = (r.baseTimestamp + ms) - now;
+        return rem <= 0 ? { g: 1, rem } : { g: 0, rem };
+      };
+      state.rows.sort((a, b) => { const ia = info(a), ib = info(b); return ia.g !== ib.g ? ia.g - ib.g : ia.rem - ib.rem; });
+      notifiedWarn.clear(); notifiedDone.clear(); saveState(); renderTable();
+    });
+
+    const clearDoneBtn = document.getElementById("clearDoneBtn");
+    let clearTimer = null;
+    clearDoneBtn.addEventListener("click", () => {
+      const isEn = (localStorage.getItem(LANG_KEY) || "ko") === "en";
+      const now = Date.now(), rem = []; let cnt = 0;
+      state.rows.forEach((r) => {
+        const ms = ((Number(r.addH) || 0) * 3600 + (Number(r.addM) || 0) * 60 + (Number(r.addS) || 0)) * 1000;
+        if (!r.baseTimestamp || ms <= 0) rem.push(r);
+        else if ((r.baseTimestamp + ms) - now <= 0) cnt++;
+        else rem.push(r);
+      });
+      const def = isEn ? "🧹 Clear Done" : "🧹 완료 항목 정리";
+      if (cnt === 0) { clearDoneBtn.textContent = isEn ? "✓ Nothing to clear" : "✓ 정리할 항목 없음"; }
+      else {
+        while (rem.length < 7) rem.push(createEmptyRow());
+        state.rows = rem; notifiedWarn.clear(); notifiedDone.clear(); saveState(); renderTable();
+        clearDoneBtn.textContent = isEn ? `✓ ${cnt} cleared` : `✓ ${cnt}건 정리됨`;
+      }
+      if (clearTimer) clearTimeout(clearTimer);
+      clearTimer = setTimeout(() => { clearDoneBtn.textContent = def; }, 1500);
+    });
+
+    document.getElementById("clearAllBtn").addEventListener("click", () => {
+      const isEn = (localStorage.getItem(LANG_KEY) || "ko") === "en";
+      if (!confirm(isEn ? "Reset all timer rows?" : "모든 타이머 항목을 초기화할까요?")) return;
+      notifiedWarn.clear(); notifiedDone.clear();
+      state.rows = Array.from({ length: 7 }, () => createEmptyRow());
+      saveState(); renderTable();
+    });
+
+    soundToggleBtn.addEventListener("click", () => {
+      state.soundEnabled = !state.soundEnabled; saveState(); updateSoundButton();
+      if (state.soundEnabled) { ensureAudioCtx(); playWarningSound(); }
+    });
+    testSoundBtn.addEventListener("click", () => { ensureAudioCtx(); playDoneSound(); });
+    volumeSlider.addEventListener("input", () => { state.volume = Number(volumeSlider.value); updateVolumeUI(); saveState(); });
+
+    // 다크/라이트 모드
+    const themeBtnLight = document.getElementById("themeBtnLight");
+    const themeBtnDark = document.getElementById("themeBtnDark");
+    function updateThemeBtn() {
+      const d = document.body.classList.contains("dark-mode");
+      themeBtnLight.classList.toggle("is-active", !d);
+      themeBtnDark.classList.toggle("is-active", d);
+    }
+    updateThemeBtn();
+    themeBtnLight.addEventListener("click", () => { document.body.classList.remove("dark-mode"); state.darkMode = false; updateThemeBtn(); saveState(); });
+    themeBtnDark.addEventListener("click", () => { document.body.classList.add("dark-mode"); state.darkMode = true; updateThemeBtn(); saveState(); });
+
+    // 테이블 입력
+    const rowDebounce = {};
+    function commitRow(idx) {
+      const r = state.rows[idx]; if (!r) return;
+      const has = (Number(r.addH) || 0) > 0 || (Number(r.addM) || 0) > 0 || (Number(r.addS) || 0) > 0;
+      if (has) { r.baseTimestamp = Date.now(); resetRowAlertFlags(r); } else { r.baseTimestamp = null; }
+      saveState(); updateLiveTimes();
+    }
+    timerBody.addEventListener("input", (e) => {
+      const el = e.target, idx = parseInt(el.dataset.idx, 10), f = el.dataset.field;
+      if (isNaN(idx) || !f || !state.rows[idx]) return;
+      if (f === "memo") { state.rows[idx].memo = el.value; saveState(); }
+      else {
+        state.rows[idx][f] = el.value === "" ? "" : String(clampNumber(el.value, 0, 59));
+        el.value = state.rows[idx][f]; saveState();
+        if (rowDebounce[idx]) clearTimeout(rowDebounce[idx]);
+        rowDebounce[idx] = setTimeout(() => { delete rowDebounce[idx]; commitRow(idx); }, 1000);
+      }
+    });
+    timerBody.addEventListener("change", (e) => {
+      const el = e.target, idx = parseInt(el.dataset.idx, 10), f = el.dataset.field;
+      if (isNaN(idx) || !f || f === "memo" || !state.rows[idx]) return;
+      if (rowDebounce[idx]) { clearTimeout(rowDebounce[idx]); delete rowDebounce[idx]; }
+      commitRow(idx);
+    });
+    timerBody.addEventListener("click", (e) => {
+      const btn = e.target.closest("button[data-action]"); if (!btn) return;
+      const idx = parseInt(btn.dataset.idx, 10), act = btn.dataset.action;
+      if (isNaN(idx) || !state.rows[idx]) return;
+      if (act === "step") {
+        const f = btn.dataset.field, d = parseInt(btn.dataset.delta, 10), r = state.rows[idx];
+        const cur = parseInt(r[f], 10) || 0;
+        r[f] = String(stepWrap(cur, d, 0, 59));
+        r.baseTimestamp = Date.now(); resetRowAlertFlags(r); saveState(); renderTable();
+      } else if (act === "reset") {
+        resetRowAlertFlags(state.rows[idx]); state.rows[idx] = createEmptyRow(); saveState(); renderTable();
+      } else if (act === "delete") {
+        resetRowAlertFlags(state.rows[idx]); state.rows.splice(idx, 1); saveState(); renderTable();
+      }
+    });
+
+    // 시간대 커스텀 드롭다운
+    (function initCustomTz() {
+      const wrap = document.getElementById("tzCustomWrap"), btn = document.getElementById("tzCustomBtn"),
+            textEl = document.getElementById("tzCustomText"), items = document.querySelectorAll(".tz-custom-item"),
+            real = document.getElementById("timezoneSelect");
+      function sync() {
+        items.forEach((it) => { const m = it.dataset.val === real.value; it.classList.toggle("active", m); if (m) textEl.textContent = it.dataset.short; });
+      }
+      btn.addEventListener("click", (e) => { e.stopPropagation(); wrap.classList.toggle("open"); });
+      items.forEach((it) => it.addEventListener("click", () => { real.value = it.dataset.val; real.dispatchEvent(new Event("change", { bubbles: true })); sync(); wrap.classList.remove("open"); }));
+      document.addEventListener("click", (e) => { if (!wrap.contains(e.target)) wrap.classList.remove("open"); });
+      real.addEventListener("change", sync);
+      sync();
+    })();
+
+    // ===== 비퀘 로테이션 탭 (통합 + 백업/복구 모듈) =====
+    (function initKingdomTab() {
+      const DATA_KEY = "yuki_kingdom_v3_data";
+      const ROT_KEY = "yuki_kingdom_v2_rotation";
+      const MY_KEY = "yuki_kingdom_my_server";
+      const MAX_HIST = 30;
+
+      const SAMPLE = [
+        [{ num: 266, tags: [] }, { num: 270, tags: [] }, { num: 276, tags: [] }, { num: 284, tags: [] }],
+        [{ num: 260, tags: [] }, { num: 264, tags: [] }, { num: 273, tags: [] }, { num: 277, tags: ["FRI", "leaf"] }, { num: 281, tags: [] }, { num: 285, tags: [] }, { num: 286, tags: [] }, { num: 287, tags: [] }],
+        [{ num: 274, tags: [] }, { num: 275, tags: ["col"] }, { num: 278, tags: ["audi"] }, { num: 279, tags: [] }, { num: 280, tags: [] }, { num: 282, tags: [] }, { num: 283, tags: ["dtf"] }, { num: 288, tags: ["twn"] }]
+      ];
+
+      const T = {
+        ko: {
+          sub: "갱신 기준: 서버 시간 00:00 (UTC-2) · 왕국 클릭 시 메모 표시 · 되돌리기: Ctrl+Z",
+          myLabel: "내 서버 :", myPh: "서버 입력", apply: "적용", clear: "해제",
+          myApplied: (n) => `✓ 👑 #${n} 적용됨`,
+          group: (d) => `그룹${d}`, today: "🎁 오늘 오픈", tomorrow: "내일 오픈", after: "모레 오픈",
+          sw: "오픈 그룹으로 설정", empty: "등록된 서버가 없습니다.", addPh: "서버 입력", add: "추가",
+          noAlly: "동맹국 없음", allyPh: "영문/숫자 3~4자리",
+          myServerNote: "내 서버",
+          invalid: "영문자 또는 숫자 3~4자리만 입력 가능합니다.", dup: "이미 등록된 동맹국입니다.",
+          exportBtn: "💾 백업 저장", importBtn: "📂 복구",
+          importDone: "왕국 정보가 복구되었습니다.",
+          importErr: "올바른 왕국 정보 백업 파일이 아닙니다."
+        },
+        en: {
+          sub: "Resets at Server Time 00:00 (UTC-2) · Click kingdom for memo · Undo: Ctrl+Z",
+          myLabel: "My Kingdom :", myPh: "Kingdom #", apply: "Apply", clear: "Clear",
+          myApplied: (n) => `✓ 👑 #${n} Applied`,
+          group: (d) => `Group ${d}`, today: "🎁 Open Today", tomorrow: "Tomorrow", after: "In 2 Days",
+          sw: "Set as Open", empty: "No kingdoms yet.", addPh: "Kingdom #", add: "Add",
+          noAlly: "No Allies", allyPh: "3-4 letters/digits",
+          myServerNote: "My Kingdom",
+          invalid: "3-4 English letters or numbers only.", dup: "Already added.",
+          exportBtn: "💾 Backup", importBtn: "📂 Restore",
+          importDone: "Kingdom info restored.",
+          importErr: "Invalid kingdom backup file."
+        }
+      };
+
+      const clone = (o) => JSON.parse(JSON.stringify(o));
+      const getLang = () => localStorage.getItem(LANG_KEY) || "ko";
+      let myServer = localStorage.getItem(MY_KEY) ? parseInt(localStorage.getItem(MY_KEY), 10) : null;
+      let groups = (() => {
+        const s = localStorage.getItem(DATA_KEY);
+        if (!s) { localStorage.setItem(DATA_KEY, JSON.stringify(SAMPLE)); return clone(SAMPLE); }
+        try { const p = JSON.parse(s); return Array.isArray(p) && p.length === 3 ? p : [[], [], []]; } catch { return [[], [], []]; }
+      })();
+      let hist = [];
+      let selected = null;
+      let errMsg = "";
+
+      function save() { localStorage.setItem(DATA_KEY, JSON.stringify(groups)); }
+      function pushHist() { hist.push(clone(groups)); if (hist.length > MAX_HIST) hist.shift(); }
+      function undo() {
+        if (!hist.length) return;
+        groups = hist.pop(); errMsg = "";
+        if (selected && !groups[selected.g]?.some(it => it.num === selected.num)) selected = null;
+        save(); render();
+      }
+
+      function serverDateStr() {
+        const d = new Date(Date.now() - 2 * 3600 * 1000);
+        return `${d.getUTCFullYear()}-${pad(d.getUTCMonth() + 1)}-${pad(d.getUTCDate())}`;
+      }
+      function todayIdx() {
+        const nowStr = serverDateStr();
+        const raw = localStorage.getItem(ROT_KEY);
+        if (!raw) { localStorage.setItem(ROT_KEY, JSON.stringify({ baseGroup: 0, baseDate: nowStr })); return 0; }
+        try {
+          const { baseGroup, baseDate } = JSON.parse(raw);
+          const diff = Math.floor((new Date(nowStr + "T00:00:00Z") - new Date(baseDate + "T00:00:00Z")) / 86400000);
+          return ((baseGroup + diff) % 3 + 3) % 3;
+        } catch { return 0; }
+      }
+      function setToday(idx) { localStorage.setItem(ROT_KEY, JSON.stringify({ baseGroup: idx, baseDate: serverDateStr() })); }
+
+      const wrap = document.getElementById("kdGroupsWrap");
+      const pop = document.getElementById("kdPopover");
+      const allyInput = document.getElementById("kdAllyInput");
+
+      function renderPopover() {
+        const t = T[getLang()];
+        if (!selected || !document.getElementById("rotation").classList.contains("active")) {
+          pop.classList.remove("open"); return;
+        }
+        const target = groups[selected.g]?.find(it => it.num === selected.num);
+        if (!target) { selected = null; pop.classList.remove("open"); return; }
+
+        const isMy = myServer === target.num;
+        document.getElementById("kdPopTitle").textContent = `${isMy ? "👑 " : ""}#${target.num}`;
+        const listEl = document.getElementById("kdPopAllyList");
+        const formEl = document.getElementById("kdPopAllyForm");
+        const errEl = document.getElementById("kdPopAllyError");
+
+        if (isMy) {
+          listEl.innerHTML = `<span style="font-size:0.86rem; font-weight:700; color:#92400e;">${t.myServerNote}</span>`;
+          formEl.style.display = "none";
+          errEl.style.display = "none";
+        } else {
+          const tags = Array.isArray(target.tags) ? target.tags : [];
+          document.getElementById("kdPopAddBtn").textContent = t.add;
+          allyInput.placeholder = t.allyPh;
+          errEl.textContent = errMsg;
+          errEl.style.display = "block";
+          formEl.style.display = "flex";
+          listEl.innerHTML = tags.length === 0
+            ? `<span class="kd-ally-none">${t.noAlly}</span>`
+            : tags.map((tag, i) => `<span class="kd-ally-badge">${escapeHtml(tag)}<button type="button" class="kd-ally-del" data-i="${i}">&times;</button></span>`).join("");
+        }
+
+        pop.classList.add("open");
+        const chipEl = wrap.querySelector(`.kd-chip[data-g="${selected.g}"][data-num="${selected.num}"]`);
+        if (chipEl) {
+          const r = chipEl.getBoundingClientRect();
+          pop.style.left = Math.max(12, Math.min(r.left, window.innerWidth - 272)) + "px";
+          pop.style.top = (r.bottom + 8) + "px";
+        }
+      }
+      window.kdRenderPopover = renderPopover;
+
+      function render() {
+        const t = T[getLang()];
+        const tIdx = todayIdx();
+        document.getElementById("kdSubtitle").textContent = t.sub;
+        document.getElementById("kdMyLabel").textContent = t.myLabel;
+        document.getElementById("kdMyServerInput").placeholder = t.myPh;
+        document.getElementById("kdMyServerApplyBtn").textContent = t.apply;
+        document.getElementById("kdMyServerClearBtn").textContent = t.clear;
+        document.getElementById("kdExportBtn").textContent = t.exportBtn;
+        document.getElementById("kdImportBtn").textContent = t.importBtn;
+
+        const st = document.getElementById("kdMyServerStatus"), cl = document.getElementById("kdMyServerClearBtn");
+        if (myServer) { st.textContent = t.myApplied(myServer); st.style.display = "inline-block"; cl.style.display = "inline-block"; }
+        else { st.style.display = "none"; cl.style.display = "none"; }
+
+        wrap.innerHTML = "";
+        groups.forEach((items, g) => {
+          const diff = ((g - tIdx) % 3 + 3) % 3;
+          const isToday = diff === 0;
+          const badge = diff === 0 ? `<span class="kd-badge kd-badge-today">${t.today}</span>`
+                      : diff === 1 ? `<span class="kd-badge kd-badge-tomorrow">${t.tomorrow}</span>`
+                      : `<span class="kd-badge kd-badge-after">${t.after}</span>`;
+
+          const sorted = [...items].sort((a, b) => {
+            if (myServer) { if (a.num === myServer) return -1; if (b.num === myServer) return 1; }
+            return a.num - b.num;
+          });
+
+          const chips = sorted.length === 0 ? `<span class="kd-empty">${t.empty}</span>`
+            : sorted.map(it => {
+                const tags = Array.isArray(it.tags) ? it.tags : [];
+                const isMy = myServer === it.num;
+                const isSel = selected && selected.g === g && selected.num === it.num;
+                const cls = ["kd-chip", isMy ? "is-my" : "", tags.length ? "has-tag" : "", isSel ? "active" : ""].filter(Boolean).join(" ");
+                const tagHtml = isMy
+                  ? `<span class="kd-tag-dot">${t.myServerNote}</span>`
+                  : (tags.length ? tags.map(tag => `<span class="kd-tag-dot">${escapeHtml(tag)}</span>`).join("") : "");
+                return `<span class="${cls}" data-g="${g}" data-num="${it.num}"><span>${isMy ? "👑 " : ""}${it.num}</span>${tagHtml}<button type="button" class="kd-chip-del" data-g="${g}" data-num="${it.num}">&times;</button></span>`;
+              }).join("");
+
+          const card = document.createElement("div");
+          card.className = "kd-group-card" + (isToday ? " is-today" : "");
+          card.innerHTML = `
+            <div class="kd-group-head">
+              <div class="kd-group-title"><span>${t.group(g + 1)}</span>${badge}</div>
+              <label class="kd-switch-wrap"><span>${t.sw}</span><span class="kd-switch"><input type="checkbox" data-sw="${g}" ${isToday ? "checked" : ""} /><span class="kd-slider"></span></span></label>
+            </div>
+            <div class="kd-chip-wrap">${chips}</div>
+            <form class="kd-quick-add" data-g="${g}">
+              <input type="text" class="kd-server-num-input" inputmode="numeric" maxlength="4" placeholder="${t.addPh}" required />
+              <button type="submit" class="btn-outline kd-btn-sm">${t.add}</button>
+            </form>`;
+          wrap.appendChild(card);
+        });
+        renderPopover();
+      }
+      window.kdRenderAll = render;
+
+      // 숫자 1~9999 제한
+      document.addEventListener("input", (e) => {
+        if (!e.target.classList.contains("kd-server-num-input")) return;
+        let d = e.target.value.replace(/\D/g, "").replace(/^0+/, "").slice(0, 4);
+        if (d !== "" && parseInt(d, 10) > 9999) d = "9999";
+        if (e.target.value !== d) e.target.value = d;
+      });
+
+      wrap.addEventListener("change", (e) => {
+        const sw = e.target.closest("[data-sw]");
+        if (!sw) return;
+        setToday(Number(sw.dataset.sw)); render();
+      });
+      wrap.addEventListener("click", (e) => {
+        const del = e.target.closest(".kd-chip-del");
+        if (del) {
+          e.stopPropagation();
+          const g = Number(del.dataset.g), num = Number(del.dataset.num);
+          pushHist();
+          groups[g] = groups[g].filter(it => it.num !== num);
+          if (selected && selected.g === g && selected.num === num) selected = null;
+          save(); render(); return;
+        }
+        const chip = e.target.closest(".kd-chip");
+        if (chip) {
+          e.stopPropagation();
+          const g = Number(chip.dataset.g), num = Number(chip.dataset.num);
+          errMsg = "";
+          selected = (selected && selected.g === g && selected.num === num) ? null : { g, num };
+          render();
+          if (selected && myServer !== selected.num) allyInput.focus();
+        }
+      });
+      wrap.addEventListener("submit", (e) => {
+        const form = e.target.closest(".kd-quick-add"); if (!form) return;
+        e.preventDefault();
+        const g = Number(form.dataset.g), val = form.querySelector("input").value.trim();
+        if (!/^[1-9]\d{0,3}$/.test(val)) return;
+        const num = parseInt(val, 10);
+        if (!groups[g].some(it => it.num === num)) { pushHist(); groups[g].push({ num, tags: [] }); save(); render(); }
+      });
+
+      // 팝오버
+      document.getElementById("kdPopCloseBtn").addEventListener("click", () => { selected = null; errMsg = ""; render(); });
+      pop.addEventListener("click", (e) => {
+        e.stopPropagation();
+        const del = e.target.closest(".kd-ally-del");
+        if (!del || !selected) return;
+        const target = groups[selected.g]?.find(it => it.num === selected.num);
+        if (target && Array.isArray(target.tags)) { pushHist(); target.tags.splice(Number(del.dataset.i), 1); save(); errMsg = ""; render(); }
+      });
+      allyInput.addEventListener("keydown", (e) => {
+        if (e.ctrlKey || e.metaKey || e.altKey) return;
+        if (e.code.startsWith("Key") && e.code.length === 4) {
+          if (allyInput.value.length >= 4 && allyInput.selectionStart === allyInput.selectionEnd) { e.preventDefault(); return; }
+          e.preventDefault();
+          const s = allyInput.selectionStart, end = allyInput.selectionEnd;
+          const ch = e.shiftKey ? e.code.slice(3) : e.code.slice(3).toLowerCase();
+          allyInput.value = allyInput.value.slice(0, s) + ch + allyInput.value.slice(end);
+          allyInput.setSelectionRange(s + 1, s + 1);
+        }
+      });
+      allyInput.addEventListener("input", () => {
+        const c = allyInput.value.replace(/[^A-Za-z0-9]/g, "").slice(0, 4);
+        if (allyInput.value !== c) allyInput.value = c;
+      });
+      document.getElementById("kdPopAllyForm").addEventListener("submit", (e) => {
+        e.preventDefault(); if (!selected) return;
+        const t = T[getLang()], val = allyInput.value.trim();
+        if (!/^[A-Za-z0-9]{3,4}$/.test(val)) { errMsg = t.invalid; renderPopover(); allyInput.focus(); return; }
+        const target = groups[selected.g]?.find(it => it.num === selected.num); if (!target) return;
+        if (!Array.isArray(target.tags)) target.tags = [];
+        if (target.tags.some(x => x.toLowerCase() === val.toLowerCase())) { errMsg = t.dup; renderPopover(); allyInput.focus(); return; }
+        pushHist(); target.tags.push(val); allyInput.value = ""; errMsg = ""; save(); render(); allyInput.focus();
+      });
+      document.addEventListener("click", () => { if (selected) { selected = null; errMsg = ""; render(); } });
+      window.addEventListener("resize", renderPopover);
+      window.addEventListener("scroll", renderPopover, { passive: true });
+
+      // 내 서버 적용/해제
+      function applyMy() {
+        const v = document.getElementById("kdMyServerInput").value.trim();
+        if (!/^[1-9]\d{0,3}$/.test(v)) return;
+        myServer = parseInt(v, 10); localStorage.setItem(MY_KEY, String(myServer));
+        document.getElementById("kdMyServerInput").value = ""; render();
+      }
+      document.getElementById("kdMyServerApplyBtn").addEventListener("click", applyMy);
+      document.getElementById("kdMyServerInput").addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); applyMy(); } });
+      document.getElementById("kdMyServerClearBtn").addEventListener("click", () => { myServer = null; localStorage.removeItem(MY_KEY); render(); });
+
+      // Ctrl+Z 되돌리기
+      document.addEventListener("keydown", (e) => {
+        if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "z" && !e.shiftKey) {
+          const tag = document.activeElement?.tagName;
+          if (tag === "INPUT" || tag === "TEXTAREA") return;
+          if (document.getElementById("rotation").classList.contains("active") && hist.length > 0) {
+            e.preventDefault(); undo();
+          }
+        }
+      });
+
+      // 왕국 정보 백업 (사용자가 직접 위치·파일명 지정)
+      document.getElementById("kdExportBtn").addEventListener("click", async () => {
+        const payload = {
+          version: 1,
+          exportedAt: new Date().toISOString(),
+          myServer,
+          rotation: localStorage.getItem(ROT_KEY) ? JSON.parse(localStorage.getItem(ROT_KEY)) : null,
+          groups
+        };
+        const jsonText = JSON.stringify(payload, null, 2);
+        const d = new Date();
+        const stamp = `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+        const defaultName = `yuki-kingdom-backup-${stamp}.json`;
+
+        if (window.showSaveFilePicker) {
+          try {
+            const handle = await window.showSaveFilePicker({
+              suggestedName: defaultName,
+              types: [{
+                description: "JSON Backup File",
+                accept: { "application/json": [".json"] }
+              }]
+            });
+            const writable = await handle.createWritable();
+            await writable.write(jsonText);
+            await writable.close();
+            return;
+          } catch (err) {
+            if (err && err.name === "AbortError") return;
+          }
+        }
+
+        const blob = new Blob([jsonText], { type: "application/json" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = defaultName;
+        a.click();
+        URL.revokeObjectURL(url);
+      });
+
+      // 왕국 정보 복구(JSON 파일 불러오기)
+      const importFile = document.getElementById("kdImportFile");
+      document.getElementById("kdImportBtn").addEventListener("click", () => {
+        importFile.value = "";
+        importFile.click();
+      });
+
+      importFile.addEventListener("change", (e) => {
+        const file = e.target.files?.[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          try {
+            const parsed = JSON.parse(String(reader.result));
+            if (!parsed || !Array.isArray(parsed.groups) || parsed.groups.length !== 3) {
+              alert(T[getLang()].importErr);
+              return;
+            }
+            pushHist();
+            groups = parsed.groups;
+            save();
+
+            if (parsed.myServer && Number.isInteger(parsed.myServer) && parsed.myServer >= 1 && parsed.myServer <= 9999) {
+              myServer = parsed.myServer;
+              localStorage.setItem(MY_KEY, String(myServer));
+            } else if (parsed.myServer === null) {
+              myServer = null;
+              localStorage.removeItem(MY_KEY);
+            }
+
+            if (parsed.rotation && typeof parsed.rotation === "object") {
+              localStorage.setItem(ROT_KEY, JSON.stringify(parsed.rotation));
+            }
+
+            selected = null;
+            errMsg = "";
+            render();
+            alert(T[getLang()].importDone);
+          } catch {
+            alert(T[getLang()].importErr);
+          }
+        };
+        reader.readAsText(file);
+      });
+
+      let lastDate = serverDateStr();
+      setInterval(() => { const now = serverDateStr(); if (now !== lastDate) { lastDate = now; render(); } }, 30000);
+      render();
+    })();
+
+    // ===== KR / EN 다국어 전환 기능 =====
+    (function initLangToggle() {
+      const btnKo = document.getElementById("langBtnKo");
+      const btnEn = document.getElementById("langBtnEn");
+      if (!btnKo || !btnEn) return;
+
+      const dict = {
+        "⏱ 타이머": "⏱ Timer",
+        "👍 비퀘 로테이션": "👍 Covert Ops Rotation",
+        "📖 가이드": "📖 Guide",
+"🗗 미니 모드": "🗗 Mini Mode",
+        "원래대로": "Expand",
+        "현재 시간": "Current Time",
+        "🎯 목표 시각 설정": "🎯 Target Time",
+        "🚨 임박 알림 (빨간줄) 기준": "🚨 Urgent Alert Threshold",
+        "시": "h", "분": "m", "초 전": "s left",
+        "설정한 시간 이하로 남으면 빨갛게 표시됩니다.": "Rows turn red when remaining time is below this threshold.",
+        "+ 항목 행 추가": "+ Add Row",
+        "전체 초기화": "Reset All",
+        "⏳ 남은 시간순 정렬": "⏳ Sort by Time",
+        "🧹 완료 항목 정리": "🧹 Clear Done",
+        "🔔 알림음 ON": "🔔 Sound ON",
+        "🔕 알림음 OFF": "🔕 Sound OFF",
+        "소리 테스트": "Test Sound",
+        "항목 / 메모": "Item / Memo",
+        "추가 시": "Add H", "추가 분": "Add M", "추가 초": "Add S",
+        "완료 예정 시각": "Target ETA", "남은 시간": "Remaining", "관리": "Action",
+        "메모 입력": "Enter memo",
+        "시간대": "Zone",
+        "완료 / 시간 경과": "Done / Expired",
+        "Tip : 탭을 전환해도 타이머는 백그라운드에서 멈추지 않고 계속 갱신됩니다.": "Tip: Timers keep running in the background even when you switch tabs."
+      };
+      const rev = {}; Object.keys(dict).forEach((k) => { if (!rev[dict[k]]) rev[dict[k]] = k; });
+
+      let busy = false;
+      function applyLang() {
+        if (busy) return; busy = true;
+        try {
+          const isEn = (localStorage.getItem(LANG_KEY) || "ko") === "en";
+          const map = isEn ? dict : rev;
+          btnKo.classList.toggle("is-active", !isEn);
+          btnEn.classList.toggle("is-active", isEn);
+
+          const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null);
+          let n;
+          while ((n = walker.nextNode())) {
+            if (n.parentElement && (n.parentElement.closest("#rotation") || n.parentElement.closest("#kdPopover") || n.parentElement.closest("#guide-tab"))) continue;
+            const raw = n.nodeValue; if (!raw) continue;
+            const tr = raw.trim(); if (!tr) continue;
+            if (map[tr]) { const nv = raw.replace(tr, map[tr]); if (nv !== raw) n.nodeValue = nv; continue; }
+            let u = raw;
+            if (isEn) {
+              if (u.includes("까지 남은 시간")) u = u.replace(/다음\s*(\d{2}:\d{2})까지\s*남은\s*시간:?/g, "Time until next $1");
+              else if (u.includes("기준 시각 (")) u = u.replace("기준 시각 (", "Base Time (");
+            } else {
+              if (u.includes("Time until next ")) u = u.replace(/Time until next\s*(\d{2}:\d{2}):?/g, "다음 $1까지 남은 시간");
+              else if (u.includes("Base Time (")) u = u.replace("Base Time (", "기준 시각 (");
+            }
+            if (u !== raw) n.nodeValue = u;
+          }
+          document.querySelectorAll("#timer-tab input[placeholder]").forEach((el) => {
+            const ph = el.getAttribute("placeholder");
+            if (ph && map[ph] && map[ph] !== ph) el.setAttribute("placeholder", map[ph]);
+          });
+
+          // 가이드 탭 KR/EN 전환
+          const gKo = document.getElementById("guideKo");
+          const gEn = document.getElementById("guideEn");
+          if (gKo && gEn) {
+            gKo.style.display = isEn ? "none" : "grid";
+            gEn.style.display = isEn ? "grid" : "none";
+          }
+
+          updateTzLabels();
+          updateSoundButton();
+          updateLiveTimes();
+        } finally { busy = false; }
+      }
+
+      btnKo.addEventListener("click", () => { localStorage.setItem(LANG_KEY, "ko"); applyLang(); if (window.kdRenderAll) window.kdRenderAll(); });
+      btnEn.addEventListener("click", () => { localStorage.setItem(LANG_KEY, "en"); applyLang(); if (window.kdRenderAll) window.kdRenderAll(); });
+
+      applyLang();
+    })();
+
+// ===== 항상 위 미니 창 (Document PiP / 팝업) - 현재 시간 + 빠른 타이머 추가 =====
+    (function initMiniMode() {
+      const enterBtn = document.getElementById("miniModeBtn");
+      const exitBtn = document.getElementById("exitMiniBtn");
+      if (!enterBtn) return;
+
+      let pipWin = null;
+      let pipTimer = null;
+
+      function getMiniRowsHtml() {
+        const isEn = (localStorage.getItem(LANG_KEY) || "ko") === "en";
+        const now = Date.now();
+        const warnMs = ((Number(state.warnMin) || 0) * 60 + (Number(state.warnSec) || 0)) * 1000;
+
+        const active = state.rows
+          .map((r, idx) => ({ r, idx }))
+          .filter(({ r }) => {
+            const ms = ((Number(r.addH) || 0) * 3600 + (Number(r.addM) || 0) * 60 + (Number(r.addS) || 0)) * 1000;
+            return r.baseTimestamp && ms > 0;
+          });
+
+        if (active.length === 0) {
+          return `<div class="empty">${isEn ? "No active timers" : "진행 중인 타이머가 없습니다."}</div>`;
+        }
+
+        return active.map(({ r, idx }) => {
+          const ms = ((Number(r.addH) || 0) * 3600 + (Number(r.addM) || 0) * 60 + (Number(r.addS) || 0)) * 1000;
+          const rem = (r.baseTimestamp + ms) - now;
+          const cls = rem <= 0 ? "is-done" : (warnMs > 0 && rem <= warnMs ? "is-warn" : "is-run");
+          const memo = escapeHtml(r.memo || (isEn ? "Timer" : "타이머"));
+          return `
+            <div class="row ${cls}">
+              <span class="memo" title="${memo}">${memo}</span>
+              <span class="time">${formatDuration(rem)}</span>
+              <span class="acts">
+                <button type="button" class="mini-act" data-act="reset" data-idx="${idx}" title="${isEn ? "Reset" : "초기화"}">↻</button>
+                <button type="button" class="mini-act del" data-act="delete" data-idx="${idx}" title="${isEn ? "Delete" : "삭제"}">×</button>
+              </span>
+            </div>`;
+        }).join("");
+      }
+
+      function renderPipContent(win) {
+        if (!win || win.closed) return;
+        const clockEl = win.document.getElementById("pipClock");
+        const listEl = win.document.getElementById("pipList");
+        const soundBtn = win.document.getElementById("pipSoundBtn");
+
+        if (clockEl) {
+          const nowTz = getNowKST();
+          const { label } = getSelectedTz();
+          clockEl.textContent = `${formatDateTime(nowTz)} (${label})`;
+        }
+        if (listEl) listEl.innerHTML = getMiniRowsHtml();
+        if (soundBtn) {
+          soundBtn.textContent = state.soundEnabled ? "🔔" : "🔕";
+          soundBtn.style.opacity = state.soundEnabled ? "1" : "0.5";
+        }
+      }
+
+      function setupMiniWindow(win) {
+        pipWin = win;
+        const isDark = document.body.classList.contains("dark-mode");
+        const isEn = (localStorage.getItem(LANG_KEY) || "ko") === "en";
+
+        win.document.title = "YUKI TIMER : Mini Mode";
+        win.document.head.innerHTML = `<title>YUKI TIMER : Mini Mode</title>
+          <style>
+            * { box-sizing: border-box; margin: 0; padding: 0; font-family: "Pretendard", -apple-system, sans-serif; }
+            body { background: ${isDark ? "#0f172a" : "#ffffff"}; color: ${isDark ? "#e2e8f0" : "#1e293b"}; user-select: none; }
+            .head { background: #1e3a5f; color: #fff; padding: 5px 8px; font-size: 11px; font-weight: 800; display: flex; justify-content: space-between; align-items: center; }
+            .head-btns { display: flex; gap: 3px; }
+            .hbtn { background: rgba(255,255,255,0.14); border: 1px solid rgba(255,255,255,0.28); color: #fff; border-radius: 4px; padding: 2px 5px; font-size: 11px; cursor: pointer; line-height: 1.2; }
+            .hbtn:hover { background: rgba(255,255,255,0.28); }
+            .clock-bar { background: ${isDark ? "#0f172a" : "#eff6ff"}; color: ${isDark ? "#60a5fa" : "#1d4ed8"}; padding: 3px 8px; font-size: 11px; font-weight: 700; text-align: center; border-bottom: 1px solid ${isDark ? "#334155" : "#cbd5e1"}; font-variant-numeric: tabular-nums; }
+            .add-bar { display: flex; align-items: center; gap: 3px; padding: 5px 6px; background: ${isDark ? "#1e293b" : "#f1f5f9"}; border-bottom: 1px solid ${isDark ? "#334155" : "#cbd5e1"}; }
+            .add-bar input { padding: 3px 4px; font-size: 11px; border: 1px solid ${isDark ? "#475569" : "#94a3b8"}; border-radius: 4px; background: ${isDark ? "#0f172a" : "#ffffff"}; color: ${isDark ? "#f1f5f9" : "#1e293b"}; }
+            .add-bar input[type="text"] { flex: 1; min-width: 0; }
+            .add-bar input[type="number"] { width: 32px; text-align: center; }
+            .add-bar input[type="number"]::-webkit-outer-spin-button,
+            .add-bar input[type="number"]::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+            .add-bar button { padding: 3px 7px; border: none; border-radius: 4px; background: #2563eb; color: #fff; font-size: 11px; font-weight: 800; cursor: pointer; line-height: 1.2; }
+            .add-bar button:hover { background: #1d4ed8; }
+            .row { display: flex; align-items: center; gap: 5px; padding: 5px 8px; border-bottom: 1px solid ${isDark ? "#334155" : "#e2e8f0"}; font-size: 11.5px; }
+            .row.is-run { background: ${isDark ? "#1e3a8a" : "#eff6ff"}; }
+            .row.is-warn { background: ${isDark ? "rgba(220,38,38,0.32)" : "#ffe4e6"}; }
+            .row.is-done { background: ${isDark ? "#334155" : "#e2e8f0"}; opacity: 0.78; }
+            .memo { flex: 1; font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+            .time { font-weight: 800; font-variant-numeric: tabular-nums; white-space: nowrap; color: ${isDark ? "#93c5fd" : "#1d4ed8"}; }
+            .row.is-warn .time { color: ${isDark ? "#fca5a5" : "#e11d48"}; }
+            .row.is-done .time { color: ${isDark ? "#94a3b8" : "#64748b"}; }
+            .acts { display: flex; gap: 2px; }
+            .mini-act { width: 18px; height: 18px; border: 1px solid ${isDark ? "#475569" : "#cbd5e1"}; background: ${isDark ? "#0f172a" : "#ffffff"}; color: ${isDark ? "#e2e8f0" : "#334155"}; border-radius: 3px; font-size: 11px; line-height: 1; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; padding: 0; }
+            .mini-act.del { color: #e11d48; border-color: ${isDark ? "#7f1d1d" : "#fca5a5"}; }
+            .mini-act:hover { opacity: 0.8; }
+            .empty { padding: 14px; text-align: center; color: #64748b; font-size: 11.5px; }
+            .add-bar input:focus::placeholder { color: transparent !important; }
+           
+          </style>`;
+
+        win.document.body.innerHTML = `
+          <div class="head">
+            <span>⏱ YUKI TIMER</span>
+            <div class="head-btns">
+              <button type="button" class="hbtn" id="pipSortBtn" title="${isEn ? "Sort by Time" : "남은 시간순 정렬"}">⏳</button>
+              <button type="button" class="hbtn" id="pipClearBtn" title="${isEn ? "Clear Done" : "완료 항목 정리"}">🧹</button>
+              <button type="button" class="hbtn" id="pipSoundBtn" title="${isEn ? "Sound ON/OFF" : "알림음 ON/OFF"}">${state.soundEnabled ? "🔔" : "🔕"}</button>
+            </div>
+          </div>
+          <div class="clock-bar" id="pipClock"></div>
+          <form class="add-bar" id="pipAddForm">
+            <input type="text" id="pipMemo" maxlength="16" placeholder="${isEn ? "Memo" : "메모"}" />
+            <input type="number" id="pipH" min="0" max="59" placeholder="${isEn ? "H" : "시"}" />
+            <input type="number" id="pipM" min="0" max="59" placeholder="${isEn ? "M" : "분"}" />
+            <input type="number" id="pipS" min="0" max="59" placeholder="${isEn ? "S" : "초"}" />
+            <button type="submit" title="${isEn ? "Add timer" : "타이머 추가"}">+</button>
+          </form>
+          <div id="pipList"></div>`;
+
+// ★ 입력하는 즉시 최대값 제한 (시: 59, 분/초: 59)
+        [
+          { id: "pipH", max: 59 },
+          { id: "pipM", max: 59 },
+          { id: "pipS", max: 59 }
+        ].forEach(({ id, max }) => {
+          const el = win.document.getElementById(id);
+          if (!el) return;
+          el.addEventListener("input", () => {
+            if (el.value === "") return;
+            const num = parseInt(el.value, 10);
+            if (isNaN(num) || num < 0) el.value = "0";
+            else if (num > max) el.value = String(max);
+          });
+        });
+
+        // 빠른 타이머 추가 이벤트
+        win.document.getElementById("pipAddForm").addEventListener("submit", (e) => {
+          e.preventDefault();
+          const memoEl = win.document.getElementById("pipMemo");
+          const hEl = win.document.getElementById("pipH");
+          const mEl = win.document.getElementById("pipM");
+          const sEl = win.document.getElementById("pipS");
+
+          const h = clampNumber(hEl.value || 0, 0, 59);
+          const m = clampNumber(mEl.value || 0, 0, 59);
+          const s = clampNumber(sEl.value || 0, 0, 59);
+          if (h === 0 && m === 0 && s === 0) return;
+
+          const newRow = {
+            memo: memoEl.value.trim(),
+            baseTimestamp: Date.now(),
+            addH: h > 0 ? String(h) : "",
+            addM: m > 0 ? String(m) : "",
+            addS: s > 0 ? String(s) : ""
+          };
+
+          const emptyIdx = state.rows.findIndex((r) => {
+            const ms = ((Number(r.addH) || 0) * 3600 + (Number(r.addM) || 0) * 60 + (Number(r.addS) || 0)) * 1000;
+            return !r.baseTimestamp || ms <= 0;
+          });
+          if (emptyIdx !== -1) state.rows[emptyIdx] = newRow;
+          else state.rows.push(newRow);
+
+          memoEl.value = "";
+          hEl.value = "";
+          mEl.value = "";
+          sEl.value = "";
+          saveState();
+          renderTable();
+          renderPipContent(win);
+        });
+
+        // 헤더 버튼 이벤트
+        win.document.getElementById("pipSortBtn").addEventListener("click", () => {
+          document.getElementById("sortRemainBtn")?.click();
+          renderPipContent(win);
+        });
+        win.document.getElementById("pipClearBtn").addEventListener("click", () => {
+          document.getElementById("clearDoneBtn")?.click();
+          renderPipContent(win);
+        });
+        win.document.getElementById("pipSoundBtn").addEventListener("click", () => {
+          document.getElementById("soundToggleBtn")?.click();
+          renderPipContent(win);
+        });
+
+        // 각 행의 초기화(↻) / 삭제(×) 이벤트
+        win.document.getElementById("pipList").addEventListener("click", (e) => {
+          const btn = e.target.closest("button[data-act]");
+          if (!btn) return;
+          const idx = parseInt(btn.dataset.idx, 10);
+          const act = btn.dataset.act;
+          if (isNaN(idx) || !state.rows[idx]) return;
+          if (act === "reset") {
+            resetRowAlertFlags(state.rows[idx]);
+            state.rows[idx] = createEmptyRow();
+          } else if (act === "delete") {
+            resetRowAlertFlags(state.rows[idx]);
+            state.rows.splice(idx, 1);
+          }
+          saveState();
+          renderTable();
+          renderPipContent(win);
+        });
+
+        renderPipContent(win);
+        if (pipTimer) clearInterval(pipTimer);
+        pipTimer = setInterval(() => {
+          if (!pipWin || pipWin.closed) { clearInterval(pipTimer); pipWin = null; return; }
+          renderPipContent(pipWin);
+        }, 1000);
+
+        win.addEventListener("pagehide", () => {
+          clearInterval(pipTimer);
+          pipWin = null;
+        });
+      }
+
+      enterBtn.addEventListener("click", async () => {
+        if (pipWin && !pipWin.closed) { pipWin.close(); pipWin = null; return; }
+
+        if ("documentPictureInPicture" in window) {
+          try {
+            const win = await window.documentPictureInPicture.requestWindow({
+              width: 300,
+              height: 260
+            });
+            setupMiniWindow(win);
+            return;
+          } catch (err) {}
+        }
+
+        const popup = window.open("", "YukiTimerMini", "width=300,height=270,resizable=yes,scrollbars=yes");
+        if (popup) setupMiniWindow(popup);
+      });
+
+      if (exitBtn) {
+        exitBtn.addEventListener("click", () => {
+          document.body.classList.remove("mini-mode");
+        });
+      }
+    })();
+
+  </script>
+</body>
+</html>
