@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>YUKI TIMER</title>
-<link rel="icon" type="image/x-icon" href="yukiavatar.ico" />
+  <link rel="icon" type="image/x-icon" href="yukiavatar.ico" />
   <link rel="icon" type="image/png" href="yukiavatar.png" />
   <link rel="apple-touch-icon" href="yukiavatar.png" />
   <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
@@ -229,14 +229,14 @@
 
     /* 툴바 & 버튼 */
     .toolbar { display: flex; justify-content: space-between; align-items: center; padding: 0 24px 12px; flex-wrap: wrap; gap: 10px; }
-    .btn-group { display: flex; gap: 8px; flex-wrap: wrap; }
+    .btn-group { display: flex; gap: 8px; flex-wrap: wrap; width: 100%; align-items: center; }
     button { font-family: inherit; font-size: 0.88rem; font-weight: 600; padding: 7px 14px; border-radius: 6px; border: none; cursor: pointer; transition: all 0.15s ease; }
     button:hover { opacity: 0.92; }
     button:active { transform: scale(0.97); }
     .btn-primary { background: var(--bg-accent); color: #ffffff; }
     .btn-outline { background: #ffffff; color: var(--text-main); border: 1px solid var(--border-light); }
     .btn-danger { background: #fee2e2; color: var(--danger); border: 1px solid var(--danger-border); padding: 5px 10px; font-size: 0.8rem; }
-.action-col .btn-outline { border-color: var(--bg-header-dark); color: var(--bg-header-dark); }
+    .action-col .btn-outline { border-color: var(--bg-header-dark); color: var(--bg-header-dark); }
     body.dark-mode .action-col .btn-outline { border-color: #60a5fa !important; color: #93c5fd !important; }
     #clearDoneBtn { min-width: 138px; text-align: center; white-space: nowrap; }
     #soundToggleBtn { min-width: 112px; text-align: center; white-space: nowrap; }
@@ -272,166 +272,180 @@
 
     /* 사용 방법 & 푸터 */
     .guide-wrap { padding: 24px; display: grid; gap: 18px; }
-    .guide-card { border: 1px solid var(--border-light); border-radius: var(--radius); padding: 20px 22px; background: #f8fafc; }
-    .guide-card.warning-card { background: #fef2f2; border-color: #fecaca; }
     .footer-note { padding: 12px 24px 18px; font-size: 0.8rem; color: var(--text-muted); border-top: 1px solid #e2e8f0; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
 
     /* ===== 비퀘 로테이션 탭 전용 스타일 (.kd-*) ===== */
     .kd-wrap { padding: 20px 24px 28px; }
-    .kd-subnote {
-      font-size: 0.82rem;
-      color: var(--text-muted);
-      margin-bottom: 12px;
-      padding-left: 2px;
-    }
-    .kd-my-bar {
-      background: #f8fafc;
-      border: 1px solid var(--border-light);
-      border-radius: 10px;
-      padding: 10px 14px;
-      margin-bottom: 14px;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 8px;
-      font-size: 0.88rem;
-      font-weight: 700;
-      color: var(--bg-header-dark);
-    }
-    .kd-my-bar input {
-      width: 105px;
-      padding: 6px 9px;
-      border: 1.5px solid var(--border-light);
-      border-radius: 7px;
-      font-size: 0.85rem;
-      background: #ffffff;
-      color: var(--text-main);
-    }
-    .kd-my-badge {
-      background: #fef3c7;
-      color: #92400e;
-      border: 1px solid #fcd34d;
-      padding: 3px 10px;
-      border-radius: 999px;
-      font-size: 0.78rem;
-      font-weight: 700;
-    }
-    .kd-group-card {
-      background: #ffffff;
-      border: 1px solid var(--border-light);
-      border-radius: 12px;
-      padding: 14px 16px;
-      margin-bottom: 12px;
-      transition: border-color 0.2s, box-shadow 0.2s;
-    }
-    .kd-group-card.is-today {
-      border: 2px solid #1e3a8a;
-      background: #f8fbff;
-      box-shadow: 0 4px 12px rgba(30, 58, 138, 0.1);
-    }
-    .kd-group-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 12px;
-    }
-    .kd-group-title {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      font-weight: 800;
-      font-size: 0.96rem;
-      color: var(--bg-header-dark);
-    }
+    .kd-subnote { font-size: 0.82rem; color: var(--text-muted); margin-bottom: 12px; padding-left: 2px; }
+    .kd-my-bar { background: #f8fafc; border: 1px solid var(--border-light); border-radius: 10px; padding: 10px 14px; margin-bottom: 14px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 0.88rem; font-weight: 700; color: var(--bg-header-dark); }
+    .kd-my-bar input { width: 105px; padding: 6px 9px; border: 1.5px solid var(--border-light); border-radius: 7px; font-size: 0.85rem; background: #ffffff; color: var(--text-main); }
+    .kd-my-badge { background: #fef3c7; color: #92400e; border: 1px solid #fcd34d; padding: 3px 10px; border-radius: 999px; font-size: 0.78rem; font-weight: 700; }
+    .kd-group-card { background: #ffffff; border: 1px solid var(--border-light); border-radius: 12px; padding: 14px 16px; margin-bottom: 12px; transition: border-color 0.2s, box-shadow 0.2s; }
+    .kd-group-card.is-today { border: 2px solid #1e3a8a; background: #f8fbff; box-shadow: 0 4px 12px rgba(30, 58, 138, 0.1); }
+    .kd-group-head { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+    .kd-group-title { display: flex; align-items: center; gap: 8px; font-weight: 800; font-size: 0.96rem; color: var(--bg-header-dark); }
     .kd-badge { font-size: 0.73rem; padding: 2px 9px; border-radius: 999px; font-weight: 700; }
     .kd-badge-today { background: #1e3a8a; color: #fff; }
     .kd-badge-tomorrow { background: #dbeafe; color: #1d4ed8; }
     .kd-badge-after { background: #e2e8f0; color: #475569; }
-
-    .kd-switch-wrap {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 0.82rem;
-      font-weight: 700;
-      color: var(--text-muted);
-      cursor: pointer;
-      user-select: none;
-    }
+    .kd-switch-wrap { display: inline-flex; align-items: center; gap: 8px; font-size: 0.82rem; font-weight: 700; color: var(--text-muted); cursor: pointer; user-select: none; }
     .kd-group-card.is-today .kd-switch-wrap { color: #1e3a8a; }
     .kd-switch { position: relative; display: inline-block; width: 40px; height: 22px; }
     .kd-switch input { opacity: 0; width: 0; height: 0; }
     .kd-slider { position: absolute; inset: 0; background: #94a3b8; border-radius: 999px; transition: 0.2s; }
-    .kd-slider::before {
-      content: ""; position: absolute; width: 16px; height: 16px; left: 3px; top: 3px;
-      background: #fff; border-radius: 50%; transition: 0.2s; box-shadow: 0 1px 3px rgba(0,0,0,0.2);
-    }
+    .kd-slider::before { content: ""; position: absolute; width: 16px; height: 16px; left: 3px; top: 3px; background: #fff; border-radius: 50%; transition: 0.2s; box-shadow: 0 1px 3px rgba(0,0,0,0.2); }
     .kd-switch input:checked + .kd-slider { background: #1e3a8a; }
     .kd-switch input:checked + .kd-slider::before { transform: translateX(18px); }
-
     .kd-chip-wrap { display: flex; flex-wrap: wrap; gap: 7px; min-height: 28px; }
-    .kd-chip {
-      display: inline-flex; align-items: center; gap: 5px;
-      padding: 4px 6px 4px 10px; border-radius: 8px;
-      background: #f1f5f9; border: 1px solid #cbd5e1;
-      font-size: 0.88rem; font-weight: 700; color: #0f172a;
-      cursor: pointer; user-select: none; transition: all 0.15s;
-    }
+    .kd-chip { display: inline-flex; align-items: center; gap: 5px; padding: 4px 6px 4px 10px; border-radius: 8px; background: #f1f5f9; border: 1px solid #cbd5e1; font-size: 0.88rem; font-weight: 700; color: #0f172a; cursor: pointer; user-select: none; transition: all 0.15s; }
     .kd-chip:hover { filter: brightness(0.95); }
     .kd-chip.has-tag { background: #e0e7ff; border-color: #a5b4fc; color: #1e3a8a; }
     .kd-chip.is-my { background: #fef9c3; border-color: #f59e0b; color: #78350f; }
-    .kd-chip.is-my .kd-tag-dot {
-      color: #92400e;
-      background: rgba(255, 255, 255, 0.92);
-    }
+    .kd-chip.is-my .kd-tag-dot { color: #92400e; background: rgba(255, 255, 255, 0.92); }
     .kd-chip.active { outline: 2px solid #1e3a8a; outline-offset: 1px; }
     .kd-tag-dot { font-size: 0.74rem; font-weight: 600; color: #4338ca; background: rgba(255,255,255,0.88); padding: 1px 5px; border-radius: 4px; }
-    .kd-chip-del {
-      display: inline-flex; align-items: center; justify-content: center;
-      width: 17px; height: 17px; border: none; background: transparent; color: #64748b;
-      font-size: 0.95rem; line-height: 1; border-radius: 4px; cursor: pointer; padding: 0;
-    }
+    .kd-chip-del { display: inline-flex; align-items: center; justify-content: center; width: 17px; height: 17px; border: none; background: transparent; color: #64748b; font-size: 0.95rem; line-height: 1; border-radius: 4px; cursor: pointer; padding: 0; }
     .kd-chip-del:hover { background: rgba(239, 68, 68, 0.18); color: #ef4444; }
     .kd-empty { font-size: 0.82rem; color: var(--text-muted); }
-
-    .kd-quick-add {
-      margin-top: 12px; padding-top: 10px; border-top: 1px dashed #cbd5e1;
-      display: flex; gap: 6px; align-items: center;
-    }
-    .kd-quick-add input {
-      width: 120px; padding: 6px 9px; border: 1.5px solid var(--border-light);
-      border-radius: 7px; font-size: 0.84rem; background: #ffffff; color: var(--text-main);
-    }
+    .kd-quick-add { margin-top: 12px; padding-top: 10px; border-top: 1px dashed #cbd5e1; display: flex; gap: 6px; align-items: center; }
+    .kd-quick-add input { width: 120px; padding: 6px 9px; border: 1.5px solid var(--border-light); border-radius: 7px; font-size: 0.84rem; background: #ffffff; color: var(--text-main); }
     .kd-btn-sm { padding: 5px 10px; font-size: 0.78rem; border-radius: 7px; }
 
     /* 플로팅 동맹 메모 팝오버 */
-    .kd-popover {
-      position: fixed; z-index: 9999; width: 260px;
-      background: #ffffff; border: 1.5px solid #1e3a8a; border-radius: 10px;
-      padding: 11px 12px; box-shadow: 0 12px 28px rgba(15, 23, 42, 0.25);
-      display: none;
-    }
+    .kd-popover { position: fixed; z-index: 9999; width: 260px; background: #ffffff; border: 1.5px solid #1e3a8a; border-radius: 10px; padding: 11px 12px; box-shadow: 0 12px 28px rgba(15, 23, 42, 0.25); display: none; }
     .kd-popover.open { display: block; }
     .kd-pop-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
     .kd-pop-title { font-weight: 800; font-size: 0.9rem; color: #1e3a8a; }
     .kd-pop-close { border: none; background: transparent; color: #64748b; font-size: 1.15rem; line-height: 1; cursor: pointer; padding: 0 4px; }
     .kd-ally-list { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 9px; min-height: 22px; align-items: center; }
     .kd-ally-none { font-size: 0.8rem; color: #64748b; font-style: italic; }
-    .kd-ally-badge {
-      display: inline-flex; align-items: center; gap: 4px;
-      background: #dbeafe; color: #1e3a8a; border: 1px solid #93c5fd;
-      padding: 2px 6px 2px 8px; border-radius: 6px; font-size: 0.78rem; font-weight: 700;
-    }
+    .kd-ally-badge { display: inline-flex; align-items: center; gap: 4px; background: #dbeafe; color: #1e3a8a; border: 1px solid #93c5fd; padding: 2px 6px 2px 8px; border-radius: 6px; font-size: 0.78rem; font-weight: 700; }
     .kd-ally-del { border: none; background: transparent; color: #1e3a8a; cursor: pointer; font-size: 0.9rem; line-height: 1; padding: 0 2px; border-radius: 3px; }
     .kd-ally-del:hover { background: rgba(239, 68, 68, 0.18); color: #ef4444; }
     .kd-ally-form { display: flex; gap: 6px; align-items: center; }
-    .kd-ally-form input {
-      flex: 1; min-width: 0; padding: 6px 8px; border: 1.5px solid #cbd5e1;
-      border-radius: 7px; font-size: 0.82rem; background: #ffffff; color: #0f172a;
-    }
+    .kd-ally-form input { flex: 1; min-width: 0; padding: 6px 8px; border: 1.5px solid #cbd5e1; border-radius: 7px; font-size: 0.82rem; background: #ffffff; color: #0f172a; }
     .kd-ally-error { font-size: 0.74rem; color: #ef4444; margin-top: 4px; min-height: 14px; }
+
+    /* ===== 속도 계산기 탭 전용 스타일 (#calc-tab 스코프 격리) ===== */
+    #calc-tab {
+      --c-surface: #ffffff;
+      --c-surface-alt: #f6f8fc;
+      --c-border: #d8e0ec;
+      --c-text: #1e293b;
+      --c-muted: #64748b;
+      --c-nav-bg: #2a4572;
+      --c-primary: #2563eb;
+      --c-teal: #0f766e;
+      --c-teal-bg: #f0fdfa;
+      --c-amber: #b45309;
+      --c-amber-bg: #fffbeb;
+      --c-red: #b91c1c;
+      --c-red-bg: #fef2f2;
+      --c-green: #15803d;
+      --c-green-bg: #f0fdf4;
+      --c-shadow: 0 4px 12px rgba(15, 23, 42, 0.05);
+      padding: 20px 24px 28px;
+      color: var(--c-text);
+    }
+    body.dark-mode #calc-tab {
+      --c-surface: #1e293b;
+      --c-surface-alt: #0f172a;
+      --c-border: #334155;
+      --c-text: #f1f5f9;
+      --c-muted: #94a3b8;
+      --c-nav-bg: #16233a;
+      --c-primary: #3b82f6;
+      --c-teal: #2dd4bf;
+      --c-teal-bg: #0f2e2b;
+      --c-amber: #fbbf24;
+      --c-amber-bg: #2f230e;
+      --c-red: #f87171;
+      --c-red-bg: #351616;
+      --c-green: #4ade80;
+      --c-green-bg: #112c1d;
+      --c-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+    }
+    #calc-tab .app-nav {
+      background: var(--c-nav-bg);
+      padding: 9px 18px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+      box-shadow: var(--c-shadow);
+    }
+    #calc-tab .seg-group { display: inline-flex; background: rgba(0,0,0,0.22); padding: 3px; border-radius: 10px; gap: 4px; flex-shrink: 0; }
+    #calc-tab .seg-btn { border: none; background: transparent; color: rgba(255,255,255,0.82); padding: 6px 13px; border-radius: 8px; font-size: 0.85rem; font-weight: 700; cursor: pointer; white-space: nowrap; }
+    #calc-tab .seg-btn.active { background: #ffffff; color: #1e3a8a; box-shadow: 0 2px 6px rgba(0,0,0,0.18); }
+    #calc-tab .seg-btn.kvk-win.active { background: #f59e0b; color: #fff; }
+    #calc-tab .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-bottom: 12px; }
+    @media (max-width: 820px) { #calc-tab .grid-3 { grid-template-columns: 1fr; } }
+    #calc-tab .card { background: var(--c-surface); border: 1px solid var(--c-border); border-radius: 12px; overflow: hidden; box-shadow: var(--c-shadow); display: flex; flex-direction: column; min-width: 0; }
+    #calc-tab .card-head { padding: 9px 13px; font-size: 0.86rem; font-weight: 700; color: #fff; display: flex; align-items: center; justify-content: space-between; gap: 6px; white-space: nowrap; }
+    #calc-tab .head-blue { background: #1d4ed8; }
+    #calc-tab .head-teal { background: #0f766e; }
+    #calc-tab .head-red { background: #991b1b; }
+    #calc-tab .head-slate { background: #334155; }
+    #calc-tab .head-amber { background: #b45309; }
+    #calc-tab .card-body { padding: 12px 13px; flex: 1; min-width: 0; }
+    #calc-tab .hint { font-size: 0.73rem; color: var(--c-muted); background: var(--c-surface-alt); border: 1px solid var(--c-border); border-radius: 6px; padding: 4px 7px; margin-top: 6px; display: block; word-break: keep-all; }
+    #calc-tab .field { margin-bottom: 10px; }
+    #calc-tab .field:last-child { margin-bottom: 0; }
+    #calc-tab .field label { display: flex; align-items: center; justify-content: space-between; font-size: 0.8rem; font-weight: 700; margin-bottom: 5px; color: var(--c-text); white-space: nowrap; }
+    #calc-tab .input-row { display: flex; align-items: center; gap: 5px; flex-wrap: nowrap; }
+    #calc-tab .input-row.wrap-ok { flex-wrap: wrap; }
+    #calc-tab .num-input { width: 100%; padding: 6px 4px; border: 1px solid var(--c-border); border-radius: 7px; background: var(--c-surface-alt); color: var(--c-text); font-size: 0.9rem; font-weight: 700; text-align: center; min-width: 0; }
+    #calc-tab .unit-box { display: inline-flex; align-items: center; gap: 3px; flex: 1; min-width: 0; }
+    #calc-tab .unit-box span { font-size: 0.76rem; color: var(--c-muted); font-weight: 600; white-space: nowrap; }
+    #calc-tab .stepper { display: inline-flex; align-items: center; border: 1px solid var(--c-border); border-radius: 7px; overflow: hidden; background: var(--c-surface-alt); flex: 1; min-width: 0; }
+    #calc-tab .stepper .num-input { border: none; border-radius: 0; background: transparent; padding: 6px 2px; font-size: 0.88rem; }
+    #calc-tab .step-btn { border: none; background: var(--c-surface); color: var(--c-text); width: 22px; height: 29px; padding: 0; font-size: 0.85rem; font-weight: 800; cursor: pointer; flex-shrink: 0; display: inline-flex; align-items: center; justify-content: center; border-right: 1px solid var(--c-border); border-radius: 0; }
+    #calc-tab .step-btn.plus { border-right: none; border-left: 1px solid var(--c-border); }
+    #calc-tab .step-btn:hover { background: var(--c-primary); color: #fff; }
+    #calc-tab .time-grid-4 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+    #calc-tab .time-grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px; }
+    #calc-tab .preset-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; margin-bottom: 8px; }
+    #calc-tab .chip-btn { border: 1px solid var(--c-border); background: var(--c-surface-alt); color: var(--c-text); padding: 5px 4px; border-radius: 8px; font-size: 0.78rem; font-weight: 700; cursor: pointer; white-space: nowrap; }
+    #calc-tab .chip-btn.active { background: var(--c-primary); border-color: var(--c-primary); color: #fff; }
+    #calc-tab .inline-badge { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 0.72rem; font-weight: 700; white-space: nowrap; }
+    #calc-tab .badge-teal { background: var(--c-teal-bg); color: var(--c-teal); border: 1px solid var(--c-teal); }
+    #calc-tab .badge-amber { background: var(--c-amber-bg); color: var(--c-amber); border: 1px solid var(--c-amber); }
+    #calc-tab .badge-green { background: var(--c-green-bg); color: var(--c-green); border: 1px solid var(--c-green); }
+    #calc-tab .badge-red { background: var(--c-red-bg); color: var(--c-red); border: 1px solid var(--c-red); }
+    #calc-tab .badge-neutral { background: var(--c-surface-alt); color: var(--c-muted); border: 1px solid var(--c-border); }
+    #calc-tab .buff-section-title { font-size: 0.76rem; font-weight: 800; color: var(--c-muted); margin: 8px 0 6px; }
+    #calc-tab .buff-section-title:first-child { margin-top: 0; }
+    #calc-tab .buff-grid-5 { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; }
+    #calc-tab .buff-grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+    @media (max-width: 720px) { #calc-tab .buff-grid-5 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    #calc-tab .buff-card { border: 1px solid var(--c-border); background: var(--c-surface-alt); border-radius: 10px; padding: 9px 10px; cursor: pointer; display: flex; flex-direction: column; gap: 3px; user-select: none; min-width: 0; }
+    #calc-tab .buff-card:hover:not(.disabled) { border-color: var(--c-primary); }
+    #calc-tab .buff-card.selected { background: rgba(37, 99, 235, 0.12); border-color: var(--c-primary); box-shadow: inset 0 0 0 1px var(--c-primary); }
+    #calc-tab .buff-card.disabled { opacity: 0.45; cursor: not-allowed; }
+    #calc-tab .buff-name { font-size: 0.83rem; font-weight: 800; display: flex; justify-content: space-between; align-items: center; gap: 4px; white-space: nowrap; }
+    #calc-tab .buff-val { font-size: 0.78rem; font-weight: 700; color: var(--c-primary); }
+    #calc-tab .buff-sub { font-size: 0.71rem; color: var(--c-muted); word-break: keep-all; }
+    #calc-tab .coop-select { margin-top: 3px; padding: 3px 6px; border-radius: 6px; border: 1px solid var(--c-border); background: var(--c-surface); color: var(--c-text); font-size: 0.75rem; font-weight: 700; }
+    #calc-tab .result-hero { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-bottom: 10px; }
+    @media (max-width: 680px) { #calc-tab .result-hero { grid-template-columns: 1fr; } }
+    #calc-tab .stat-box { background: var(--c-surface-alt); border: 1px solid var(--c-border); border-radius: 10px; padding: 11px; text-align: center; min-width: 0; }
+    #calc-tab .stat-box.highlight { background: var(--c-green-bg); border-color: var(--c-green); }
+    #calc-tab .stat-label { font-size: 0.74rem; color: var(--c-muted); font-weight: 700; margin-bottom: 4px; }
+    #calc-tab .stat-value { font-size: 1.12rem; font-weight: 800; word-break: keep-all; }
+    #calc-tab .stat-box.highlight .stat-value { color: var(--c-green); }
+    #calc-tab .stat-sub { font-size: 0.73rem; color: var(--c-muted); margin-top: 3px; }
+    #calc-tab .daily-bar { background: var(--c-teal-bg); border: 1px solid var(--c-teal); border-radius: 10px; padding: 9px 12px; font-size: 0.83rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
+    #calc-tab .help-max-box { margin-top: 6px; padding: 5px 8px; border-radius: 7px; background: var(--c-red-bg); border: 1px solid rgba(185, 28, 28, 0.25); font-size: 0.74rem; display: flex; justify-content: space-between; align-items: center; gap: 6px; white-space: nowrap; }
+    #calc-tab .help-max-box strong { color: var(--c-red); }
+    #calc-tab .breakeven-bar { background: var(--c-amber-bg); border: 1px solid var(--c-amber); border-radius: 9px; padding: 8px 12px; margin-bottom: 10px; font-size: 0.84rem; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 6px; }
+    #calc-tab .breakeven-bar strong { color: var(--c-amber); }
+    #calc-tab table.compare { width: 100%; min-width: 0; table-layout: auto; border-collapse: collapse; font-size: 0.82rem; box-shadow: none; }
+    #calc-tab table.compare th, #calc-tab table.compare td { width: auto !important; border: none; border-bottom: 1px solid var(--c-border); padding: 8px; text-align: center; background: transparent; color: var(--c-text); }
+    #calc-tab table.compare th { background: var(--c-surface-alt); font-weight: 700; color: var(--c-muted); font-size: 0.76rem; }
+    #calc-tab table.compare tr.best-row td { background: var(--c-green-bg) !important; font-weight: 700; }
 
     /* ===== 다크 모드 통합 ===== */
     body.dark-mode { background-color: #0f172a !important; color: #e2e8f0 !important; }
@@ -442,7 +456,7 @@
     body.dark-mode .now-box-wrap { background: #0f172a; border-color: rgba(96, 165, 250, 0.45); box-shadow: none; }
     body.dark-mode .now-date-pill { color: #94a3b8; border-bottom-color: #334155; }
     body.dark-mode .now-time-pill, body.dark-mode .kst-clock { color: #60a5fa !important; }
-    body.dark-mode table, body.dark-mode tbody, body.dark-mode tbody tr, body.dark-mode tbody td { background-color: #1e293b !important; border-color: #334155 !important; color: #e2e8f0 !important; }
+    body.dark-mode #timer-tab table, body.dark-mode #timer-tab tbody, body.dark-mode #timer-tab tbody tr, body.dark-mode #timer-tab tbody td { background-color: #1e293b !important; border-color: #334155 !important; color: #e2e8f0 !important; }
     body.dark-mode tr.row-running td { background-color: #1e3a8a !important; border-color: #3b82f6 !important; color: #f8fafc !important; }
     body.dark-mode tr.row-running .cell-result-time, body.dark-mode tr.row-running .cell-remain { color: #93c5fd !important; }
     body.dark-mode tr.row-warning td { background-color: rgba(220, 38, 38, 0.28) !important; color: #fecaca !important; }
@@ -451,8 +465,6 @@
     body.dark-mode .step-btn, body.dark-mode .btn-outline { background-color: #334155 !important; color: #e2e8f0 !important; border-color: #475569 !important; }
     body.dark-mode .tz-custom-btn, body.dark-mode .tz-custom-menu { background: #1e293b; border-color: #475569; color: #f1f5f9; }
     body.dark-mode .tz-custom-item { color: #e2e8f0; }
-    body.dark-mode .guide-card { background: #1e293b; border-color: #334155; }
-    body.dark-mode .guide-card.warning-card { background: #1e293b; border-color: #7f1d1d; }
     body.dark-mode .footer-note { border-top-color: #334155; color: #94a3b8; }
 
     /* 다크 모드 - 왕국 정보 탭 */
@@ -473,71 +485,20 @@
     body.dark-mode .kd-popover { background: #1e293b; border-color: #60a5fa; }
     body.dark-mode .kd-pop-title { color: #f1f5f9; }
 
-/* ===== 미니 모드 (버튼 토글) ===== */
-body.mini-mode {
-  padding: 12px;
-}
-body.mini-mode .container {
-  max-width: 420px;
-}
-body.mini-mode .title-bar,
-body.mini-mode .tab-bar,
-body.mini-mode .dashboard,
-body.mini-mode .toolbar,
-body.mini-mode .footer-note {
-  display: none !important;
-}
-body.mini-mode .tab-panel {
-  min-height: auto;
-}
-body.mini-mode .table-wrap {
-  padding: 0;
-}
-body.mini-mode table {
-  min-width: 0 !important;
-  border-radius: 0;
-}
-
-/* No.(1), 기준시각(3), 추가시/분/초(4,5,6), 완료예정(7), 관리(9) 숨김 */
-body.mini-mode th:nth-child(1), body.mini-mode td:nth-child(1),
-body.mini-mode th:nth-child(3), body.mini-mode td:nth-child(3),
-body.mini-mode th:nth-child(4), body.mini-mode td:nth-child(4),
-body.mini-mode th:nth-child(5), body.mini-mode td:nth-child(5),
-body.mini-mode th:nth-child(6), body.mini-mode td:nth-child(6),
-body.mini-mode th:nth-child(7), body.mini-mode td:nth-child(7),
-body.mini-mode th:nth-child(9), body.mini-mode td:nth-child(9) {
-  display: none !important;
-}
-
-body.mini-mode th:nth-child(2), body.mini-mode td:nth-child(2) { width: 48% !important; }
-body.mini-mode th:nth-child(8), body.mini-mode td:nth-child(8) { width: 52% !important; font-size: 0.98rem; }
-body.mini-mode td input[type="text"] {
-  border: none;
-  background: transparent;
-  font-weight: 600;
-  padding: 4px;
-}
-
-/* 미니 모드일 때만 상단에 보이는 복귀 바 */
-#miniHeaderBar {
-  display: none;
-  background: var(--bg-header-dark);
-  color: #ffffff;
-  padding: 8px 12px;
-  align-items: center;
-  justify-content: space-between;
-  font-size: 0.85rem;
-  font-weight: 700;
-}
-body.mini-mode #miniHeaderBar {
-  display: flex;
-}
- 
- </style>
+    /* ===== 미니 모드 ===== */
+    body.mini-mode { padding: 12px; }
+    body.mini-mode .container { max-width: 420px; }
+    body.mini-mode .title-bar, body.mini-mode .tab-bar, body.mini-mode .dashboard, body.mini-mode .toolbar, body.mini-mode .footer-note { display: none !important; }
+    body.mini-mode .tab-panel { min-height: auto; }
+    body.mini-mode .table-wrap { padding: 0; }
+    body.mini-mode table { min-width: 0 !important; border-radius: 0; }
+    #miniHeaderBar { display: none; background: var(--bg-header-dark); color: #ffffff; padding: 8px 12px; align-items: center; justify-content: space-between; font-size: 0.85rem; font-weight: 700; }
+    body.mini-mode #miniHeaderBar { display: flex; }
+  </style>
 </head>
 <body>
   <div class="container">
-<div id="miniHeaderBar">
+    <div id="miniHeaderBar">
       <span>⏱ YUKI TIMER</span>
       <button type="button" id="exitMiniBtn" class="btn-outline kd-btn-sm" style="background: rgba(255,255,255,0.15); color: #fff; border-color: rgba(255,255,255,0.35);">원래대로</button>
     </div>
@@ -549,13 +510,13 @@ body.mini-mode #miniHeaderBar {
     <div class="tab-bar">
       <button class="tab-btn active" data-tab="timer-tab">⏱ 타이머</button>
       <button class="tab-btn" data-tab="rotation">👍 비퀘 로테이션</button>
+      <button class="tab-btn" data-tab="calc-tab">🧮 속도 계산기</button>
       <button class="tab-btn" data-tab="guide-tab">📖 가이드</button>
       <div id="langSwitch" style="margin-left: auto; margin-right: 12px; align-self: center; display: inline-flex; align-items: center; gap: 2px; padding: 3px; border: 1px solid rgba(255, 255, 255, 0.35); border-radius: 8px; background: rgba(255, 255, 255, 0.1);">
         <span style="padding: 0 4px 0 5px; font-size: 0.85rem;">🌐</span>
         <button type="button" id="langBtnKo" data-lang="ko" style="padding: 3px 9px; border: 1px solid transparent; border-radius: 5px; background: transparent; color: rgba(255, 255, 255, 0.75); font-size: 0.8rem; font-weight: 600; cursor: pointer;">KR</button>
         <button type="button" id="langBtnEn" data-lang="en" style="padding: 3px 9px; border: 1px solid transparent; border-radius: 5px; background: transparent; color: rgba(255, 255, 255, 0.75); font-size: 0.8rem; font-weight: 600; cursor: pointer;">EN</button>
       </div>
-<button type="button" id="miniModeBtn" title="미니 모드" style="margin-right: 12px; align-self: center; display: inline-flex; align-items: center; justify-content: center; height: 32px; padding: 0 13px; border: 1px solid rgba(255, 255, 255, 0.35); border-radius: 8px; background: rgba(255, 255, 255, 0.1); color: #ffffff; font-size: 0.8rem; font-weight: 700; cursor: pointer; white-space: nowrap; box-sizing: border-box;">🗗 미니 모드</button>
       <div id="themeSwitch" style="margin-right: 12px; align-self: center; display: inline-flex; align-items: center; gap: 2px; padding: 3px; border: 1px solid rgba(255, 255, 255, 0.35); border-radius: 8px; background: rgba(255, 255, 255, 0.1);">
         <button type="button" id="themeBtnLight" title="라이트 모드" style="padding: 3px 8px; border: 1px solid transparent; border-radius: 5px; background: transparent; color: rgba(255, 255, 255, 0.75); font-size: 0.85rem; cursor: pointer; line-height: 1.2;">☀️</button>
         <button type="button" id="themeBtnDark" title="다크 모드" style="padding: 3px 8px; border: 1px solid transparent; border-radius: 5px; background: transparent; color: rgba(255, 255, 255, 0.75); font-size: 0.85rem; cursor: pointer; line-height: 1.2;">🌙</button>
@@ -661,6 +622,7 @@ body.mini-mode #miniHeaderBar {
             <input type="range" id="volumeSlider" min="0" max="100" value="80" style="width: 85px; cursor: pointer; accent-color: #2563eb;" />
             <span id="volumeLabel" style="min-width: 34px;">80%</span>
           </span>
+          <button type="button" id="miniModeBtn" class="btn-outline" title="미니 모드" style="margin-left: auto;">🗗 미니 모드</button>
         </div>
       </div>
 
@@ -688,7 +650,6 @@ body.mini-mode #miniHeaderBar {
     <div id="rotation" class="tab-panel">
       <div class="kd-wrap">
         <div class="kd-subnote" id="kdSubtitle">갱신 기준: 서버 시간 00:00 (UTC-2) · 왕국 클릭 시 메모 표시 · 되돌리기: Ctrl+Z</div>
-
         <div class="kd-my-bar">
           <label for="kdMyServerInput" id="kdMyLabel">내 서버 :</label>
           <input type="text" id="kdMyServerInput" class="kd-server-num-input" inputmode="numeric" maxlength="4" placeholder="서버 입력" />
@@ -701,14 +662,310 @@ body.mini-mode #miniHeaderBar {
             <input type="file" id="kdImportFile" accept=".json,application/json" style="display:none;" />
           </span>
         </div>
-
         <div id="kdGroupsWrap"></div>
       </div>
     </div>
 
-    <!-- 탭 3: 가이드 -->
+    <!-- 탭 3: 속도 계산기 -->
+    <div id="calc-tab" class="tab-panel">
+      <nav class="app-nav">
+        <div class="seg-group" aria-label="Mode">
+          <button class="seg-btn active" id="c_modeResearch" type="button">🔬 연구</button>
+          <button class="seg-btn" id="c_modeBuild" type="button">🔨 건설</button>
+        </div>
+        <div class="seg-group" aria-label="KvK State">
+          <button class="seg-btn active" id="c_kvkNormal" type="button">평시 / 패배</button>
+          <button class="seg-btn kvk-win" id="c_kvkWin" type="button">🏆 KvK 승리</button>
+        </div>
+      </nav>
+
+      <section class="grid-3">
+        <!-- 내 기본 스탯 -->
+        <div class="card">
+          <div class="card-head head-blue">
+            <span id="c_lblCardStats">내 기본 스탯</span>
+            <span class="inline-badge" style="background:rgba(255,255,255,0.2);color:#fff;" id="c_lblModeBadge">연구 기준</span>
+          </div>
+          <div class="card-body">
+            <div class="field">
+              <label for="c_baseSpeed"><span id="c_lblBaseSpeed">연구 속도 (%)</span></label>
+              <div class="unit-box" style="width:100%;">
+                <input class="num-input" id="c_baseSpeed" type="text" inputmode="decimal" placeholder="0" value="" />
+                <span>%</span>
+              </div>
+              <span class="hint" id="c_hintBaseSpeed">확인 위치: 연구소 → 생존자 (최종 합산값)</span>
+            </div>
+            <div class="field">
+              <label><span>무료 가속 시간</span></label>
+              <div class="time-grid-3">
+                <div class="unit-box">
+                  <div class="stepper">
+                    <button class="step-btn" data-ctarget="c_freeH" data-step="-1" data-min="0" data-max="99" type="button">−</button>
+                    <input class="num-input" id="c_freeH" type="number" min="0" max="99" placeholder="0" value="" />
+                    <button class="step-btn plus" data-ctarget="c_freeH" data-step="1" data-min="0" data-max="99" type="button">+</button>
+                  </div>
+                  <span>시</span>
+                </div>
+                <div class="unit-box">
+                  <div class="stepper">
+                    <button class="step-btn" data-ctarget="c_freeM" data-step="-1" data-min="0" data-max="59" data-loop="1" type="button">−</button>
+                    <input class="num-input" id="c_freeM" type="number" min="0" max="59" placeholder="0" value="" />
+                    <button class="step-btn plus" data-ctarget="c_freeM" data-step="1" data-min="0" data-max="59" data-loop="1" type="button">+</button>
+                  </div>
+                  <span>분</span>
+                </div>
+                <div class="unit-box">
+                  <div class="stepper">
+                    <button class="step-btn" data-ctarget="c_freeS" data-step="-1" data-min="0" data-max="59" data-loop="1" type="button">−</button>
+                    <input class="num-input" id="c_freeS" type="number" min="0" max="59" placeholder="0" value="" />
+                    <button class="step-btn plus" data-ctarget="c_freeS" data-step="1" data-min="0" data-max="59" data-loop="1" type="button">+</button>
+                  </div>
+                  <span>초</span>
+                </div>
+              </div>
+              <span class="hint" id="c_hintFreeSpeed">확인 위치: 연구소 → 생존자</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 대상 시간 입력 -->
+        <div class="card">
+          <div class="card-head head-teal">
+            <span>대상 시간 입력</span>
+            <div class="seg-group" style="padding:2px;">
+              <button class="seg-btn active" id="c_timeModeCurrent" type="button" style="padding:2px 7px;font-size:0.72rem;">현재 표시</button>
+              <button class="seg-btn" id="c_timeModeBase" type="button" style="padding:2px 7px;font-size:0.72rem;">기존 시간</button>
+            </div>
+          </div>
+          <div class="card-body">
+            <div class="preset-row">
+              <button class="chip-btn" data-cdays="1" type="button">1일</button>
+              <button class="chip-btn" data-cdays="7" type="button">7일</button>
+              <button class="chip-btn" data-cdays="15" type="button">15일</button>
+              <button class="chip-btn" data-cdays="30" type="button">30일</button>
+            </div>
+            <div class="time-grid-4">
+              <div class="unit-box">
+                <div class="stepper">
+                  <button class="step-btn" data-ctarget="c_targetD" data-step="-1" data-min="0" data-max="999" type="button">−</button>
+                  <input class="num-input" id="c_targetD" type="number" min="0" max="999" placeholder="0" value="" />
+                  <button class="step-btn plus" data-ctarget="c_targetD" data-step="1" data-min="0" data-max="999" type="button">+</button>
+                </div>
+                <span>일</span>
+              </div>
+              <div class="unit-box">
+                <div class="stepper">
+                  <button class="step-btn" data-ctarget="c_targetH" data-step="-1" data-min="0" data-max="23" data-loop="1" type="button">−</button>
+                  <input class="num-input" id="c_targetH" type="number" min="0" max="23" placeholder="0" value="" />
+                  <button class="step-btn plus" data-ctarget="c_targetH" data-step="1" data-min="0" data-max="23" data-loop="1" type="button">+</button>
+                </div>
+                <span>시</span>
+              </div>
+              <div class="unit-box">
+                <div class="stepper">
+                  <button class="step-btn" data-ctarget="c_targetM" data-step="-1" data-min="0" data-max="59" data-loop="1" type="button">−</button>
+                  <input class="num-input" id="c_targetM" type="number" min="0" max="59" placeholder="0" value="" />
+                  <button class="step-btn plus" data-ctarget="c_targetM" data-step="1" data-min="0" data-max="59" data-loop="1" type="button">+</button>
+                </div>
+                <span>분</span>
+              </div>
+              <div class="unit-box">
+                <div class="stepper">
+                  <button class="step-btn" data-ctarget="c_targetS" data-step="-1" data-min="0" data-max="59" data-loop="1" type="button">−</button>
+                  <input class="num-input" id="c_targetS" type="number" min="0" max="59" placeholder="0" value="" />
+                  <button class="step-btn plus" data-ctarget="c_targetS" data-step="1" data-min="0" data-max="59" data-loop="1" type="button">+</button>
+                </div>
+                <span>초</span>
+              </div>
+            </div>
+            <span class="hint" id="c_hintTargetCalc">복원된 기존 시간(Base): -</span>
+          </div>
+        </div>
+
+        <!-- 길드 도움 -->
+        <div class="card">
+          <div class="card-head head-red">
+            <span>🤝 길드 도움</span>
+            <span class="inline-badge" style="background:rgba(255,255,255,0.2);color:#fff;" id="c_lblHelpOneShot">1회당 -</span>
+          </div>
+          <div class="card-body">
+            <div class="field">
+              <div class="input-row">
+                <div style="flex:1;min-width:0;">
+                  <label for="c_helpMax"><span>길드 도움 횟수</span></label>
+                  <div class="unit-box" style="width:100%;">
+                    <input class="num-input" id="c_helpMax" type="number" min="0" max="100" placeholder="0" value="" />
+                    <span>회</span>
+                  </div>
+                </div>
+                <div style="flex:1;min-width:0;">
+                  <label for="c_helpCount"><span>예상 도움 횟수</span></label>
+                  <div class="unit-box" style="width:100%;">
+                    <input class="num-input" id="c_helpCount" type="number" min="0" max="100" placeholder="0" value="" />
+                    <span>회</span>
+                  </div>
+                </div>
+              </div>
+              <input type="range" id="c_helpRange" min="0" max="30" value="0" style="width:100%;margin-top:6px;" />
+              <div class="help-max-box">
+                <span id="c_helpMaxLabel">최대 도움(0회) 시 단축:</span>
+                <strong id="c_lblHelpMaxSaved">-0초</strong>
+              </div>
+            </div>
+            <div class="field">
+              <label><span>길드 도움 시간</span><span style="font-size:0.7rem;color:var(--c-muted);font-weight:600;">0.5% vs 도움시간</span></label>
+              <div class="time-grid-3" style="grid-template-columns: repeat(2, minmax(0, 1fr));">
+                <div class="unit-box">
+                  <div class="stepper">
+                    <button class="step-btn" data-ctarget="c_helpMinM" data-step="-1" data-min="0" data-max="59" data-loop="1" type="button">−</button>
+                    <input class="num-input" id="c_helpMinM" type="number" min="0" max="59" placeholder="0" value="" />
+                    <button class="step-btn plus" data-ctarget="c_helpMinM" data-step="1" data-min="0" data-max="59" data-loop="1" type="button">+</button>
+                  </div>
+                  <span>분</span>
+                </div>
+                <div class="unit-box">
+                  <div class="stepper">
+                    <button class="step-btn" data-ctarget="c_helpMinS" data-step="-1" data-min="0" data-max="59" data-loop="1" type="button">−</button>
+                    <input class="num-input" id="c_helpMinS" type="number" min="0" max="59" placeholder="0" value="" />
+                    <button class="step-btn plus" data-ctarget="c_helpMinS" data-step="1" data-min="0" data-max="59" data-loop="1" type="button">+</button>
+                  </div>
+                  <span>초</span>
+                </div>
+              </div>
+              <span class="hint">확인 위치: 길드 연락소 → 생존자</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 능동 버프 선택 -->
+      <section class="card" style="margin-bottom:12px;">
+        <div class="card-head head-slate">
+          <span>능동 버프 선택 (전부 합연산)</span>
+          <span class="inline-badge badge-amber" id="c_lblTotalActiveBuff">선택된 추가 버프: +0%</span>
+        </div>
+        <div class="card-body">
+          <div class="buff-section-title">1. 관직 (대신 · 중복 불가 / 택 1)</div>
+          <div class="buff-grid-5" id="c_ministerGrid">
+            <div class="buff-card selected" data-cmin="none">
+              <div class="buff-name"><span>선택 안 함</span></div>
+              <div class="buff-val">+0%</div>
+              <div class="buff-sub">대기 없이 즉시 시작</div>
+            </div>
+            <div class="buff-card" data-cmin="chief" id="c_cardChief">
+              <div class="buff-name"><span>정무 통솔자</span><span style="font-size:0.7rem;">5분</span></div>
+              <div class="buff-val" id="c_valChief">비활성화</div>
+              <div class="buff-sub">KvK 승리 전용</div>
+            </div>
+            <div class="buff-card" data-cmin="research">
+              <div class="buff-name"><span>연구개발 대신</span><span style="font-size:0.7rem;">5분</span></div>
+              <div class="buff-val" id="c_valResearchMin">+50%</div>
+              <div class="buff-sub">연구 메인 / 건설 서브</div>
+            </div>
+            <div class="buff-card" data-cmin="build">
+              <div class="buff-name"><span>건설 대신</span><span style="font-size:0.7rem;">5분</span></div>
+              <div class="buff-val" id="c_valBuildMin">+25%</div>
+              <div class="buff-sub">건설 메인 / 연구 서브</div>
+            </div>
+            <div class="buff-card" data-cmin="queen">
+              <div class="buff-name"><span>👑 왕비</span><span style="font-size:0.7rem;">상시</span></div>
+              <div class="buff-val" id="c_valQueen">+20%</div>
+              <div class="buff-sub">다른 대신과 중복 불가</div>
+            </div>
+          </div>
+
+          <div class="buff-section-title">2. 도시 버프 / 협조 스킬 (중복 가능)</div>
+          <div class="buff-grid-2">
+            <div class="buff-card" id="c_toggleFort">
+              <div class="buff-name"><span id="c_lblFortName">🏰 흑야의 보루</span><span style="font-size:0.7rem;">도시</span></div>
+              <div class="buff-val">+20%</div>
+              <div class="buff-sub" id="c_lblFortSub">길드 점령 시 연구 속도 +20%</div>
+            </div>
+            <div class="buff-card" id="c_toggleCoop">
+              <div class="buff-name"><span id="c_lblCoopName">🤝 연구 협조</span><span style="font-size:0.7rem;">1시간</span></div>
+              <div class="buff-val" id="c_valCoop">+20%</div>
+              <select class="coop-select" id="c_coopLevel" onclick="event.stopPropagation();">
+                <option value="20" selected>Lv.2 (+20%)</option>
+                <option value="10">Lv.1 (+10%)</option>
+              </select>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 계산 결과 요약 -->
+      <section class="card" style="margin-bottom:12px;">
+        <div class="card-head head-blue">
+          <span>📊 계산 결과 요약</span>
+          <span style="font-size:0.75rem;opacity:0.9;" id="c_lblSummaryFormula">현재 속도 0% → 적용 후 0.0%</span>
+        </div>
+        <div class="card-body">
+          <div class="result-hero">
+            <div class="stat-box">
+              <div class="stat-label">버프 전 현재 시간 (도움 전)</div>
+              <div class="stat-value" id="c_resBefore">-</div>
+              <div class="stat-sub" id="c_resBeforeHelp">도움 후: -</div>
+            </div>
+            <div class="stat-box highlight">
+              <div class="stat-label">선택 버프 + 도움 적용 최종 시간</div>
+              <div class="stat-value" id="c_resAfter">-</div>
+              <div class="stat-sub" id="c_resAfterHelpSaved">길드 도움 단축: -</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-label">추가 버프로 총 아낀 시간</div>
+              <div class="stat-value" id="c_resSaved" style="color:var(--c-primary);">-</div>
+              <div class="stat-sub" id="c_resSavedPct">손익분기 최대 대기 허용</div>
+            </div>
+          </div>
+          <div class="daily-bar">
+            <div><strong>1일(24시간) 기준 순수 단축 효율:</strong> <span id="c_resDailySaved">-</span></div>
+            <span class="inline-badge badge-teal" id="c_resHelpDetail">길드 도움 1회당: - (0.5% 복리 기준)</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- 대기시간 예측 & 3자 비교 -->
+      <section class="card">
+        <div class="card-head head-amber">
+          <span>⏱️ 신청 목록 대기 예측 & "기다릴까? 지금 누를까?" 3자 비교</span>
+        </div>
+        <div class="card-body">
+          <div class="breakeven-bar">
+            <span>🎯 <strong id="c_lblBreakevenTitle">연구개발 대신 대기 손익분기점:</strong> <span id="c_lblBreakevenText">최대 0초까지 기다리는 게 이득!</span></span>
+            <span class="inline-badge badge-amber" id="c_lblQueueStatus">순번을 입력하면 판정해드려요</span>
+          </div>
+          <div class="input-row wrap-ok" style="margin-bottom:10px;gap:10px;">
+            <div style="display:inline-flex;align-items:center;gap:6px;">
+              <label for="c_queuePos" style="font-size:0.82rem;font-weight:700;white-space:nowrap;">내 신청 순번 (1~50):</label>
+              <input class="num-input" id="c_queuePos" type="number" min="0" max="50" placeholder="0" value="" style="width:62px;" />
+            </div>
+            <label style="font-size:0.8rem;display:inline-flex;align-items:center;gap:4px;cursor:pointer;white-space:nowrap;">
+              <input type="checkbox" id="c_queueOffset50" /> 51~100번대(앞에 50명 추가)
+            </label>
+            <div style="display:inline-flex;align-items:center;gap:6px;">
+              <label for="c_subQueuePos" style="font-size:0.82rem;font-weight:700;white-space:nowrap;">대안 대기(분):</label>
+              <input class="num-input" id="c_subQueuePos" type="number" min="0" max="999" placeholder="0" value="" style="width:65px;" />
+            </div>
+            <span class="inline-badge badge-amber" id="c_lblQueueWait">예상 대기: 0초 (예상 임명: -)</span>
+          </div>
+          <table class="compare">
+            <thead>
+              <tr>
+                <th>선택지</th>
+                <th>대기 시간</th>
+                <th>완료까지 총 소요 (대기 + 진행)</th>
+                <th>판정</th>
+              </tr>
+            </thead>
+            <tbody id="c_compareBody"></tbody>
+          </table>
+          <span class="hint">※ 신청 목록 취소 시 30분 재신청 불가 페널티가 있으니, 예상 대기 시간이 손익분기보다 길다면 지금 바로 시작하거나 대안 관직(서브 버프)을 노려보세요.</span>
+        </div>
+      </section>
+    </div>
+
+<!-- 탭 4: 가이드 -->
     <div id="guide-tab" class="tab-panel">
-      <!-- 한국어 가이드 -->
       <div class="guide-wrap" id="guideKo">
         <div class="info-box" style="margin-bottom: 16px;">
           <div class="info-box-header" style="color: #ffffff; background-color: #dc2626;">⚠ 시간 동기화 및 주의사항</div>
@@ -717,13 +974,12 @@ body.mini-mode #miniHeaderBar {
               <li><strong>시간 기준:</strong> PC 설정 시계를 읽어와 선택한 시간대(KST, UTC-2 등)로 변환합니다.</li>
               <li><strong>시계 오차 방지:</strong> 기기 설정에서 <strong>'시간 자동 설정'</strong>을 켜두세요. (시계 우클릭 → 날짜 및 시간 → 지금 동기화)</li>
               <li><strong>절전 주의:</strong> 브라우저의 <strong>절전 탭</strong>이나 <strong>PC 절전 모드</strong> 시 알림이 지연될 수 있습니다. (해제 시 즉시 갱신)</li>
-              <li><strong>데이터 저장 및 백업:</strong> 모든 설정과 왕국 정보는 현재 브라우저에만 저장됩니다. (시크릿 창·타 기기·쿠키 삭제 시 초기화)<br />중요한 왕국 정보는 <strong>💾 백업 저장</strong>으로 파일을 따로 보관해 두세요.</li>
+              <li><strong>데이터 저장 및 백업:</strong> 모든 설정과 왕국 정보는 현재 브라우저에만 저장됩니다. 중요한 왕국 정보는 <strong>💾 백업 저장</strong>으로 파일을 보관해 두세요.</li>
               <li><strong>그룹 자동 전환:</strong> 로테이션의 <strong>오픈 그룹으로 설정</strong>은 서버 시간 <strong>00:00 (UTC-2)</strong> 기준으로 매일 자동 전환됩니다.</li>
             </ul>
           </div>
         </div>
-
-        <div class="info-box">
+        <div class="info-box" style="margin-bottom: 16px;">
           <div class="info-box-header" style="color: #ffffff;">📖 기본 사용 방법</div>
           <div class="info-box-body" style="text-align: left; align-items: flex-start; line-height: 1.7;">
             <ol style="margin: 0; padding-left: 20px;">
@@ -731,43 +987,59 @@ body.mini-mode #miniHeaderBar {
               <li><strong>목표 시각:</strong> 상단 중앙 시/분 입력 → 다음 해당 시각까지 카운트다운</li>
               <li><strong>임박 알림:</strong> 상단 우측 기준(예: 1분 전) 이하일 때 행 붉게 강조</li>
               <li><strong>타이머 입력:</strong> 표에 <strong>추가 시/분/초</strong> 입력 시 완료 예정·남은 시간 자동 계산</li>
-              <li><strong>알림음:</strong> 표 상단 버튼으로 ON/OFF 및 슬라이더로 음량 조절</li>
-              <li><strong>비퀘 로테이션:</strong> 내 서버 설정(<code>👑</code>), 칩 클릭 시 동맹 메모, <strong>💾 백업 저장</strong> / <strong>📂 복구</strong> (실수 시 <strong>Ctrl+Z</strong>)</li>
-              <li><strong>미니 모드:</strong> 우측 상단 <strong>🗗 미니 모드</strong> 클릭 시 항상 위에 떠 있는 작은 타이머 창 실행 (빠른 추가·초기화·삭제 지원)</li>
+              <li><strong>미니 모드:</strong> 타이머 탭 툴바 우측의 <strong>🗗 미니 모드</strong> 클릭 시 항상 위에 떠 있는 작은 타이머 창 실행</li>
+              <li><strong>속도 계산기:</strong> 연구/건설 기본 스탯과 길드 도움 입력 후 관직 대기 vs 즉시 시작 효율 비교</li>
               <li><strong>관리/테마:</strong> [↻](초기화) / [−](행 삭제) / 우측 상단 <strong>KR·EN, 다크·라이트 모드</strong></li>
             </ol>
           </div>
         </div>
+        <div class="info-box">
+          <div class="info-box-header" style="color: #ffffff; background-color: #0f766e;">🧮 속도 계산기 사용 팁</div>
+          <div class="info-box-body" style="text-align: left; align-items: flex-start; line-height: 1.7;">
+            <ul style="margin: 0; padding-left: 20px;">
+              <li><strong>현재 표시 vs 기존(회색):</strong> 게임 내 업그레이드 창에 보이는 최종 시간을 넣을 때는 <strong>현재 표시</strong>, 버프 미적용 기본 시간(회색)을 넣을 때는 <strong>기존(회색)</strong>을 선택하세요.</li>
+              <li><strong>길드 도움 0.5% 복리 계산:</strong> 도움 1회마다 남은 시간의 <strong>0.5%</strong>와 설정한 <strong>도움 시간</strong> 중 더 큰 값이 차감되는 실제 게임 로직으로 계산합니다.</li>
+              <li><strong>대기 손익분기점:</strong> 내 신청 순번(1인당 5분)을 입력하면 <strong>관직을 기다리는 게 이득인지, 지금 바로 시작하는 게 빠른지</strong> 자동으로 판정합니다.</li>
+              <li><strong>취소 페널티 주의:</strong> 신청 목록 취소 시 30분 재신청 불가 페널티가 있으므로, 예상 대기 시간이 손익분기점을 넘으면 즉시 시작하거나 대안 관직을 활용하세요.</li>
+            </ul>
+          </div>
+        </div>
       </div>
 
-      <!-- 영문 가이드 -->
       <div class="guide-wrap" id="guideEn" style="display: none;">
         <div class="info-box" style="margin-bottom: 16px;">
           <div class="info-box-header" style="color: #ffffff; background-color: #dc2626;">⚠ Time Sync &amp; Notes</div>
           <div class="info-box-body" style="text-align: left; align-items: flex-start; line-height: 1.7;">
             <ul style="margin: 0; padding-left: 20px;">
               <li><strong>Time Basis:</strong> Reads your PC clock and converts it to the selected time zone (KST, UTC-2, etc.).</li>
-              <li><strong>Prevent Clock Drift:</strong> Keep <strong>'Set time automatically'</strong> enabled in your system settings. (Right-click clock → Adjust date and time → Sync now)</li>
-              <li><strong>Sleep Mode:</strong> Alerts may be delayed when your browser tab sleeps or your PC enters sleep mode. (Updates immediately once awake)</li>
-              <li><strong>Data &amp; Backup:</strong> All settings and kingdom data are stored locally in this browser only. (Clearing cookies/site data, incognito mode, or switching devices will reset it.)<br />Use <strong>💾 Backup</strong> to save your kingdom data safely.</li>
-              <li><strong>Auto Rotation:</strong> <strong>Set as Open</strong> in Covert Ops Rotation advances automatically every day at Server Time <strong>00:00 (UTC-2)</strong>.</li>
+              <li><strong>Prevent Clock Drift:</strong> Keep <strong>'Set time automatically'</strong> enabled in your system settings.</li>
+              <li><strong>Sleep Mode:</strong> Alerts may be delayed when your browser tab or PC enters sleep mode.</li>
+              <li><strong>Data &amp; Backup:</strong> All data is stored locally in this browser. Use <strong>💾 Backup</strong> to save your kingdom data safely.</li>
+              <li><strong>Auto Rotation:</strong> <strong>Set as Open</strong> advances automatically every day at Server Time <strong>00:00 (UTC-2)</strong>.</li>
             </ul>
           </div>
         </div>
-
-        <div class="info-box">
+        <div class="info-box" style="margin-bottom: 16px;">
           <div class="info-box-header" style="color: #ffffff;">📖 Quick Guide</div>
           <div class="info-box-body" style="text-align: left; align-items: flex-start; line-height: 1.7;">
             <ol style="margin: 0; padding-left: 20px;">
               <li><strong>Time Zone:</strong> Select your preferred region or server time at the top left.</li>
-              <li><strong>Target Time:</strong> Enter hour/minute at the top center to count down to the next occurrence.</li>
-              <li><strong>Urgent Alert:</strong> Rows turn red when remaining time falls below the threshold on the top right.</li>
-              <li><strong>Timer Input:</strong> Enter <strong>Add H / M / S</strong> in the table to calculate ETA and remaining time automatically.</li>
-              <li><strong>Sound:</strong> Toggle alerts ON/OFF and adjust volume with the slider above the table.</li>
-              <li><strong>Covert Ops Rotation:</strong> Set <strong>My Kingdom</strong> (<code>👑</code>), click chips to manage allies, and use <strong>💾 Backup</strong> / <strong>📂 Restore</strong> (Undo: <strong>Ctrl+Z</strong>).</li>
-              <li><strong>Mini Mode:</strong> Click <strong>🗗 Mini Mode</strong> at the top right for an always-on-top compact timer window (quick add, reset, and delete supported).</li>
-              <li><strong>Controls &amp; Theme:</strong> [↻] (Reset) / [−] (Delete) / Top-right <strong>KR·EN &amp; Dark/Light Mode</strong>.</li>
+              <li><strong>Target Time:</strong> Enter hour/minute to count down to the next occurrence.</li>
+              <li><strong>Mini Mode:</strong> Click <strong>🗗 Mini Mode</strong> on the right of the Timer toolbar for an always-on-top compact window.</li>
+              <li><strong>Speed Calc:</strong> Compare starting now vs waiting for an Official buff with your stats and Alliance Help.</li>
+              <li><strong>Controls &amp; Theme:</strong> Top-right <strong>KR·EN &amp; Dark/Light Mode</strong> apply across all tabs.</li>
             </ol>
+          </div>
+        </div>
+        <div class="info-box">
+          <div class="info-box-header" style="color: #ffffff; background-color: #0f766e;">🧮 Speed Calculator Tips</div>
+          <div class="info-box-body" style="text-align: left; align-items: flex-start; line-height: 1.7;">
+            <ul style="margin: 0; padding-left: 20px;">
+              <li><strong>Current Time vs Original Time:</strong> Select <strong>Current Time</strong> for the reduced time shown in-game, or <strong>Original Time</strong> for the base gray duration before buffs.</li>
+              <li><strong>Alliance Help (0.5% Compounding):</strong> Each help deducts whichever is greater between <strong>0.5% of remaining time</strong> and your <strong>Help Duration</strong>.</li>
+              <li><strong>Queue Break-even:</strong> Enter your queue position (5 min per player) to see whether waiting for an <strong>Official buff</strong> beats starting immediately.</li>
+              <li><strong>Cancel Cooldown:</strong> Canceling a queue slot triggers a 30-min cooldown—if wait exceeds break-even, start now or apply for a sub-buff Official.</li>
+            </ul>
           </div>
         </div>
       </div>
@@ -803,6 +1075,7 @@ body.mini-mode #miniHeaderBar {
     const tabPanels = document.querySelectorAll(".tab-panel");
     tabBtns.forEach((btn) => {
       btn.addEventListener("click", () => {
+        if (!btn.dataset.tab) return;
         tabBtns.forEach((b) => b.classList.remove("active"));
         tabPanels.forEach((p) => p.classList.remove("active"));
         btn.classList.add("active");
@@ -851,10 +1124,7 @@ body.mini-mode #miniHeaderBar {
 
     const notifiedWarn = new Set();
     const notifiedDone = new Set();
-    let blinkFlag = false;
-    function updateTabTitle(doneCount, warnCount) {
-      document.title = BASE_TITLE;
-    }
+    function updateTabTitle() { document.title = BASE_TITLE; }
 
     function getSelectedTz() {
       const [tz, label] = (state.timezone || "Asia/Seoul|KST").split("|");
@@ -1002,7 +1272,6 @@ body.mini-mode #miniHeaderBar {
         targetRemainEl.innerHTML = `<span class="target-cd-wrap"><span class="target-cd-label">${labelText}</span><span class="target-cd-arrow">➜</span><span class="target-cd-value">${formatDuration(diffMs)}</span></span>`;
       }
 
-      let doneCount = 0, warnCount = 0;
       const warnMs = ((Number(state.warnMin) || 0) * 60 + (Number(state.warnSec) || 0)) * 1000;
       state.rows.forEach((row, idx) => {
         const tr = document.getElementById(`row-${idx}`);
@@ -1021,16 +1290,16 @@ body.mini-mode #miniHeaderBar {
         remainEl.textContent = formatDuration(remMs);
         const flagKey = `${row.baseTimestamp}_${idx}`;
         if (remMs <= 0) {
-          tr.className = "row-done"; doneCount++;
+          tr.className = "row-done";
           if (!notifiedDone.has(flagKey)) { notifiedDone.add(flagKey); playDoneSound(); }
         } else if (warnMs > 0 && remMs <= warnMs) {
-          tr.className = "row-warning"; warnCount++;
+          tr.className = "row-warning";
           if (!notifiedWarn.has(flagKey)) { notifiedWarn.add(flagKey); playWarningSound(); }
         } else {
           tr.className = "row-running";
         }
       });
-      updateTabTitle(doneCount, warnCount);
+      updateTabTitle();
     }
 
     loadState();
@@ -1045,7 +1314,6 @@ body.mini-mode #miniHeaderBar {
     renderTable();
     setInterval(updateLiveTimes, 1000);
 
-    // 대시보드 이벤트
     const timezoneSelect = document.getElementById("timezoneSelect");
     timezoneSelect.value = state.timezone || "Asia/Seoul|KST";
     timezoneSelect.addEventListener("change", () => { state.timezone = timezoneSelect.value; saveState(); updateTzLabels(); updateLiveTimes(); });
@@ -1121,7 +1389,6 @@ body.mini-mode #miniHeaderBar {
     testSoundBtn.addEventListener("click", () => { ensureAudioCtx(); playDoneSound(); });
     volumeSlider.addEventListener("input", () => { state.volume = Number(volumeSlider.value); updateVolumeUI(); saveState(); });
 
-    // 다크/라이트 모드
     const themeBtnLight = document.getElementById("themeBtnLight");
     const themeBtnDark = document.getElementById("themeBtnDark");
     function updateThemeBtn() {
@@ -1133,7 +1400,6 @@ body.mini-mode #miniHeaderBar {
     themeBtnLight.addEventListener("click", () => { document.body.classList.remove("dark-mode"); state.darkMode = false; updateThemeBtn(); saveState(); });
     themeBtnDark.addEventListener("click", () => { document.body.classList.add("dark-mode"); state.darkMode = true; updateThemeBtn(); saveState(); });
 
-    // 테이블 입력
     const rowDebounce = {};
     function commitRow(idx) {
       const r = state.rows[idx]; if (!r) return;
@@ -1164,8 +1430,7 @@ body.mini-mode #miniHeaderBar {
       if (isNaN(idx) || !state.rows[idx]) return;
       if (act === "step") {
         const f = btn.dataset.field, d = parseInt(btn.dataset.delta, 10), r = state.rows[idx];
-        const cur = parseInt(r[f], 10) || 0;
-        r[f] = String(stepWrap(cur, d, 0, 59));
+        r[f] = String(stepWrap(parseInt(r[f], 10) || 0, d, 0, 59));
         r.baseTimestamp = Date.now(); resetRowAlertFlags(r); saveState(); renderTable();
       } else if (act === "reset") {
         resetRowAlertFlags(state.rows[idx]); state.rows[idx] = createEmptyRow(); saveState(); renderTable();
@@ -1174,7 +1439,6 @@ body.mini-mode #miniHeaderBar {
       }
     });
 
-    // 시간대 커스텀 드롭다운
     (function initCustomTz() {
       const wrap = document.getElementById("tzCustomWrap"), btn = document.getElementById("tzCustomBtn"),
             textEl = document.getElementById("tzCustomText"), items = document.querySelectorAll(".tz-custom-item"),
@@ -1189,48 +1453,21 @@ body.mini-mode #miniHeaderBar {
       sync();
     })();
 
-    // ===== 비퀘 로테이션 탭 (통합 + 백업/복구 모듈) =====
+    // ===== 비퀘 로테이션 탭 =====
     (function initKingdomTab() {
       const DATA_KEY = "yuki_kingdom_v3_data";
       const ROT_KEY = "yuki_kingdom_v2_rotation";
       const MY_KEY = "yuki_kingdom_my_server";
       const MAX_HIST = 30;
-
       const SAMPLE = [
         [{ num: 266, tags: [] }, { num: 270, tags: [] }, { num: 276, tags: [] }, { num: 284, tags: [] }],
         [{ num: 260, tags: [] }, { num: 264, tags: [] }, { num: 273, tags: [] }, { num: 277, tags: ["FRI", "leaf"] }, { num: 281, tags: [] }, { num: 285, tags: [] }, { num: 286, tags: [] }, { num: 287, tags: [] }],
         [{ num: 274, tags: [] }, { num: 275, tags: ["col"] }, { num: 278, tags: ["audi"] }, { num: 279, tags: [] }, { num: 280, tags: [] }, { num: 282, tags: [] }, { num: 283, tags: ["dtf"] }, { num: 288, tags: ["twn"] }]
       ];
-
       const T = {
-        ko: {
-          sub: "갱신 기준: 서버 시간 00:00 (UTC-2) · 왕국 클릭 시 메모 표시 · 되돌리기: Ctrl+Z",
-          myLabel: "내 서버 :", myPh: "서버 입력", apply: "적용", clear: "해제",
-          myApplied: (n) => `✓ 👑 #${n} 적용됨`,
-          group: (d) => `그룹${d}`, today: "🎁 오늘 오픈", tomorrow: "내일 오픈", after: "모레 오픈",
-          sw: "오픈 그룹으로 설정", empty: "등록된 서버가 없습니다.", addPh: "서버 입력", add: "추가",
-          noAlly: "동맹국 없음", allyPh: "영문/숫자 3~4자리",
-          myServerNote: "내 서버",
-          invalid: "영문자 또는 숫자 3~4자리만 입력 가능합니다.", dup: "이미 등록된 동맹국입니다.",
-          exportBtn: "💾 백업 저장", importBtn: "📂 복구",
-          importDone: "왕국 정보가 복구되었습니다.",
-          importErr: "올바른 왕국 정보 백업 파일이 아닙니다."
-        },
-        en: {
-          sub: "Resets at Server Time 00:00 (UTC-2) · Click kingdom for memo · Undo: Ctrl+Z",
-          myLabel: "My Kingdom :", myPh: "Kingdom #", apply: "Apply", clear: "Clear",
-          myApplied: (n) => `✓ 👑 #${n} Applied`,
-          group: (d) => `Group ${d}`, today: "🎁 Open Today", tomorrow: "Tomorrow", after: "In 2 Days",
-          sw: "Set as Open", empty: "No kingdoms yet.", addPh: "Kingdom #", add: "Add",
-          noAlly: "No Allies", allyPh: "3-4 letters/digits",
-          myServerNote: "My Kingdom",
-          invalid: "3-4 English letters or numbers only.", dup: "Already added.",
-          exportBtn: "💾 Backup", importBtn: "📂 Restore",
-          importDone: "Kingdom info restored.",
-          importErr: "Invalid kingdom backup file."
-        }
+        ko: { sub: "갱신 기준: 서버 시간 00:00 (UTC-2) · 왕국 클릭 시 메모 표시 · 되돌리기: Ctrl+Z", myLabel: "내 서버 :", myPh: "서버 입력", apply: "적용", clear: "해제", myApplied: (n) => `✓ 👑 #${n} 적용됨`, group: (d) => `그룹${d}`, today: "🎁 오늘 오픈", tomorrow: "내일 오픈", after: "모레 오픈", sw: "오픈 그룹으로 설정", empty: "등록된 서버가 없습니다.", addPh: "서버 입력", add: "추가", noAlly: "동맹국 없음", allyPh: "영문/숫자 3~4자리", myServerNote: "내 서버", invalid: "영문자 또는 숫자 3~4자리만 입력 가능합니다.", dup: "이미 등록된 동맹국입니다.", exportBtn: "💾 백업 저장", importBtn: "📂 복구", importDone: "왕국 정보가 복구되었습니다.", importErr: "올바른 왕국 정보 백업 파일이 아닙니다." },
+        en: { sub: "Resets at Server Time 00:00 (UTC-2) · Click kingdom for memo · Undo: Ctrl+Z", myLabel: "My Kingdom :", myPh: "Kingdom #", apply: "Apply", clear: "Clear", myApplied: (n) => `✓ 👑 #${n} Applied`, group: (d) => `Group ${d}`, today: "🎁 Open Today", tomorrow: "Tomorrow", after: "In 2 Days", sw: "Set as Open", empty: "No kingdoms yet.", addPh: "Kingdom #", add: "Add", noAlly: "No Allies", allyPh: "3-4 letters/digits", myServerNote: "My Kingdom", invalid: "3-4 English letters or numbers only.", dup: "Already added.", exportBtn: "💾 Backup", importBtn: "📂 Restore", importDone: "Kingdom info restored.", importErr: "Invalid kingdom backup file." }
       };
-
       const clone = (o) => JSON.parse(JSON.stringify(o));
       const getLang = () => localStorage.getItem(LANG_KEY) || "ko";
       let myServer = localStorage.getItem(MY_KEY) ? parseInt(localStorage.getItem(MY_KEY), 10) : null;
@@ -1239,82 +1476,40 @@ body.mini-mode #miniHeaderBar {
         if (!s) { localStorage.setItem(DATA_KEY, JSON.stringify(SAMPLE)); return clone(SAMPLE); }
         try { const p = JSON.parse(s); return Array.isArray(p) && p.length === 3 ? p : [[], [], []]; } catch { return [[], [], []]; }
       })();
-      let hist = [];
-      let selected = null;
-      let errMsg = "";
-
+      let hist = [], selected = null, errMsg = "";
       function save() { localStorage.setItem(DATA_KEY, JSON.stringify(groups)); }
       function pushHist() { hist.push(clone(groups)); if (hist.length > MAX_HIST) hist.shift(); }
-      function undo() {
-        if (!hist.length) return;
-        groups = hist.pop(); errMsg = "";
-        if (selected && !groups[selected.g]?.some(it => it.num === selected.num)) selected = null;
-        save(); render();
-      }
-
-      function serverDateStr() {
-        const d = new Date(Date.now() - 2 * 3600 * 1000);
-        return `${d.getUTCFullYear()}-${pad(d.getUTCMonth() + 1)}-${pad(d.getUTCDate())}`;
-      }
+      function undo() { if (!hist.length) return; groups = hist.pop(); errMsg = ""; if (selected && !groups[selected.g]?.some(it => it.num === selected.num)) selected = null; save(); render(); }
+      function serverDateStr() { const d = new Date(Date.now() - 2 * 3600 * 1000); return `${d.getUTCFullYear()}-${pad(d.getUTCMonth() + 1)}-${pad(d.getUTCDate())}`; }
       function todayIdx() {
-        const nowStr = serverDateStr();
-        const raw = localStorage.getItem(ROT_KEY);
+        const nowStr = serverDateStr(), raw = localStorage.getItem(ROT_KEY);
         if (!raw) { localStorage.setItem(ROT_KEY, JSON.stringify({ baseGroup: 0, baseDate: nowStr })); return 0; }
-        try {
-          const { baseGroup, baseDate } = JSON.parse(raw);
-          const diff = Math.floor((new Date(nowStr + "T00:00:00Z") - new Date(baseDate + "T00:00:00Z")) / 86400000);
-          return ((baseGroup + diff) % 3 + 3) % 3;
-        } catch { return 0; }
+        try { const { baseGroup, baseDate } = JSON.parse(raw); const diff = Math.floor((new Date(nowStr + "T00:00:00Z") - new Date(baseDate + "T00:00:00Z")) / 86400000); return ((baseGroup + diff) % 3 + 3) % 3; } catch { return 0; }
       }
       function setToday(idx) { localStorage.setItem(ROT_KEY, JSON.stringify({ baseGroup: idx, baseDate: serverDateStr() })); }
-
-      const wrap = document.getElementById("kdGroupsWrap");
-      const pop = document.getElementById("kdPopover");
-      const allyInput = document.getElementById("kdAllyInput");
-
+      const wrap = document.getElementById("kdGroupsWrap"), pop = document.getElementById("kdPopover"), allyInput = document.getElementById("kdAllyInput");
       function renderPopover() {
         const t = T[getLang()];
-        if (!selected || !document.getElementById("rotation").classList.contains("active")) {
-          pop.classList.remove("open"); return;
-        }
+        if (!selected || !document.getElementById("rotation").classList.contains("active")) { pop.classList.remove("open"); return; }
         const target = groups[selected.g]?.find(it => it.num === selected.num);
         if (!target) { selected = null; pop.classList.remove("open"); return; }
-
         const isMy = myServer === target.num;
         document.getElementById("kdPopTitle").textContent = `${isMy ? "👑 " : ""}#${target.num}`;
-        const listEl = document.getElementById("kdPopAllyList");
-        const formEl = document.getElementById("kdPopAllyForm");
-        const errEl = document.getElementById("kdPopAllyError");
-
-        if (isMy) {
-          listEl.innerHTML = `<span style="font-size:0.86rem; font-weight:700; color:#92400e;">${t.myServerNote}</span>`;
-          formEl.style.display = "none";
-          errEl.style.display = "none";
-        } else {
+        const listEl = document.getElementById("kdPopAllyList"), formEl = document.getElementById("kdPopAllyForm"), errEl = document.getElementById("kdPopAllyError");
+        if (isMy) { listEl.innerHTML = `<span style="font-size:0.86rem; font-weight:700; color:#92400e;">${t.myServerNote}</span>`; formEl.style.display = "none"; errEl.style.display = "none"; }
+        else {
           const tags = Array.isArray(target.tags) ? target.tags : [];
           document.getElementById("kdPopAddBtn").textContent = t.add;
-          allyInput.placeholder = t.allyPh;
-          errEl.textContent = errMsg;
-          errEl.style.display = "block";
-          formEl.style.display = "flex";
-          listEl.innerHTML = tags.length === 0
-            ? `<span class="kd-ally-none">${t.noAlly}</span>`
-            : tags.map((tag, i) => `<span class="kd-ally-badge">${escapeHtml(tag)}<button type="button" class="kd-ally-del" data-i="${i}">&times;</button></span>`).join("");
+          allyInput.placeholder = t.allyPh; errEl.textContent = errMsg; errEl.style.display = "block"; formEl.style.display = "flex";
+          listEl.innerHTML = tags.length === 0 ? `<span class="kd-ally-none">${t.noAlly}</span>` : tags.map((tag, i) => `<span class="kd-ally-badge">${escapeHtml(tag)}<button type="button" class="kd-ally-del" data-i="${i}">&times;</button></span>`).join("");
         }
-
         pop.classList.add("open");
         const chipEl = wrap.querySelector(`.kd-chip[data-g="${selected.g}"][data-num="${selected.num}"]`);
-        if (chipEl) {
-          const r = chipEl.getBoundingClientRect();
-          pop.style.left = Math.max(12, Math.min(r.left, window.innerWidth - 272)) + "px";
-          pop.style.top = (r.bottom + 8) + "px";
-        }
+        if (chipEl) { const r = chipEl.getBoundingClientRect(); pop.style.left = Math.max(12, Math.min(r.left, window.innerWidth - 272)) + "px"; pop.style.top = (r.bottom + 8) + "px"; }
       }
       window.kdRenderPopover = renderPopover;
-
       function render() {
-        const t = T[getLang()];
-        const tIdx = todayIdx();
+        const t = T[getLang()], tIdx = todayIdx();
         document.getElementById("kdSubtitle").textContent = t.sub;
         document.getElementById("kdMyLabel").textContent = t.myLabel;
         document.getElementById("kdMyServerInput").placeholder = t.myPh;
@@ -1322,280 +1517,298 @@ body.mini-mode #miniHeaderBar {
         document.getElementById("kdMyServerClearBtn").textContent = t.clear;
         document.getElementById("kdExportBtn").textContent = t.exportBtn;
         document.getElementById("kdImportBtn").textContent = t.importBtn;
-
         const st = document.getElementById("kdMyServerStatus"), cl = document.getElementById("kdMyServerClearBtn");
-        if (myServer) { st.textContent = t.myApplied(myServer); st.style.display = "inline-block"; cl.style.display = "inline-block"; }
-        else { st.style.display = "none"; cl.style.display = "none"; }
-
+        if (myServer) { st.textContent = t.myApplied(myServer); st.style.display = "inline-block"; cl.style.display = "inline-block"; } else { st.style.display = "none"; cl.style.display = "none"; }
         wrap.innerHTML = "";
         groups.forEach((items, g) => {
-          const diff = ((g - tIdx) % 3 + 3) % 3;
-          const isToday = diff === 0;
-          const badge = diff === 0 ? `<span class="kd-badge kd-badge-today">${t.today}</span>`
-                      : diff === 1 ? `<span class="kd-badge kd-badge-tomorrow">${t.tomorrow}</span>`
-                      : `<span class="kd-badge kd-badge-after">${t.after}</span>`;
-
-          const sorted = [...items].sort((a, b) => {
-            if (myServer) { if (a.num === myServer) return -1; if (b.num === myServer) return 1; }
-            return a.num - b.num;
-          });
-
-          const chips = sorted.length === 0 ? `<span class="kd-empty">${t.empty}</span>`
-            : sorted.map(it => {
-                const tags = Array.isArray(it.tags) ? it.tags : [];
-                const isMy = myServer === it.num;
-                const isSel = selected && selected.g === g && selected.num === it.num;
-                const cls = ["kd-chip", isMy ? "is-my" : "", tags.length ? "has-tag" : "", isSel ? "active" : ""].filter(Boolean).join(" ");
-                const tagHtml = isMy
-                  ? `<span class="kd-tag-dot">${t.myServerNote}</span>`
-                  : (tags.length ? tags.map(tag => `<span class="kd-tag-dot">${escapeHtml(tag)}</span>`).join("") : "");
-                return `<span class="${cls}" data-g="${g}" data-num="${it.num}"><span>${isMy ? "👑 " : ""}${it.num}</span>${tagHtml}<button type="button" class="kd-chip-del" data-g="${g}" data-num="${it.num}">&times;</button></span>`;
-              }).join("");
-
+          const diff = ((g - tIdx) % 3 + 3) % 3, isToday = diff === 0;
+          const badge = diff === 0 ? `<span class="kd-badge kd-badge-today">${t.today}</span>` : diff === 1 ? `<span class="kd-badge kd-badge-tomorrow">${t.tomorrow}</span>` : `<span class="kd-badge kd-badge-after">${t.after}</span>`;
+          const sorted = [...items].sort((a, b) => { if (myServer) { if (a.num === myServer) return -1; if (b.num === myServer) return 1; } return a.num - b.num; });
+          const chips = sorted.length === 0 ? `<span class="kd-empty">${t.empty}</span>` : sorted.map(it => {
+            const tags = Array.isArray(it.tags) ? it.tags : [], isMy = myServer === it.num, isSel = selected && selected.g === g && selected.num === it.num;
+            const cls = ["kd-chip", isMy ? "is-my" : "", tags.length ? "has-tag" : "", isSel ? "active" : ""].filter(Boolean).join(" ");
+            const tagHtml = isMy ? `<span class="kd-tag-dot">${t.myServerNote}</span>` : (tags.length ? tags.map(tag => `<span class="kd-tag-dot">${escapeHtml(tag)}</span>`).join("") : "");
+            return `<span class="${cls}" data-g="${g}" data-num="${it.num}"><span>${isMy ? "👑 " : ""}${it.num}</span>${tagHtml}<button type="button" class="kd-chip-del" data-g="${g}" data-num="${it.num}">&times;</button></span>`;
+          }).join("");
           const card = document.createElement("div");
           card.className = "kd-group-card" + (isToday ? " is-today" : "");
-          card.innerHTML = `
-            <div class="kd-group-head">
-              <div class="kd-group-title"><span>${t.group(g + 1)}</span>${badge}</div>
-              <label class="kd-switch-wrap"><span>${t.sw}</span><span class="kd-switch"><input type="checkbox" data-sw="${g}" ${isToday ? "checked" : ""} /><span class="kd-slider"></span></span></label>
-            </div>
-            <div class="kd-chip-wrap">${chips}</div>
-            <form class="kd-quick-add" data-g="${g}">
-              <input type="text" class="kd-server-num-input" inputmode="numeric" maxlength="4" placeholder="${t.addPh}" required />
-              <button type="submit" class="btn-outline kd-btn-sm">${t.add}</button>
-            </form>`;
+          card.innerHTML = `<div class="kd-group-head"><div class="kd-group-title"><span>${t.group(g + 1)}</span>${badge}</div><label class="kd-switch-wrap"><span>${t.sw}</span><span class="kd-switch"><input type="checkbox" data-sw="${g}" ${isToday ? "checked" : ""} /><span class="kd-slider"></span></span></label></div><div class="kd-chip-wrap">${chips}</div><form class="kd-quick-add" data-g="${g}"><input type="text" class="kd-server-num-input" inputmode="numeric" maxlength="4" placeholder="${t.addPh}" required /><button type="submit" class="btn-outline kd-btn-sm">${t.add}</button></form>`;
           wrap.appendChild(card);
         });
         renderPopover();
       }
       window.kdRenderAll = render;
-
-      // 숫자 1~9999 제한
-      document.addEventListener("input", (e) => {
-        if (!e.target.classList.contains("kd-server-num-input")) return;
-        let d = e.target.value.replace(/\D/g, "").replace(/^0+/, "").slice(0, 4);
-        if (d !== "" && parseInt(d, 10) > 9999) d = "9999";
-        if (e.target.value !== d) e.target.value = d;
-      });
-
-      wrap.addEventListener("change", (e) => {
-        const sw = e.target.closest("[data-sw]");
-        if (!sw) return;
-        setToday(Number(sw.dataset.sw)); render();
-      });
+      document.addEventListener("input", (e) => { if (!e.target.classList.contains("kd-server-num-input")) return; let d = e.target.value.replace(/\D/g, "").replace(/^0+/, "").slice(0, 4); if (d !== "" && parseInt(d, 10) > 9999) d = "9999"; if (e.target.value !== d) e.target.value = d; });
+      wrap.addEventListener("change", (e) => { const sw = e.target.closest("[data-sw]"); if (!sw) return; setToday(Number(sw.dataset.sw)); render(); });
       wrap.addEventListener("click", (e) => {
         const del = e.target.closest(".kd-chip-del");
-        if (del) {
-          e.stopPropagation();
-          const g = Number(del.dataset.g), num = Number(del.dataset.num);
-          pushHist();
-          groups[g] = groups[g].filter(it => it.num !== num);
-          if (selected && selected.g === g && selected.num === num) selected = null;
-          save(); render(); return;
-        }
+        if (del) { e.stopPropagation(); const g = Number(del.dataset.g), num = Number(del.dataset.num); pushHist(); groups[g] = groups[g].filter(it => it.num !== num); if (selected && selected.g === g && selected.num === num) selected = null; save(); render(); return; }
         const chip = e.target.closest(".kd-chip");
-        if (chip) {
-          e.stopPropagation();
-          const g = Number(chip.dataset.g), num = Number(chip.dataset.num);
-          errMsg = "";
-          selected = (selected && selected.g === g && selected.num === num) ? null : { g, num };
-          render();
-          if (selected && myServer !== selected.num) allyInput.focus();
-        }
+        if (chip) { e.stopPropagation(); const g = Number(chip.dataset.g), num = Number(chip.dataset.num); errMsg = ""; selected = (selected && selected.g === g && selected.num === num) ? null : { g, num }; render(); if (selected && myServer !== selected.num) allyInput.focus(); }
       });
-      wrap.addEventListener("submit", (e) => {
-        const form = e.target.closest(".kd-quick-add"); if (!form) return;
-        e.preventDefault();
-        const g = Number(form.dataset.g), val = form.querySelector("input").value.trim();
-        if (!/^[1-9]\d{0,3}$/.test(val)) return;
-        const num = parseInt(val, 10);
-        if (!groups[g].some(it => it.num === num)) { pushHist(); groups[g].push({ num, tags: [] }); save(); render(); }
-      });
-
-      // 팝오버
+      wrap.addEventListener("submit", (e) => { const form = e.target.closest(".kd-quick-add"); if (!form) return; e.preventDefault(); const g = Number(form.dataset.g), val = form.querySelector("input").value.trim(); if (!/^[1-9]\d{0,3}$/.test(val)) return; const num = parseInt(val, 10); if (!groups[g].some(it => it.num === num)) { pushHist(); groups[g].push({ num, tags: [] }); save(); render(); } });
       document.getElementById("kdPopCloseBtn").addEventListener("click", () => { selected = null; errMsg = ""; render(); });
-      pop.addEventListener("click", (e) => {
-        e.stopPropagation();
-        const del = e.target.closest(".kd-ally-del");
-        if (!del || !selected) return;
-        const target = groups[selected.g]?.find(it => it.num === selected.num);
-        if (target && Array.isArray(target.tags)) { pushHist(); target.tags.splice(Number(del.dataset.i), 1); save(); errMsg = ""; render(); }
-      });
-      allyInput.addEventListener("keydown", (e) => {
-        if (e.ctrlKey || e.metaKey || e.altKey) return;
-        if (e.code.startsWith("Key") && e.code.length === 4) {
-          if (allyInput.value.length >= 4 && allyInput.selectionStart === allyInput.selectionEnd) { e.preventDefault(); return; }
-          e.preventDefault();
-          const s = allyInput.selectionStart, end = allyInput.selectionEnd;
-          const ch = e.shiftKey ? e.code.slice(3) : e.code.slice(3).toLowerCase();
-          allyInput.value = allyInput.value.slice(0, s) + ch + allyInput.value.slice(end);
-          allyInput.setSelectionRange(s + 1, s + 1);
-        }
-      });
-      allyInput.addEventListener("input", () => {
-        const c = allyInput.value.replace(/[^A-Za-z0-9]/g, "").slice(0, 4);
-        if (allyInput.value !== c) allyInput.value = c;
-      });
-      document.getElementById("kdPopAllyForm").addEventListener("submit", (e) => {
-        e.preventDefault(); if (!selected) return;
-        const t = T[getLang()], val = allyInput.value.trim();
-        if (!/^[A-Za-z0-9]{3,4}$/.test(val)) { errMsg = t.invalid; renderPopover(); allyInput.focus(); return; }
-        const target = groups[selected.g]?.find(it => it.num === selected.num); if (!target) return;
-        if (!Array.isArray(target.tags)) target.tags = [];
-        if (target.tags.some(x => x.toLowerCase() === val.toLowerCase())) { errMsg = t.dup; renderPopover(); allyInput.focus(); return; }
-        pushHist(); target.tags.push(val); allyInput.value = ""; errMsg = ""; save(); render(); allyInput.focus();
-      });
+      pop.addEventListener("click", (e) => { e.stopPropagation(); const del = e.target.closest(".kd-ally-del"); if (!del || !selected) return; const target = groups[selected.g]?.find(it => it.num === selected.num); if (target && Array.isArray(target.tags)) { pushHist(); target.tags.splice(Number(del.dataset.i), 1); save(); errMsg = ""; render(); } });
+      allyInput.addEventListener("input", () => { const c = allyInput.value.replace(/[^A-Za-z0-9]/g, "").slice(0, 4); if (allyInput.value !== c) allyInput.value = c; });
+      document.getElementById("kdPopAllyForm").addEventListener("submit", (e) => { e.preventDefault(); if (!selected) return; const t = T[getLang()], val = allyInput.value.trim(); if (!/^[A-Za-z0-9]{3,4}$/.test(val)) { errMsg = t.invalid; renderPopover(); allyInput.focus(); return; } const target = groups[selected.g]?.find(it => it.num === selected.num); if (!target) return; if (!Array.isArray(target.tags)) target.tags = []; if (target.tags.some(x => x.toLowerCase() === val.toLowerCase())) { errMsg = t.dup; renderPopover(); allyInput.focus(); return; } pushHist(); target.tags.push(val); allyInput.value = ""; errMsg = ""; save(); render(); allyInput.focus(); });
       document.addEventListener("click", () => { if (selected) { selected = null; errMsg = ""; render(); } });
       window.addEventListener("resize", renderPopover);
       window.addEventListener("scroll", renderPopover, { passive: true });
-
-      // 내 서버 적용/해제
-      function applyMy() {
-        const v = document.getElementById("kdMyServerInput").value.trim();
-        if (!/^[1-9]\d{0,3}$/.test(v)) return;
-        myServer = parseInt(v, 10); localStorage.setItem(MY_KEY, String(myServer));
-        document.getElementById("kdMyServerInput").value = ""; render();
-      }
+      function applyMy() { const v = document.getElementById("kdMyServerInput").value.trim(); if (!/^[1-9]\d{0,3}$/.test(v)) return; myServer = parseInt(v, 10); localStorage.setItem(MY_KEY, String(myServer)); document.getElementById("kdMyServerInput").value = ""; render(); }
       document.getElementById("kdMyServerApplyBtn").addEventListener("click", applyMy);
       document.getElementById("kdMyServerInput").addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); applyMy(); } });
       document.getElementById("kdMyServerClearBtn").addEventListener("click", () => { myServer = null; localStorage.removeItem(MY_KEY); render(); });
-
-      // Ctrl+Z 되돌리기
-      document.addEventListener("keydown", (e) => {
-        if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "z" && !e.shiftKey) {
-          const tag = document.activeElement?.tagName;
-          if (tag === "INPUT" || tag === "TEXTAREA") return;
-          if (document.getElementById("rotation").classList.contains("active") && hist.length > 0) {
-            e.preventDefault(); undo();
-          }
-        }
-      });
-
-      // 왕국 정보 백업 (사용자가 직접 위치·파일명 지정)
-      document.getElementById("kdExportBtn").addEventListener("click", async () => {
-        const payload = {
-          version: 1,
-          exportedAt: new Date().toISOString(),
-          myServer,
-          rotation: localStorage.getItem(ROT_KEY) ? JSON.parse(localStorage.getItem(ROT_KEY)) : null,
-          groups
-        };
-        const jsonText = JSON.stringify(payload, null, 2);
-        const d = new Date();
-        const stamp = `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
-        const defaultName = `yuki-kingdom-backup-${stamp}.json`;
-
-        if (window.showSaveFilePicker) {
-          try {
-            const handle = await window.showSaveFilePicker({
-              suggestedName: defaultName,
-              types: [{
-                description: "JSON Backup File",
-                accept: { "application/json": [".json"] }
-              }]
-            });
-            const writable = await handle.createWritable();
-            await writable.write(jsonText);
-            await writable.close();
-            return;
-          } catch (err) {
-            if (err && err.name === "AbortError") return;
-          }
-        }
-
-        const blob = new Blob([jsonText], { type: "application/json" });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement("a");
-        a.href = url;
-        a.download = defaultName;
-        a.click();
-        URL.revokeObjectURL(url);
-      });
-
-      // 왕국 정보 복구(JSON 파일 불러오기)
+      document.addEventListener("keydown", (e) => { if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "z" && !e.shiftKey) { const tag = document.activeElement?.tagName; if (tag === "INPUT" || tag === "TEXTAREA") return; if (document.getElementById("rotation").classList.contains("active") && hist.length > 0) { e.preventDefault(); undo(); } } });
+      document.getElementById("kdExportBtn").addEventListener("click", () => { const payload = { version: 1, exportedAt: new Date().toISOString(), myServer, rotation: localStorage.getItem(ROT_KEY) ? JSON.parse(localStorage.getItem(ROT_KEY)) : null, groups }; const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" }); const url = URL.createObjectURL(blob); const a = document.createElement("a"); a.href = url; a.download = `yuki-kingdom-backup-${serverDateStr()}.json`; a.click(); URL.revokeObjectURL(url); });
       const importFile = document.getElementById("kdImportFile");
-      document.getElementById("kdImportBtn").addEventListener("click", () => {
-        importFile.value = "";
-        importFile.click();
-      });
-
-      importFile.addEventListener("change", (e) => {
-        const file = e.target.files?.[0];
-        if (!file) return;
-        const reader = new FileReader();
-        reader.onload = () => {
-          try {
-            const parsed = JSON.parse(String(reader.result));
-            if (!parsed || !Array.isArray(parsed.groups) || parsed.groups.length !== 3) {
-              alert(T[getLang()].importErr);
-              return;
-            }
-            pushHist();
-            groups = parsed.groups;
-            save();
-
-            if (parsed.myServer && Number.isInteger(parsed.myServer) && parsed.myServer >= 1 && parsed.myServer <= 9999) {
-              myServer = parsed.myServer;
-              localStorage.setItem(MY_KEY, String(myServer));
-            } else if (parsed.myServer === null) {
-              myServer = null;
-              localStorage.removeItem(MY_KEY);
-            }
-
-            if (parsed.rotation && typeof parsed.rotation === "object") {
-              localStorage.setItem(ROT_KEY, JSON.stringify(parsed.rotation));
-            }
-
-            selected = null;
-            errMsg = "";
-            render();
-            alert(T[getLang()].importDone);
-          } catch {
-            alert(T[getLang()].importErr);
-          }
-        };
-        reader.readAsText(file);
-      });
-
-      let lastDate = serverDateStr();
-      setInterval(() => { const now = serverDateStr(); if (now !== lastDate) { lastDate = now; render(); } }, 30000);
+      document.getElementById("kdImportBtn").addEventListener("click", () => { importFile.value = ""; importFile.click(); });
+      importFile.addEventListener("change", (e) => { const file = e.target.files?.[0]; if (!file) return; const reader = new FileReader(); reader.onload = () => { try { const parsed = JSON.parse(String(reader.result)); if (!parsed || !Array.isArray(parsed.groups) || parsed.groups.length !== 3) { alert(T[getLang()].importErr); return; } pushHist(); groups = parsed.groups; save(); if (parsed.myServer) { myServer = parsed.myServer; localStorage.setItem(MY_KEY, String(myServer)); } if (parsed.rotation) localStorage.setItem(ROT_KEY, JSON.stringify(parsed.rotation)); selected = null; errMsg = ""; render(); alert(T[getLang()].importDone); } catch { alert(T[getLang()].importErr); } }; reader.readAsText(file); });
       render();
     })();
 
-    // ===== KR / EN 다국어 전환 기능 =====
+    // ===== 속도 계산기 탭 (완전 독립 스코프) =====
+    (function initCalcTab() {
+      const QUEEN_NORMAL_BUFF = 20;
+      const QUEEN_KVK_BUFF = 30;
+      const MINISTER_DATA = {
+        none:     { normal: { research: 0,  build: 0  }, kvk: { research: 0,  build: 0  } },
+        chief:    { normal: { research: 0,  build: 0  }, kvk: { research: 60, build: 60 } },
+        research: { normal: { research: 50, build: 25 }, kvk: { research: 60, build: 35 } },
+        build:    { normal: { research: 25, build: 50 }, kvk: { research: 35, build: 60 } },
+        queen:    { normal: { research: QUEEN_NORMAL_BUFF, build: QUEEN_NORMAL_BUFF }, kvk: { research: QUEEN_KVK_BUFF, build: QUEEN_KVK_BUFF } }
+      };
+      const cs = { mode: 'research', kvk: false, timeMode: 'current', minister: 'none', fort: false, coop: false };
+      const tabData = {
+        research: { baseSpeed: '', freeH: '', freeM: '', freeS: '', timeMode: 'current', targetD: '', targetH: '', targetM: '', targetS: '', minister: 'none', fort: false, coop: false, coopLevel: '20', queuePos: '', queueOffset50: false, subQueuePos: '' },
+        build:    { baseSpeed: '', freeH: '', freeM: '', freeS: '', timeMode: 'current', targetD: '', targetH: '', targetM: '', targetS: '', minister: 'none', fort: false, coop: false, coopLevel: '20', queuePos: '', queueOffset50: false, subQueuePos: '' }
+      };
+      const $c = (id) => document.getElementById(id);
+      const C_KEY = 'yuki_calc_settings_v1';
+      const valInt = (id) => { const v = $c(id).value.trim(); return v === '' ? 0 : Math.max(0, parseInt(v, 10) || 0); };
+      const fmt = (sec) => {
+        const isEn = (localStorage.getItem(LANG_KEY) || "ko") === "en";
+        sec = Math.max(0, Math.round(sec));
+        const d = Math.floor(sec / 86400); sec %= 86400;
+        const h = Math.floor(sec / 3600); sec %= 3600;
+        const m = Math.floor(sec / 60); const s = sec % 60;
+        const parts = [];
+        if (d > 0) parts.push(isEn ? `${d}d` : `${d}일`);
+        if (h > 0 || d > 0) parts.push(isEn ? `${h}h` : `${h}시간`);
+        if (m > 0 || h > 0 || d > 0) parts.push(isEn ? `${m}m` : `${m}분`);
+        parts.push(isEn ? `${s}s` : `${s}초`);
+        return parts.join(' ');
+      };
+      function applyHelp(durationSec, count, helpSec) {
+        let rem = Math.max(0, durationSec);
+        const firstHit = count > 0 ? Math.min(rem, Math.max(rem * 0.005, helpSec)) : 0;
+        for (let i = 0; i < count; i++) { if (rem <= 0) break; rem = Math.max(0, rem - Math.max(rem * 0.005, helpSec)); }
+        return { finalSec: rem, savedSec: Math.max(0, durationSec - rem), firstHit };
+      }
+      function saveTab() {
+        const d = tabData[cs.mode];
+        d.baseSpeed = $c('c_baseSpeed').value; d.freeH = $c('c_freeH').value; d.freeM = $c('c_freeM').value; d.freeS = $c('c_freeS').value;
+        d.timeMode = cs.timeMode; d.targetD = $c('c_targetD').value; d.targetH = $c('c_targetH').value; d.targetM = $c('c_targetM').value; d.targetS = $c('c_targetS').value;
+        d.minister = cs.minister; d.fort = cs.fort; d.coop = cs.coop; d.coopLevel = $c('c_coopLevel').value;
+        d.queuePos = $c('c_queuePos').value; d.queueOffset50 = $c('c_queueOffset50').checked; d.subQueuePos = $c('c_subQueuePos').value;
+      }
+      function loadTab(mode) {
+        const d = tabData[mode];
+        $c('c_baseSpeed').value = d.baseSpeed; $c('c_freeH').value = d.freeH; $c('c_freeM').value = d.freeM; $c('c_freeS').value = d.freeS;
+        cs.timeMode = d.timeMode; $c('c_timeModeCurrent').classList.toggle('active', d.timeMode === 'current'); $c('c_timeModeBase').classList.toggle('active', d.timeMode === 'base');
+        $c('c_targetD').value = d.targetD; $c('c_targetH').value = d.targetH; $c('c_targetM').value = d.targetM; $c('c_targetS').value = d.targetS;
+        cs.minister = d.minister; cs.fort = d.fort; cs.coop = d.coop; $c('c_coopLevel').value = d.coopLevel;
+        $c('c_queuePos').value = d.queuePos; $c('c_queueOffset50').checked = d.queueOffset50; $c('c_subQueuePos').value = d.subQueuePos;
+      }
+      function savePersist() {
+        saveTab();
+        try { localStorage.setItem(C_KEY, JSON.stringify({ research: { baseSpeed: tabData.research.baseSpeed, freeH: tabData.research.freeH, freeM: tabData.research.freeM, freeS: tabData.research.freeS }, build: { baseSpeed: tabData.build.baseSpeed, freeH: tabData.build.freeH, freeM: tabData.build.freeM, freeS: tabData.build.freeS }, help: { helpMax: $c('c_helpMax').value, helpCount: $c('c_helpCount').value, helpMinM: $c('c_helpMinM').value, helpMinS: $c('c_helpMinS').value } })); } catch (e) {}
+      }
+      function loadPersist() {
+        try {
+          const raw = localStorage.getItem(C_KEY); if (!raw) return;
+          const data = JSON.parse(raw);
+          if (data.research) Object.assign(tabData.research, data.research);
+          if (data.build) Object.assign(tabData.build, data.build);
+          if (data.help) { $c('c_helpMax').value = data.help.helpMax || ''; $c('c_helpCount').value = data.help.helpCount || ''; $c('c_helpMinM').value = data.help.helpMinM || ''; $c('c_helpMinS').value = data.help.helpMinS || ''; $c('c_helpRange').max = valInt('c_helpMax') || 30; $c('c_helpRange').value = valInt('c_helpCount'); }
+          loadTab(cs.mode);
+        } catch (e) {}
+      }
+      function calculate() {
+        const isEn = (localStorage.getItem(LANG_KEY) || "ko") === "en";
+        const m = cs.mode, k = cs.kvk ? 'kvk' : 'normal';
+        const chiefCard = $c('c_cardChief');
+        if (cs.kvk) { chiefCard.classList.remove('disabled'); $c('c_valChief').textContent = `+${MINISTER_DATA.chief.kvk[m]}%`; }
+        else { chiefCard.classList.add('disabled'); $c('c_valChief').textContent = isEn ? 'Disabled' : '비활성화'; if (cs.minister === 'chief') cs.minister = 'none'; }
+        $c('c_valResearchMin').textContent = `+${MINISTER_DATA.research[k][m]}%`;
+        $c('c_valBuildMin').textContent = `+${MINISTER_DATA.build[k][m]}%`;
+        $c('c_valQueen').textContent = `+${MINISTER_DATA.queen[k][m]}%`;
+        $c('c_valCoop').textContent = `+${$c('c_coopLevel').value}%`;
+        $c('c_lblModeBadge').textContent = m === 'research' ? (isEn ? 'Research' : '연구 기준') : (isEn ? 'Construction' : '건설 기준');
+$c('c_lblBaseSpeed').textContent = m === 'research'
+  ? (isEn ? 'Research Speed (%)' : '연구 속도 (%)')
+  : (isEn ? 'Building Construction Speed (%)' : '건물 건설 속도 향상 (%)');
+        $c('c_hintBaseSpeed').textContent = m === 'research' ? (isEn ? 'Check: Research Lab → Survivor' : '확인 위치: 연구소 → 생존자') : (isEn ? 'Check: Sanctuary → Shield → Economy' : '확인 위치: 성당 → 보호막 → 경제형');
+        $c('c_hintFreeSpeed').textContent = m === 'research' ? (isEn ? 'Check: Research Lab → Survivor' : '확인 위치: 연구소 → 생존자') : (isEn ? 'Check: Builder\'s Hut → Survivor' : '확인 위치: 건설 작업장 → 생존자');
+        $c('c_lblFortName').textContent = m === 'research'
+  ? (isEn ? '🏰 Nightfall Fortress' : '🏰 흑야의 보루')
+  : (isEn ? '🏰 Sky Fortress' : '🏰 창궁 보루');
+        $c('c_lblFortSub').textContent = m === 'research'
+  ? (isEn ? 'Alliance Occupied: Research Speed +20%' : '길드 점령 시 연구 속도 +20%')
+  : (isEn ? 'Alliance Occupied: Building Construction Speed +20%' : '길드 점령 시 건설 속도 +20%');
+        $c('c_lblCoopName').textContent = m === 'research' ? (isEn ? '🤝 Help Research' : '🤝 연구 협조') : (isEn ? '🤝 Help Building' : '🤝 건설 협조');
+        document.querySelectorAll('#c_ministerGrid .buff-card').forEach(el => el.classList.toggle('selected', el.dataset.cmin === cs.minister));
+        $c('c_toggleFort').classList.toggle('selected', cs.fort);
+        $c('c_toggleCoop').classList.toggle('selected', cs.coop);
+
+        const baseSpeed = Math.max(0, parseFloat($c('c_baseSpeed').value) || 0);
+        const freeSec = valInt('c_freeH') * 3600 + valInt('c_freeM') * 60 + valInt('c_freeS');
+        const targetSec = valInt('c_targetD') * 86400 + valInt('c_targetH') * 3600 + valInt('c_targetM') * 60 + valInt('c_targetS');
+        const helpMax = Math.min(100, valInt('c_helpMax'));
+        const helpCount = Math.min(helpMax, valInt('c_helpCount'));
+        const helpSec = valInt('c_helpMinM') * 60 + valInt('c_helpMinS');
+        const coopVal = parseInt($c('c_coopLevel').value, 10) || 20;
+        const queuePos = valInt('c_queuePos'), offset50 = $c('c_queueOffset50').checked ? 50 : 0, subWaitSec = valInt('c_subQueuePos') * 60;
+
+        $c('c_helpRange').max = helpMax;
+        if (parseInt($c('c_helpRange').value, 10) > helpMax) $c('c_helpRange').value = helpMax;
+        const rawBaseSec = cs.timeMode === 'base' ? targetSec : (targetSec + freeSec) * (1 + baseSpeed / 100);
+        $c('c_hintTargetCalc').textContent = (isEn ? 'Restored Base Time: ' : '복원된 기존 시간(Base): ') + fmt(rawBaseSec);
+
+        const minBuff = MINISTER_DATA[cs.minister][k][m], fortBuff = cs.fort ? 20 : 0, coopBuff = cs.coop ? coopVal : 0;
+        const activeTotal = minBuff + fortBuff + coopBuff, otherActive = fortBuff + coopBuff;
+        $c('c_lblTotalActiveBuff').textContent = (isEn ? 'Active Buffs: +' : '선택된 추가 버프: +') + activeTotal + '%';
+        $c('c_lblSummaryFormula').textContent = isEn ? `Current ${baseSpeed}% → After ${(baseSpeed + activeTotal).toFixed(1)}%` : `현재 속도 ${baseSpeed}% → 적용 후 ${(baseSpeed + activeTotal).toFixed(1)}%`;
+
+        const beforeNoHelp = Math.max(0, rawBaseSec / (1 + baseSpeed / 100) - freeSec);
+        const afterNoHelp = Math.max(0, rawBaseSec / (1 + (baseSpeed + activeTotal) / 100) - freeSec);
+        const hBefore = applyHelp(beforeNoHelp, helpCount, helpSec);
+        const hAfter = applyHelp(afterNoHelp, helpCount, helpSec);
+        const hMax = applyHelp(afterNoHelp, helpMax, helpSec);
+        $c('c_helpMaxLabel').textContent = isEn ? `Max Help (${helpMax}x) Saved:` : `최대 도움(${helpMax}회) 시 단축:`;
+        $c('c_lblHelpMaxSaved').textContent = '-' + fmt(hMax.savedSec);
+        $c('c_resBefore').textContent = fmt(beforeNoHelp);
+        $c('c_resBeforeHelp').textContent = (isEn ? 'After Help: ' : '도움 후: ') + fmt(hBefore.finalSec);
+        $c('c_resAfter').textContent = fmt(afterNoHelp);
+        $c('c_resAfterHelpSaved').textContent = (isEn ? 'Help Saved: -' : '길드 도움 단축: -') + fmt(hAfter.savedSec);
+        const totalSaved = Math.max(0, hBefore.finalSec - hAfter.finalSec), savedPct = hBefore.finalSec > 0 ? (totalSaved / hBefore.finalSec) * 100 : 0;
+        $c('c_resSaved').textContent = '-' + fmt(totalSaved);
+        $c('c_resSavedPct').textContent = isEn ? `~${savedPct.toFixed(1)}% faster` : `약 ${savedPct.toFixed(1)}% 단축 (손익분기 참고)`;
+        const isHelpUsed = hAfter.firstHit <= helpSec && afterNoHelp > 0 && helpCount > 0;
+        $c('c_lblHelpOneShot').textContent = (isEn ? 'Per Help -' : '1회당 -') + fmt(hAfter.firstHit);
+        $c('c_resHelpDetail').textContent = isEn ? `Per Help: -${fmt(hAfter.firstHit)} (${isHelpUsed ? 'Help Time used' : '0.5% compounding'})` : `길드 도움 1회당: -${fmt(hAfter.firstHit)} (${isHelpUsed ? '도움시간 적용' : '0.5% 복리 기준'})`;
+        const ratio = (1 + baseSpeed / 100) / (1 + (baseSpeed + activeTotal) / 100), dailySaved = 86400 * (1 - ratio);
+        $c('c_resDailySaved').textContent = isEn ? `~${fmt(dailySaved)} saved (-${((1 - ratio) * 100).toFixed(1)}%)` : `하루(24시간)당 약 ${fmt(dailySaved)} 단축 (-${((1 - ratio) * 100).toFixed(1)}%)`;
+
+        const waitSec = (offset50 + queuePos) * 5 * 60;
+        const etaStr = new Date(Date.now() + waitSec * 1000).toTimeString().slice(0, 5);
+        $c('c_lblQueueWait').textContent = isEn ? `Est. Wait: ${fmt(waitSec)} (ETA: ${etaStr})` : `예상 대기: ${fmt(waitSec)} (예상 임명: ${etaStr})`;
+
+       const mainKey = m === 'research' ? 'research' : 'build', subKey = m === 'research' ? 'build' : 'research';
+        const mainLabel = m === 'research' ? (isEn ? 'Minister of Development' : '연구개발 대신') : (isEn ? 'Minister of Construction' : '건설 대신');
+        const subLabel = m === 'research' ? (isEn ? 'Minister of Construction (Sub)' : '건설 대신(대안)') : (isEn ? 'Minister of Development (Sub)' : '연구개발 대신(대안)');
+        const nowTotal = applyHelp(Math.max(0, rawBaseSec / (1 + (baseSpeed + otherActive) / 100) - freeSec), helpCount, helpSec).finalSec;
+        const mainRun = applyHelp(Math.max(0, rawBaseSec / (1 + (baseSpeed + otherActive + MINISTER_DATA[mainKey][k][m]) / 100) - freeSec), helpCount, helpSec).finalSec;
+        const subRun = applyHelp(Math.max(0, rawBaseSec / (1 + (baseSpeed + otherActive + MINISTER_DATA[subKey][k][m]) / 100) - freeSec), helpCount, helpSec).finalSec;
+        const breakEvenSec = Math.max(0, nowTotal - mainRun);
+        $c('c_lblBreakevenTitle').textContent = isEn ? `${mainLabel} Break-even:` : `${mainLabel} 대기 손익분기점:`;
+        $c('c_lblBreakevenText').textContent = isEn ? `Worth waiting up to ${fmt(breakEvenSec)}!` : `최대 ${fmt(breakEvenSec)}까지 기다리는 게 이득!`;
+        const statusEl = $c('c_lblQueueStatus');
+        if (waitSec === 0) { statusEl.textContent = isEn ? 'Enter queue # to check' : '순번을 입력하면 판정해드려요'; statusEl.className = 'inline-badge badge-amber'; }
+        else if (waitSec <= breakEvenSec) { statusEl.textContent = isEn ? `Wait wins! (${fmt(breakEvenSec - waitSec)} spare)` : `대기 이득! (${fmt(breakEvenSec - waitSec)} 여유)`; statusEl.className = 'inline-badge badge-green'; }
+        else { statusEl.textContent = isEn ? `Start now! (${fmt(waitSec - breakEvenSec)} over)` : `대기 손해! (${fmt(waitSec - breakEvenSec)} 초과)`; statusEl.className = 'inline-badge badge-red'; }
+
+        const options = [
+          { name: isEn ? 'Start Now (No Official)' : '지금 바로 시작 (관직 없음)', wait: 0, total: nowTotal, isBase: true },
+          { name: `${mainLabel} (+${MINISTER_DATA[mainKey][k][m]}%)`, wait: waitSec, total: waitSec + mainRun, isBase: false },
+          { name: `${subLabel} (+${MINISTER_DATA[subKey][k][m]}%)`, wait: subWaitSec, total: subWaitSec + subRun, isBase: false }
+        ];
+        const bestTotal = Math.min(...options.map(o => o.total));
+        $c('c_compareBody').innerHTML = options.map(o => {
+          const isBest = o.total === bestTotal, diff = o.total - nowTotal;
+          let verdict = isBest ? `<span class="inline-badge badge-green">${isEn ? 'Fastest!' : '가장 빠름!'}</span>`
+            : o.isBase ? `<span class="inline-badge badge-neutral">${isEn ? 'Base' : '기준'}</span>`
+            : diff > 0 ? `<span style="color:var(--c-red);">+${fmt(diff)} ${isEn ? 'slower' : '느림'}</span>`
+            : `<span style="color:var(--c-green);">${fmt(-diff)} ${isEn ? 'faster' : '빠름'}</span>`;
+          return `<tr class="${isBest ? 'best-row' : ''}"><td>${o.name}</td><td>${o.wait === 0 ? (isEn ? 'None' : '없음') : fmt(o.wait)}</td><td>${fmt(o.total)}</td><td>${verdict}</td></tr>`;
+        }).join('');
+        savePersist();
+      }
+      window.calcRender = calculate;
+
+      document.querySelectorAll('#calc-tab .step-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const target = $c(btn.dataset.ctarget), step = parseInt(btn.dataset.step, 10), min = parseInt(btn.dataset.min, 10), max = parseInt(btn.dataset.max, 10);
+          let cur = target.value === '' ? 0 : parseInt(target.value, 10) || 0, next = cur + step;
+          if (btn.dataset.loop === '1') { if (next > max) next = min; else if (next < min) next = max; }
+          else { next = Math.min(max, Math.max(min, next)); }
+          target.value = next === 0 ? '' : String(next); calculate();
+        });
+      });
+      document.querySelectorAll('#calc-tab input[type="number"], #calc-tab input[type="text"]').forEach(el => {
+        el.addEventListener('input', () => {
+          if (el.id === 'c_baseSpeed') {
+            let raw = el.value.replace(/[^0-9.]/g, ''); const di = raw.indexOf('.');
+            if (di !== -1) raw = raw.slice(0, di + 1) + raw.slice(di + 1).replace(/\./g, '');
+            if (raw !== el.value) el.value = raw;
+          } else if (el.id === 'c_helpCount') {
+            const mv = valInt('c_helpMax'); if (valInt('c_helpCount') > mv) el.value = mv === 0 ? '' : String(mv);
+            $c('c_helpRange').value = valInt('c_helpCount');
+          }
+          calculate();
+        });
+      });
+      $c('c_helpRange').addEventListener('input', (e) => { const v = parseInt(e.target.value, 10) || 0; $c('c_helpCount').value = v === 0 ? '' : String(v); calculate(); });
+      $c('c_modeResearch').addEventListener('click', () => { if (cs.mode === 'research') return; saveTab(); cs.mode = 'research'; loadTab('research'); $c('c_modeResearch').classList.add('active'); $c('c_modeBuild').classList.remove('active'); calculate(); });
+      $c('c_modeBuild').addEventListener('click', () => { if (cs.mode === 'build') return; saveTab(); cs.mode = 'build'; loadTab('build'); $c('c_modeBuild').classList.add('active'); $c('c_modeResearch').classList.remove('active'); calculate(); });
+      $c('c_kvkNormal').addEventListener('click', () => { cs.kvk = false; $c('c_kvkNormal').classList.add('active'); $c('c_kvkWin').classList.remove('active'); calculate(); });
+      $c('c_kvkWin').addEventListener('click', () => { cs.kvk = true; $c('c_kvkWin').classList.add('active'); $c('c_kvkNormal').classList.remove('active'); calculate(); });
+      $c('c_timeModeCurrent').addEventListener('click', () => { cs.timeMode = 'current'; $c('c_timeModeCurrent').classList.add('active'); $c('c_timeModeBase').classList.remove('active'); calculate(); });
+      $c('c_timeModeBase').addEventListener('click', () => { cs.timeMode = 'base'; $c('c_timeModeBase').classList.add('active'); $c('c_timeModeCurrent').classList.remove('active'); calculate(); });
+      document.querySelectorAll('#calc-tab .chip-btn[data-cdays]').forEach(btn => { btn.addEventListener('click', () => { document.querySelectorAll('#calc-tab .chip-btn[data-cdays]').forEach(b => b.classList.remove('active')); btn.classList.add('active'); $c('c_targetD').value = btn.dataset.cdays; $c('c_targetH').value = ''; $c('c_targetM').value = ''; $c('c_targetS').value = ''; calculate(); }); });
+      document.querySelectorAll('#c_ministerGrid .buff-card').forEach(el => { el.addEventListener('click', () => { if (el.classList.contains('disabled')) return; cs.minister = el.dataset.cmin; calculate(); }); });
+      $c('c_toggleFort').addEventListener('click', () => { cs.fort = !cs.fort; calculate(); });
+      $c('c_toggleCoop').addEventListener('click', () => { cs.coop = !cs.coop; calculate(); });
+      $c('c_coopLevel').addEventListener('change', calculate);
+      $c('c_queueOffset50').addEventListener('change', calculate);
+      loadPersist();
+      calculate();
+    })();
+
+    // ===== KR / EN 통합 다국어 전환 기능 =====
     (function initLangToggle() {
       const btnKo = document.getElementById("langBtnKo");
       const btnEn = document.getElementById("langBtnEn");
       if (!btnKo || !btnEn) return;
-
       const dict = {
-        "⏱ 타이머": "⏱ Timer",
-        "👍 비퀘 로테이션": "👍 Covert Ops Rotation",
-        "📖 가이드": "📖 Guide",
-"🗗 미니 모드": "🗗 Mini Mode",
-        "원래대로": "Expand",
-        "현재 시간": "Current Time",
-        "🎯 목표 시각 설정": "🎯 Target Time",
-        "🚨 임박 알림 (빨간줄) 기준": "🚨 Urgent Alert Threshold",
-        "시": "h", "분": "m", "초 전": "s left",
+        "⏱ 타이머": "⏱ Timer", "👍 비퀘 로테이션": "👍 Covert Ops Rotation", "🧮 속도 계산기": "🧮 Speed Calc", "📖 가이드": "📖 Guide",
+        "🗗 미니 모드": "🗗 Mini Mode", "원래대로": "Expand", "현재 시간": "Current Time", "🎯 목표 시각 설정": "🎯 Target Time",
+        "🚨 임박 알림 (빨간줄) 기준": "🚨 Urgent Alert Threshold", "시": "h", "분": "m", "초 전": "s left",
         "설정한 시간 이하로 남으면 빨갛게 표시됩니다.": "Rows turn red when remaining time is below this threshold.",
-        "+ 항목 행 추가": "+ Add Row",
-        "전체 초기화": "Reset All",
-        "⏳ 남은 시간순 정렬": "⏳ Sort by Time",
-        "🧹 완료 항목 정리": "🧹 Clear Done",
-        "🔔 알림음 ON": "🔔 Sound ON",
-        "🔕 알림음 OFF": "🔕 Sound OFF",
-        "소리 테스트": "Test Sound",
-        "항목 / 메모": "Item / Memo",
-        "추가 시": "Add H", "추가 분": "Add M", "추가 초": "Add S",
-        "완료 예정 시각": "Target ETA", "남은 시간": "Remaining", "관리": "Action",
-        "메모 입력": "Enter memo",
-        "시간대": "Zone",
-        "완료 / 시간 경과": "Done / Expired",
-        "Tip : 탭을 전환해도 타이머는 백그라운드에서 멈추지 않고 계속 갱신됩니다.": "Tip: Timers keep running in the background even when you switch tabs."
+        "+ 항목 행 추가": "+ Add Row", "전체 초기화": "Reset All", "⏳ 남은 시간순 정렬": "⏳ Sort by Time", "🧹 완료 항목 정리": "🧹 Clear Done",
+        "🔔 알림음 ON": "🔔 Sound ON", "🔕 알림음 OFF": "🔕 Sound OFF", "소리 테스트": "Test Sound", "항목 / 메모": "Item / Memo",
+        "추가 시": "Add H", "추가 분": "Add M", "추가 초": "Add S", "완료 예정 시각": "Target ETA", "남은 시간": "Remaining", "관리": "Action",
+        "메모 입력": "Enter memo", "시간대": "Zone", "완료 / 시간 경과": "Done / Expired",
+        "Tip : 탭을 전환해도 타이머는 백그라운드에서 멈추지 않고 계속 갱신됩니다.": "Tip: Timers keep running in the background even when you switch tabs.",
+        // 계산기 정적 라벨
+        "🔬 연구": "🔬 Research", "🔨 건설": "🔨 Construction", "평시 / 패배": "Normal / Defeat", "🏆 KvK 승리": "🏆 KvK Victory",
+        "내 기본 스탯": "My Base Stats", "내 현재 속도 증가량 (%)": "Current Speed Bonus (%)", "무료 가속 시간": "Free Speedup Time",
+        "대상 시간 입력": "Target Time", "현재 표시": "Current Time", "기존 시간": "Original Time",
+        "1일": "1d", "7일": "7d", "15일": "15d", "30일": "30d", "일": "d", "초": "s", "회": "x",
+        "🤝 길드 도움": "🤝 Alliance Help", "길드 도움 횟수": "Alliance Help Count", "예상 도움 횟수": "Expected Helps", "길드 도움 시간": "Alliance Help Duration",
+        "확인 위치: 길드 연락소 → 생존자": "Check: Alliance Hall → Survivor",
+        "능동 버프 선택 (전부 합연산)": "Active Buffs (Additive)", "1. 관직 (대신 · 중복 불가 / 택 1)": "1. Official Buffs (Choose 1)",
+        "선택 안 함": "None", "대기 없이 즉시 시작": "Start immediately", "정무 통솔자": "Chief of Affairs", "5분": "5m", "KvK 승리 전용": "KvK Victory Only",
+        "연구개발 대신": "Minister of Development", "연구 메인 / 건설 서브": "Main: Research / Sub: Build", "건설 대신": "Minister of Construction", "건설 메인 / 연구 서브": "Main: Build / Sub: Research",
+        "👑 왕비": "👑 Queen", "상시": "Always", "다른 대신과 중복 불가": "No stack w/ Officials",
+        "2. 도시 버프 / 협조 스킬 (중복 가능)": "2. City Buffs / Help Skills (Stackable)", "도시": "City", "1시간": "1h",
+        "📊 계산 결과 요약": "📊 Calculation Summary", "버프 전 현재 시간 (도움 전)": "Before Buffs (No Help)", "선택 버프 + 도움 적용 최종 시간": "Final Time (Buffs + Help)",
+        "추가 버프로 총 아낀 시간": "Total Time Saved", "손익분기 최대 대기 허용": "Max Wait Break-even", "1일(24시간) 기준 순수 단축 효율:": "Efficiency per 24h:",
+        "내 신청 순번 (1~50):": "Queue Position (1-50):", "51~100번대(앞에 50명 추가)": "51-100 (+50 ahead)", "대안 대기(분):": "Sub Wait (m):",
+        "선택지": "Option", "대기 시간": "Wait Time", "완료까지 총 소요 (대기 + 진행)": "Total Time (Wait + Run)", "판정": "Verdict","0.5% vs 도움시간": "0.5% vs Help Time",
+        "⏱️ 신청 목록 대기 예측 & \"기다릴까? 지금 누를까?\" 3자 비교": "⏱️ Queue Wait Forecast & 3-Way Comparison",
+        "※ 신청 목록 취소 시 30분 재신청 불가 페널티가 있으니, 예상 대기 시간이 손익분기보다 길다면 지금 바로 시작하거나 대안 관직(서브 버프)을 노려보세요.": "※ Canceling a queue slot incurs a 30-min cooldown. If wait exceeds break-even, start now or apply for a sub-buff Official.",
       };
       const rev = {}; Object.keys(dict).forEach((k) => { if (!rev[dict[k]]) rev[dict[k]] = k; });
-
       let busy = false;
       function applyLang() {
         if (busy) return; busy = true;
@@ -1604,292 +1817,71 @@ body.mini-mode #miniHeaderBar {
           const map = isEn ? dict : rev;
           btnKo.classList.toggle("is-active", !isEn);
           btnEn.classList.toggle("is-active", isEn);
-
           const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null);
           let n;
           while ((n = walker.nextNode())) {
             if (n.parentElement && (n.parentElement.closest("#rotation") || n.parentElement.closest("#kdPopover") || n.parentElement.closest("#guide-tab"))) continue;
             const raw = n.nodeValue; if (!raw) continue;
             const tr = raw.trim(); if (!tr) continue;
-            if (map[tr]) { const nv = raw.replace(tr, map[tr]); if (nv !== raw) n.nodeValue = nv; continue; }
-            let u = raw;
-            if (isEn) {
-              if (u.includes("까지 남은 시간")) u = u.replace(/다음\s*(\d{2}:\d{2})까지\s*남은\s*시간:?/g, "Time until next $1");
-              else if (u.includes("기준 시각 (")) u = u.replace("기준 시각 (", "Base Time (");
-            } else {
-              if (u.includes("Time until next ")) u = u.replace(/Time until next\s*(\d{2}:\d{2}):?/g, "다음 $1까지 남은 시간");
-              else if (u.includes("Base Time (")) u = u.replace("Base Time (", "기준 시각 (");
-            }
-            if (u !== raw) n.nodeValue = u;
+            if (map[tr]) { const nv = raw.replace(tr, map[tr]); if (nv !== raw) n.nodeValue = nv; }
           }
-          document.querySelectorAll("#timer-tab input[placeholder]").forEach((el) => {
-            const ph = el.getAttribute("placeholder");
-            if (ph && map[ph] && map[ph] !== ph) el.setAttribute("placeholder", map[ph]);
-          });
-
-          // 가이드 탭 KR/EN 전환
-          const gKo = document.getElementById("guideKo");
-          const gEn = document.getElementById("guideEn");
-          if (gKo && gEn) {
-            gKo.style.display = isEn ? "none" : "grid";
-            gEn.style.display = isEn ? "grid" : "none";
-          }
-
-          updateTzLabels();
-          updateSoundButton();
-          updateLiveTimes();
+          document.querySelectorAll("#timer-tab input[placeholder]").forEach((el) => { const ph = el.getAttribute("placeholder"); if (ph && map[ph]) el.setAttribute("placeholder", map[ph]); });
+          const gKo = document.getElementById("guideKo"), gEn = document.getElementById("guideEn");
+          if (gKo && gEn) { gKo.style.display = isEn ? "none" : "grid"; gEn.style.display = isEn ? "grid" : "none"; }
+          updateTzLabels(); updateSoundButton(); updateLiveTimes();
+          if (window.calcRender) window.calcRender();
         } finally { busy = false; }
       }
-
       btnKo.addEventListener("click", () => { localStorage.setItem(LANG_KEY, "ko"); applyLang(); if (window.kdRenderAll) window.kdRenderAll(); });
       btnEn.addEventListener("click", () => { localStorage.setItem(LANG_KEY, "en"); applyLang(); if (window.kdRenderAll) window.kdRenderAll(); });
-
       applyLang();
     })();
 
-// ===== 항상 위 미니 창 (Document PiP / 팝업) - 현재 시간 + 빠른 타이머 추가 =====
+    // ===== 항상 위 미니 창 =====
     (function initMiniMode() {
-      const enterBtn = document.getElementById("miniModeBtn");
-      const exitBtn = document.getElementById("exitMiniBtn");
+      const enterBtn = document.getElementById("miniModeBtn"), exitBtn = document.getElementById("exitMiniBtn");
       if (!enterBtn) return;
-
-      let pipWin = null;
-      let pipTimer = null;
-
+      let pipWin = null, pipTimer = null;
       function getMiniRowsHtml() {
-        const isEn = (localStorage.getItem(LANG_KEY) || "ko") === "en";
-        const now = Date.now();
-        const warnMs = ((Number(state.warnMin) || 0) * 60 + (Number(state.warnSec) || 0)) * 1000;
-
-        const active = state.rows
-          .map((r, idx) => ({ r, idx }))
-          .filter(({ r }) => {
-            const ms = ((Number(r.addH) || 0) * 3600 + (Number(r.addM) || 0) * 60 + (Number(r.addS) || 0)) * 1000;
-            return r.baseTimestamp && ms > 0;
-          });
-
-        if (active.length === 0) {
-          return `<div class="empty">${isEn ? "No active timers" : "진행 중인 타이머가 없습니다."}</div>`;
-        }
-
+        const isEn = (localStorage.getItem(LANG_KEY) || "ko") === "en", now = Date.now(), warnMs = ((Number(state.warnMin) || 0) * 60 + (Number(state.warnSec) || 0)) * 1000;
+        const active = state.rows.map((r, idx) => ({ r, idx })).filter(({ r }) => { const ms = ((Number(r.addH) || 0) * 3600 + (Number(r.addM) || 0) * 60 + (Number(r.addS) || 0)) * 1000; return r.baseTimestamp && ms > 0; });
+        if (active.length === 0) return `<div class="empty">${isEn ? "No active timers" : "진행 중인 타이머가 없습니다."}</div>`;
         return active.map(({ r, idx }) => {
-          const ms = ((Number(r.addH) || 0) * 3600 + (Number(r.addM) || 0) * 60 + (Number(r.addS) || 0)) * 1000;
-          const rem = (r.baseTimestamp + ms) - now;
+          const ms = ((Number(r.addH) || 0) * 3600 + (Number(r.addM) || 0) * 60 + (Number(r.addS) || 0)) * 1000, rem = (r.baseTimestamp + ms) - now;
           const cls = rem <= 0 ? "is-done" : (warnMs > 0 && rem <= warnMs ? "is-warn" : "is-run");
           const memo = escapeHtml(r.memo || (isEn ? "Timer" : "타이머"));
-          return `
-            <div class="row ${cls}">
-              <span class="memo" title="${memo}">${memo}</span>
-              <span class="time">${formatDuration(rem)}</span>
-              <span class="acts">
-                <button type="button" class="mini-act" data-act="reset" data-idx="${idx}" title="${isEn ? "Reset" : "초기화"}">↻</button>
-                <button type="button" class="mini-act del" data-act="delete" data-idx="${idx}" title="${isEn ? "Delete" : "삭제"}">×</button>
-              </span>
-            </div>`;
+          return `<div class="row ${cls}"><span class="memo" title="${memo}">${memo}</span><span class="time">${formatDuration(rem)}</span><span class="acts"><button type="button" class="mini-act" data-act="reset" data-idx="${idx}">↻</button><button type="button" class="mini-act del" data-act="delete" data-idx="${idx}">×</button></span></div>`;
         }).join("");
       }
-
       function renderPipContent(win) {
         if (!win || win.closed) return;
-        const clockEl = win.document.getElementById("pipClock");
-        const listEl = win.document.getElementById("pipList");
-        const soundBtn = win.document.getElementById("pipSoundBtn");
-
-        if (clockEl) {
-          const nowTz = getNowKST();
-          const { label } = getSelectedTz();
-          clockEl.textContent = `${formatDateTime(nowTz)} (${label})`;
-        }
+        const clockEl = win.document.getElementById("pipClock"), listEl = win.document.getElementById("pipList"), soundBtn = win.document.getElementById("pipSoundBtn");
+        if (clockEl) { const { label } = getSelectedTz(); clockEl.textContent = `${formatDateTime(getNowKST())} (${label})`; }
         if (listEl) listEl.innerHTML = getMiniRowsHtml();
-        if (soundBtn) {
-          soundBtn.textContent = state.soundEnabled ? "🔔" : "🔕";
-          soundBtn.style.opacity = state.soundEnabled ? "1" : "0.5";
-        }
+        if (soundBtn) soundBtn.textContent = state.soundEnabled ? "🔔" : "🔕";
       }
-
       function setupMiniWindow(win) {
-        pipWin = win;
-        const isDark = document.body.classList.contains("dark-mode");
-        const isEn = (localStorage.getItem(LANG_KEY) || "ko") === "en";
-
+        pipWin = win; const isDark = document.body.classList.contains("dark-mode"), isEn = (localStorage.getItem(LANG_KEY) || "ko") === "en";
         win.document.title = "YUKI TIMER : Mini Mode";
-        win.document.head.innerHTML = `<title>YUKI TIMER : Mini Mode</title>
-          <style>
-            * { box-sizing: border-box; margin: 0; padding: 0; font-family: "Pretendard", -apple-system, sans-serif; }
-            body { background: ${isDark ? "#0f172a" : "#ffffff"}; color: ${isDark ? "#e2e8f0" : "#1e293b"}; user-select: none; }
-            .head { background: #1e3a5f; color: #fff; padding: 5px 8px; font-size: 11px; font-weight: 800; display: flex; justify-content: space-between; align-items: center; }
-            .head-btns { display: flex; gap: 3px; }
-            .hbtn { background: rgba(255,255,255,0.14); border: 1px solid rgba(255,255,255,0.28); color: #fff; border-radius: 4px; padding: 2px 5px; font-size: 11px; cursor: pointer; line-height: 1.2; }
-            .hbtn:hover { background: rgba(255,255,255,0.28); }
-            .clock-bar { background: ${isDark ? "#0f172a" : "#eff6ff"}; color: ${isDark ? "#60a5fa" : "#1d4ed8"}; padding: 3px 8px; font-size: 11px; font-weight: 700; text-align: center; border-bottom: 1px solid ${isDark ? "#334155" : "#cbd5e1"}; font-variant-numeric: tabular-nums; }
-            .add-bar { display: flex; align-items: center; gap: 3px; padding: 5px 6px; background: ${isDark ? "#1e293b" : "#f1f5f9"}; border-bottom: 1px solid ${isDark ? "#334155" : "#cbd5e1"}; }
-            .add-bar input { padding: 3px 4px; font-size: 11px; border: 1px solid ${isDark ? "#475569" : "#94a3b8"}; border-radius: 4px; background: ${isDark ? "#0f172a" : "#ffffff"}; color: ${isDark ? "#f1f5f9" : "#1e293b"}; }
-            .add-bar input[type="text"] { flex: 1; min-width: 0; }
-            .add-bar input[type="number"] { width: 32px; text-align: center; }
-            .add-bar input[type="number"]::-webkit-outer-spin-button,
-            .add-bar input[type="number"]::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
-            .add-bar button { padding: 3px 7px; border: none; border-radius: 4px; background: #2563eb; color: #fff; font-size: 11px; font-weight: 800; cursor: pointer; line-height: 1.2; }
-            .add-bar button:hover { background: #1d4ed8; }
-            .row { display: flex; align-items: center; gap: 5px; padding: 5px 8px; border-bottom: 1px solid ${isDark ? "#334155" : "#e2e8f0"}; font-size: 11.5px; }
-            .row.is-run { background: ${isDark ? "#1e3a8a" : "#eff6ff"}; }
-            .row.is-warn { background: ${isDark ? "rgba(220,38,38,0.32)" : "#ffe4e6"}; }
-            .row.is-done { background: ${isDark ? "#334155" : "#e2e8f0"}; opacity: 0.78; }
-            .memo { flex: 1; font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-            .time { font-weight: 800; font-variant-numeric: tabular-nums; white-space: nowrap; color: ${isDark ? "#93c5fd" : "#1d4ed8"}; }
-            .row.is-warn .time { color: ${isDark ? "#fca5a5" : "#e11d48"}; }
-            .row.is-done .time { color: ${isDark ? "#94a3b8" : "#64748b"}; }
-            .acts { display: flex; gap: 2px; }
-            .mini-act { width: 18px; height: 18px; border: 1px solid ${isDark ? "#475569" : "#cbd5e1"}; background: ${isDark ? "#0f172a" : "#ffffff"}; color: ${isDark ? "#e2e8f0" : "#334155"}; border-radius: 3px; font-size: 11px; line-height: 1; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; padding: 0; }
-            .mini-act.del { color: #e11d48; border-color: ${isDark ? "#7f1d1d" : "#fca5a5"}; }
-            .mini-act:hover { opacity: 0.8; }
-            .empty { padding: 14px; text-align: center; color: #64748b; font-size: 11.5px; }
-            .add-bar input:focus::placeholder { color: transparent !important; }
-           
-          </style>`;
-
-        win.document.body.innerHTML = `
-          <div class="head">
-            <span>⏱ YUKI TIMER</span>
-            <div class="head-btns">
-              <button type="button" class="hbtn" id="pipSortBtn" title="${isEn ? "Sort by Time" : "남은 시간순 정렬"}">⏳</button>
-              <button type="button" class="hbtn" id="pipClearBtn" title="${isEn ? "Clear Done" : "완료 항목 정리"}">🧹</button>
-              <button type="button" class="hbtn" id="pipSoundBtn" title="${isEn ? "Sound ON/OFF" : "알림음 ON/OFF"}">${state.soundEnabled ? "🔔" : "🔕"}</button>
-            </div>
-          </div>
-          <div class="clock-bar" id="pipClock"></div>
-          <form class="add-bar" id="pipAddForm">
-            <input type="text" id="pipMemo" maxlength="16" placeholder="${isEn ? "Memo" : "메모"}" />
-            <input type="number" id="pipH" min="0" max="59" placeholder="${isEn ? "H" : "시"}" />
-            <input type="number" id="pipM" min="0" max="59" placeholder="${isEn ? "M" : "분"}" />
-            <input type="number" id="pipS" min="0" max="59" placeholder="${isEn ? "S" : "초"}" />
-            <button type="submit" title="${isEn ? "Add timer" : "타이머 추가"}">+</button>
-          </form>
-          <div id="pipList"></div>`;
-
-// ★ 입력하는 즉시 최대값 제한 (시: 59, 분/초: 59)
-        [
-          { id: "pipH", max: 59 },
-          { id: "pipM", max: 59 },
-          { id: "pipS", max: 59 }
-        ].forEach(({ id, max }) => {
-          const el = win.document.getElementById(id);
-          if (!el) return;
-          el.addEventListener("input", () => {
-            if (el.value === "") return;
-            const num = parseInt(el.value, 10);
-            if (isNaN(num) || num < 0) el.value = "0";
-            else if (num > max) el.value = String(max);
-          });
-        });
-
-        // 빠른 타이머 추가 이벤트
-        win.document.getElementById("pipAddForm").addEventListener("submit", (e) => {
-          e.preventDefault();
-          const memoEl = win.document.getElementById("pipMemo");
-          const hEl = win.document.getElementById("pipH");
-          const mEl = win.document.getElementById("pipM");
-          const sEl = win.document.getElementById("pipS");
-
-          const h = clampNumber(hEl.value || 0, 0, 59);
-          const m = clampNumber(mEl.value || 0, 0, 59);
-          const s = clampNumber(sEl.value || 0, 0, 59);
-          if (h === 0 && m === 0 && s === 0) return;
-
-          const newRow = {
-            memo: memoEl.value.trim(),
-            baseTimestamp: Date.now(),
-            addH: h > 0 ? String(h) : "",
-            addM: m > 0 ? String(m) : "",
-            addS: s > 0 ? String(s) : ""
-          };
-
-          const emptyIdx = state.rows.findIndex((r) => {
-            const ms = ((Number(r.addH) || 0) * 3600 + (Number(r.addM) || 0) * 60 + (Number(r.addS) || 0)) * 1000;
-            return !r.baseTimestamp || ms <= 0;
-          });
-          if (emptyIdx !== -1) state.rows[emptyIdx] = newRow;
-          else state.rows.push(newRow);
-
-          memoEl.value = "";
-          hEl.value = "";
-          mEl.value = "";
-          sEl.value = "";
-          saveState();
-          renderTable();
-          renderPipContent(win);
-        });
-
-        // 헤더 버튼 이벤트
-        win.document.getElementById("pipSortBtn").addEventListener("click", () => {
-          document.getElementById("sortRemainBtn")?.click();
-          renderPipContent(win);
-        });
-        win.document.getElementById("pipClearBtn").addEventListener("click", () => {
-          document.getElementById("clearDoneBtn")?.click();
-          renderPipContent(win);
-        });
-        win.document.getElementById("pipSoundBtn").addEventListener("click", () => {
-          document.getElementById("soundToggleBtn")?.click();
-          renderPipContent(win);
-        });
-
-        // 각 행의 초기화(↻) / 삭제(×) 이벤트
-        win.document.getElementById("pipList").addEventListener("click", (e) => {
-          const btn = e.target.closest("button[data-act]");
-          if (!btn) return;
-          const idx = parseInt(btn.dataset.idx, 10);
-          const act = btn.dataset.act;
-          if (isNaN(idx) || !state.rows[idx]) return;
-          if (act === "reset") {
-            resetRowAlertFlags(state.rows[idx]);
-            state.rows[idx] = createEmptyRow();
-          } else if (act === "delete") {
-            resetRowAlertFlags(state.rows[idx]);
-            state.rows.splice(idx, 1);
-          }
-          saveState();
-          renderTable();
-          renderPipContent(win);
-        });
-
+        win.document.head.innerHTML = `<style>*{box-sizing:border-box;margin:0;padding:0;font-family:"Pretendard",sans-serif}body{background:${isDark?"#0f172a":"#fff"};color:${isDark?"#e2e8f0":"#1e293b"}}.head{background:#1e3a5f;color:#fff;padding:5px 8px;font-size:11px;font-weight:800;display:flex;justify-content:space-between;align-items:center}.hbtn{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.28);color:#fff;border-radius:4px;padding:2px 5px;font-size:11px;cursor:pointer}.clock-bar{background:${isDark?"#0f172a":"#eff6ff"};color:${isDark?"#60a5fa":"#1d4ed8"};padding:3px 8px;font-size:11px;font-weight:700;text-align:center;border-bottom:1px solid ${isDark?"#334155":"#cbd5e1"}}.row{display:flex;align-items:center;gap:5px;padding:5px 8px;border-bottom:1px solid ${isDark?"#334155":"#e2e8f0"};font-size:11.5px}.memo{flex:1;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.time{font-weight:800;color:${isDark?"#93c5fd":"#1d4ed8"}}.mini-act{width:18px;height:18px;border:1px solid ${isDark?"#475569":"#cbd5e1"};background:${isDark?"#0f172a":"#fff"};color:${isDark?"#e2e8f0":"#334155"};border-radius:3px;cursor:pointer}.mini-act.del{color:#e11d48}.empty{padding:14px;text-align:center;color:#64748b;font-size:11.5px}</style>`;
+        win.document.body.innerHTML = `<div class="head"><span>⏱ YUKI TIMER</span><div><button type="button" class="hbtn" id="pipSortBtn">⏳</button> <button type="button" class="hbtn" id="pipClearBtn">🧹</button> <button type="button" class="hbtn" id="pipSoundBtn">${state.soundEnabled?"🔔":"🔕"}</button></div></div><div class="clock-bar" id="pipClock"></div><div id="pipList"></div>`;
+        win.document.getElementById("pipSortBtn").addEventListener("click", () => { document.getElementById("sortRemainBtn")?.click(); renderPipContent(win); });
+        win.document.getElementById("pipClearBtn").addEventListener("click", () => { document.getElementById("clearDoneBtn")?.click(); renderPipContent(win); });
+        win.document.getElementById("pipSoundBtn").addEventListener("click", () => { document.getElementById("soundToggleBtn")?.click(); renderPipContent(win); });
+        win.document.getElementById("pipList").addEventListener("click", (e) => { const btn = e.target.closest("button[data-act]"); if (!btn) return; const idx = parseInt(btn.dataset.idx, 10); if (isNaN(idx) || !state.rows[idx]) return; if (btn.dataset.act === "reset") { resetRowAlertFlags(state.rows[idx]); state.rows[idx] = createEmptyRow(); } else { resetRowAlertFlags(state.rows[idx]); state.rows.splice(idx, 1); } saveState(); renderTable(); renderPipContent(win); });
         renderPipContent(win);
         if (pipTimer) clearInterval(pipTimer);
-        pipTimer = setInterval(() => {
-          if (!pipWin || pipWin.closed) { clearInterval(pipTimer); pipWin = null; return; }
-          renderPipContent(pipWin);
-        }, 1000);
-
-        win.addEventListener("pagehide", () => {
-          clearInterval(pipTimer);
-          pipWin = null;
-        });
+        pipTimer = setInterval(() => { if (!pipWin || pipWin.closed) { clearInterval(pipTimer); pipWin = null; return; } renderPipContent(pipWin); }, 1000);
+        win.addEventListener("pagehide", () => { clearInterval(pipTimer); pipWin = null; });
       }
-
       enterBtn.addEventListener("click", async () => {
         if (pipWin && !pipWin.closed) { pipWin.close(); pipWin = null; return; }
-
-        if ("documentPictureInPicture" in window) {
-          try {
-            const win = await window.documentPictureInPicture.requestWindow({
-              width: 300,
-              height: 260
-            });
-            setupMiniWindow(win);
-            return;
-          } catch (err) {}
-        }
-
+        if ("documentPictureInPicture" in window) { try { const win = await window.documentPictureInPicture.requestWindow({ width: 300, height: 260 }); setupMiniWindow(win); return; } catch (err) {} }
         const popup = window.open("", "YukiTimerMini", "width=300,height=270,resizable=yes,scrollbars=yes");
         if (popup) setupMiniWindow(popup);
       });
-
-      if (exitBtn) {
-        exitBtn.addEventListener("click", () => {
-          document.body.classList.remove("mini-mode");
-        });
-      }
+      if (exitBtn) exitBtn.addEventListener("click", () => document.body.classList.remove("mini-mode"));
     })();
-
   </script>
 </body>
 </html>
