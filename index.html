@@ -1842,42 +1842,184 @@ $c('c_lblBaseSpeed').textContent = m === 'research'
       const enterBtn = document.getElementById("miniModeBtn"), exitBtn = document.getElementById("exitMiniBtn");
       if (!enterBtn) return;
       let pipWin = null, pipTimer = null;
+
       function getMiniRowsHtml() {
-        const isEn = (localStorage.getItem(LANG_KEY) || "ko") === "en", now = Date.now(), warnMs = ((Number(state.warnMin) || 0) * 60 + (Number(state.warnSec) || 0)) * 1000;
-        const active = state.rows.map((r, idx) => ({ r, idx })).filter(({ r }) => { const ms = ((Number(r.addH) || 0) * 3600 + (Number(r.addM) || 0) * 60 + (Number(r.addS) || 0)) * 1000; return r.baseTimestamp && ms > 0; });
-        if (active.length === 0) return `<div class="empty">${isEn ? "No active timers" : "진행 중인 타이머가 없습니다."}</div>`;
+        const isEn = (localStorage.getItem(LANG_KEY) || "ko") === "en";
+        const now = Date.now();
+        const warnMs = ((Number(state.warnMin) || 0) * 60 + (Number(state.warnSec) || 0)) * 1000;
+        const active = state.rows
+          .map((r, idx) => ({ r, idx }))
+          .filter(({ r }) => {
+            const ms = ((Number(r.addH) || 0) * 3600 + (Number(r.addM) || 0) * 60 + (Number(r.addS) || 0)) * 1000;
+            return r.baseTimestamp && ms > 0;
+          });
+        if (active.length === 0) {
+          return `<div class="empty">${isEn ? "No active timers" : "진행 중인 타이머가 없습니다."}</div>`;
+        }
         return active.map(({ r, idx }) => {
-          const ms = ((Number(r.addH) || 0) * 3600 + (Number(r.addM) || 0) * 60 + (Number(r.addS) || 0)) * 1000, rem = (r.baseTimestamp + ms) - now;
+          const ms = ((Number(r.addH) || 0) * 3600 + (Number(r.addM) || 0) * 60 + (Number(r.addS) || 0)) * 1000;
+          const rem = (r.baseTimestamp + ms) - now;
           const cls = rem <= 0 ? "is-done" : (warnMs > 0 && rem <= warnMs ? "is-warn" : "is-run");
           const memo = escapeHtml(r.memo || (isEn ? "Timer" : "타이머"));
-          return `<div class="row ${cls}"><span class="memo" title="${memo}">${memo}</span><span class="time">${formatDuration(rem)}</span><span class="acts"><button type="button" class="mini-act" data-act="reset" data-idx="${idx}">↻</button><button type="button" class="mini-act del" data-act="delete" data-idx="${idx}">×</button></span></div>`;
+          return `<div class="row ${cls}">
+            <span class="memo" title="${memo}">${memo}</span>
+            <span class="time">${formatDuration(rem)}</span>
+            <span class="acts">
+              <button type="button" class="mini-act" data-act="reset" data-idx="${idx}" title="${isEn ? "Reset" : "초기화"}">↻</button>
+              <button type="button" class="mini-act del" data-act="delete" data-idx="${idx}" title="${isEn ? "Delete" : "삭제"}">×</button>
+            </span>
+          </div>`;
         }).join("");
       }
+
       function renderPipContent(win) {
         if (!win || win.closed) return;
-        const clockEl = win.document.getElementById("pipClock"), listEl = win.document.getElementById("pipList"), soundBtn = win.document.getElementById("pipSoundBtn");
-        if (clockEl) { const { label } = getSelectedTz(); clockEl.textContent = `${formatDateTime(getNowKST())} (${label})`; }
+        const clockEl = win.document.getElementById("pipClock");
+        const listEl = win.document.getElementById("pipList");
+        const soundBtn = win.document.getElementById("pipSoundBtn");
+        if (clockEl) {
+          const { label } = getSelectedTz();
+          clockEl.textContent = `${formatDateTime(getNowKST())} (${label})`;
+        }
         if (listEl) listEl.innerHTML = getMiniRowsHtml();
         if (soundBtn) soundBtn.textContent = state.soundEnabled ? "🔔" : "🔕";
       }
+
       function setupMiniWindow(win) {
-        pipWin = win; const isDark = document.body.classList.contains("dark-mode"), isEn = (localStorage.getItem(LANG_KEY) || "ko") === "en";
+        pipWin = win;
+        const isDark = document.body.classList.contains("dark-mode");
+        const isEn = (localStorage.getItem(LANG_KEY) || "ko") === "en";
         win.document.title = "YUKI TIMER : Mini Mode";
-        win.document.head.innerHTML = `<style>*{box-sizing:border-box;margin:0;padding:0;font-family:"Pretendard",sans-serif}body{background:${isDark?"#0f172a":"#fff"};color:${isDark?"#e2e8f0":"#1e293b"}}.head{background:#1e3a5f;color:#fff;padding:5px 8px;font-size:11px;font-weight:800;display:flex;justify-content:space-between;align-items:center}.hbtn{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.28);color:#fff;border-radius:4px;padding:2px 5px;font-size:11px;cursor:pointer}.clock-bar{background:${isDark?"#0f172a":"#eff6ff"};color:${isDark?"#60a5fa":"#1d4ed8"};padding:3px 8px;font-size:11px;font-weight:700;text-align:center;border-bottom:1px solid ${isDark?"#334155":"#cbd5e1"}}.row{display:flex;align-items:center;gap:5px;padding:5px 8px;border-bottom:1px solid ${isDark?"#334155":"#e2e8f0"};font-size:11.5px}.memo{flex:1;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.time{font-weight:800;color:${isDark?"#93c5fd":"#1d4ed8"}}.mini-act{width:18px;height:18px;border:1px solid ${isDark?"#475569":"#cbd5e1"};background:${isDark?"#0f172a":"#fff"};color:${isDark?"#e2e8f0":"#334155"};border-radius:3px;cursor:pointer}.mini-act.del{color:#e11d48}.empty{padding:14px;text-align:center;color:#64748b;font-size:11.5px}</style>`;
-        win.document.body.innerHTML = `<div class="head"><span>⏱ YUKI TIMER</span><div><button type="button" class="hbtn" id="pipSortBtn">⏳</button> <button type="button" class="hbtn" id="pipClearBtn">🧹</button> <button type="button" class="hbtn" id="pipSoundBtn">${state.soundEnabled?"🔔":"🔕"}</button></div></div><div class="clock-bar" id="pipClock"></div><div id="pipList"></div>`;
-        win.document.getElementById("pipSortBtn").addEventListener("click", () => { document.getElementById("sortRemainBtn")?.click(); renderPipContent(win); });
-        win.document.getElementById("pipClearBtn").addEventListener("click", () => { document.getElementById("clearDoneBtn")?.click(); renderPipContent(win); });
-        win.document.getElementById("pipSoundBtn").addEventListener("click", () => { document.getElementById("soundToggleBtn")?.click(); renderPipContent(win); });
-        win.document.getElementById("pipList").addEventListener("click", (e) => { const btn = e.target.closest("button[data-act]"); if (!btn) return; const idx = parseInt(btn.dataset.idx, 10); if (isNaN(idx) || !state.rows[idx]) return; if (btn.dataset.act === "reset") { resetRowAlertFlags(state.rows[idx]); state.rows[idx] = createEmptyRow(); } else { resetRowAlertFlags(state.rows[idx]); state.rows.splice(idx, 1); } saveState(); renderTable(); renderPipContent(win); });
+        win.document.head.innerHTML = `<style>
+          *{box-sizing:border-box;margin:0;padding:0;font-family:"Pretendard",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+          body{background:${isDark?"#0f172a":"#fff"};color:${isDark?"#e2e8f0":"#1e293b"};font-size:11.5px}
+          .head{background:#1e3a5f;color:#fff;padding:5px 8px;font-size:11px;font-weight:800;display:flex;justify-content:space-between;align-items:center}
+          .hbtn{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.28);color:#fff;border-radius:4px;padding:2px 5px;font-size:11px;cursor:pointer}
+          .hbtn:hover{background:rgba(255,255,255,.26)}
+          .clock-bar{background:${isDark?"#0f172a":"#eff6ff"};color:${isDark?"#60a5fa":"#1d4ed8"};padding:3px 8px;font-size:11px;font-weight:700;text-align:center;border-bottom:1px solid ${isDark?"#334155":"#cbd5e1"};font-variant-numeric:tabular-nums}
+          .add-bar{display:flex;align-items:center;gap:3px;padding:5px 6px;background:${isDark?"#1e293b":"#f8fafc"};border-bottom:1px solid ${isDark?"#334155":"#cbd5e1"}}
+          .add-bar input{background:${isDark?"#0f172a":"#fff"};color:${isDark?"#f1f5f9":"#1e293b"};border:1px solid ${isDark?"#475569":"#cbd5e1"};border-radius:4px;padding:3px 4px;font-size:11px;font-family:inherit;outline:none}
+          .add-bar input:focus{border-color:#3b82f6}
+          .add-bar input.memo-in{flex:1;min-width:52px}
+          .add-bar input.num-in{width:32px;text-align:center}
+          .add-bar input[type="number"]::-webkit-outer-spin-button,
+          .add-bar input[type="number"]::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+          .add-btn{background:#2563eb;color:#fff;border:none;border-radius:4px;padding:3px 7px;font-size:11px;font-weight:700;cursor:pointer;white-space:nowrap}
+          .add-btn:hover{background:#1d4ed8}
+          .row{display:flex;align-items:center;gap:5px;padding:5px 8px;border-bottom:1px solid ${isDark?"#334155":"#e2e8f0"};font-size:11.5px;background:${isDark?"#1e293b":"#fff"}}
+          .row.is-run{background:${isDark?"rgba(30,58,138,0.45)":"#eff6ff"}}
+          .row.is-warn{background:${isDark?"rgba(220,38,38,0.32)":"#ffe4e6"};border-bottom-color:${isDark?"rgba(248,113,113,0.4)":"#fb7185"}}
+          .row.is-warn .memo,.row.is-warn .time{color:${isDark?"#fecaca":"#e11d48"}!important;font-weight:800}
+          .row.is-done{background:${isDark?"#334155":"#e2e8f0"};color:${isDark?"#94a3b8":"#64748b"}}
+          .row.is-done .time{color:${isDark?"#94a3b8":"#64748b"}!important;font-weight:600}
+          .memo{flex:1;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+          .time{font-weight:800;color:${isDark?"#93c5fd":"#1d4ed8"};font-variant-numeric:tabular-nums;white-space:nowrap}
+          .acts{display:inline-flex;gap:2px}
+          .mini-act{width:18px;height:18px;border:1px solid ${isDark?"#475569":"#cbd5e1"};background:${isDark?"#0f172a":"#fff"};color:${isDark?"#e2e8f0":"#334155"};border-radius:3px;cursor:pointer;line-height:1;display:inline-flex;align-items:center;justify-content:center}
+          .mini-act.del{color:#e11d48}
+          .empty{padding:14px;text-align:center;color:#64748b;font-size:11.5px}
+        </style>`;
+
+        win.document.body.innerHTML = `
+          <div class="head">
+            <span>⏱ YUKI TIMER</span>
+            <div>
+              <button type="button" class="hbtn" id="pipSortBtn" title="${isEn?"Sort":"정렬"}">⏳</button>
+              <button type="button" class="hbtn" id="pipClearBtn" title="${isEn?"Clear Done":"완료 정리"}">🧹</button>
+              <button type="button" class="hbtn" id="pipSoundBtn" title="${isEn?"Sound":"알림음"}">${state.soundEnabled?"🔔":"🔕"}</button>
+            </div>
+          </div>
+          <div class="clock-bar" id="pipClock"></div>
+          <form class="add-bar" id="pipAddForm">
+            <input type="text" class="memo-in" id="pipMemo" maxlength="16" placeholder="${isEn?"Memo":"메모"}" />
+            <input type="number" class="num-in" id="pipH" min="0" max="59" placeholder="${isEn?"H":"시"}" />
+            <input type="number" class="num-in" id="pipM" min="0" max="59" placeholder="${isEn?"M":"분"}" />
+            <input type="number" class="num-in" id="pipS" min="0" max="59" placeholder="${isEn?"S":"초"}" />
+            <button type="submit" class="add-btn">${isEn?"Add":"추가"}</button>
+          </form>
+          <div id="pipList"></div>`;
+
+        win.document.getElementById("pipSortBtn").addEventListener("click", () => {
+          document.getElementById("sortRemainBtn")?.click();
+          renderPipContent(win);
+        });
+        win.document.getElementById("pipClearBtn").addEventListener("click", () => {
+          document.getElementById("clearDoneBtn")?.click();
+          renderPipContent(win);
+        });
+        win.document.getElementById("pipSoundBtn").addEventListener("click", () => {
+          document.getElementById("soundToggleBtn")?.click();
+          renderPipContent(win);
+        });
+
+        win.document.getElementById("pipAddForm").addEventListener("submit", (e) => {
+          e.preventDefault();
+          const memoEl = win.document.getElementById("pipMemo");
+          const hEl = win.document.getElementById("pipH");
+          const mEl = win.document.getElementById("pipM");
+          const sEl = win.document.getElementById("pipS");
+          const h = clampNumber(hEl.value, 0, 59);
+          const m = clampNumber(mEl.value, 0, 59);
+          const s = clampNumber(sEl.value, 0, 59);
+          if (h === 0 && m === 0 && s === 0) return;
+
+          const newRow = {
+            memo: memoEl.value.trim(),
+            baseTimestamp: Date.now(),
+            addH: h > 0 ? String(h) : "",
+            addM: m > 0 ? String(m) : "",
+            addS: s > 0 ? String(s) : ""
+          };
+          const emptyIdx = state.rows.findIndex((r) => {
+            const ms = ((Number(r.addH) || 0) * 3600 + (Number(r.addM) || 0) * 60 + (Number(r.addS) || 0)) * 1000;
+            return !r.baseTimestamp || ms <= 0;
+          });
+          if (emptyIdx !== -1) state.rows[emptyIdx] = newRow;
+          else state.rows.push(newRow);
+
+          saveState();
+          renderTable();
+          renderPipContent(win);
+          memoEl.value = ""; hEl.value = ""; mEl.value = ""; sEl.value = "";
+          memoEl.focus();
+        });
+
+        win.document.getElementById("pipList").addEventListener("click", (e) => {
+          const btn = e.target.closest("button[data-act]");
+          if (!btn) return;
+          const idx = parseInt(btn.dataset.idx, 10);
+          if (isNaN(idx) || !state.rows[idx]) return;
+          if (btn.dataset.act === "reset") {
+            resetRowAlertFlags(state.rows[idx]);
+            state.rows[idx] = createEmptyRow();
+          } else {
+            resetRowAlertFlags(state.rows[idx]);
+            state.rows.splice(idx, 1);
+          }
+          saveState();
+          renderTable();
+          renderPipContent(win);
+        });
+
         renderPipContent(win);
         if (pipTimer) clearInterval(pipTimer);
-        pipTimer = setInterval(() => { if (!pipWin || pipWin.closed) { clearInterval(pipTimer); pipWin = null; return; } renderPipContent(pipWin); }, 1000);
+        pipTimer = setInterval(() => {
+          if (!pipWin || pipWin.closed) { clearInterval(pipTimer); pipWin = null; return; }
+          renderPipContent(pipWin);
+        }, 1000);
         win.addEventListener("pagehide", () => { clearInterval(pipTimer); pipWin = null; });
       }
+
       enterBtn.addEventListener("click", async () => {
         if (pipWin && !pipWin.closed) { pipWin.close(); pipWin = null; return; }
-        if ("documentPictureInPicture" in window) { try { const win = await window.documentPictureInPicture.requestWindow({ width: 300, height: 260 }); setupMiniWindow(win); return; } catch (err) {} }
-        const popup = window.open("", "YukiTimerMini", "width=300,height=270,resizable=yes,scrollbars=yes");
+        if ("documentPictureInPicture" in window) {
+          try {
+            const win = await window.documentPictureInPicture.requestWindow({ width: 310, height: 300 });
+            setupMiniWindow(win);
+            return;
+          } catch (err) {}
+        }
+        const popup = window.open("", "YukiTimerMini", "width=310,height=310,resizable=yes,scrollbars=yes");
         if (popup) setupMiniWindow(popup);
       });
       if (exitBtn) exitBtn.addEventListener("click", () => document.body.classList.remove("mini-mode"));
